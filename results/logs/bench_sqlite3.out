@@ -1,0 +1,12 @@
+[sqlite3] Warmup (1x) across 7 configs...
+[sqlite3] Running 9 randomized blocks on CPU 8...
+
+=== Summary: sqlite3 (baseline=bolt-default, sha256=572c764c7986bc712a2052ffd0db807458c02502ba6fcef2abd93cc3ff077deb) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=531.57ms (-3.40% CI95[-5.41,-0.57] NI=not established) | cyc=1587.7M (-5.08% CI95[-5.25,-4.21] NI=not established) | L1I misses=0.61M | MITE uops=270.5M | DSB share (DSB/(DSB+MITE))=94.96% | iTLB misses=4.9K
+  bolt-default          : wall=514.11ms (+0.00% CI95[+0.00,+0.00] NI=met) | cyc=1511.0M (+0.00% CI95[+0.00,+0.00] NI=met) | L1I misses=0.27M | MITE uops=195.3M | DSB share (DSB/(DSB+MITE))=96.44% | iTLB misses=7.9K
+  color-swap            : wall=514.71ms (-0.12% CI95[-1.92,+2.57] NI=not established) | cyc=1516.3M (-0.35% CI95[-1.05,+0.54] NI=not established) | L1I misses=0.28M | MITE uops=192.2M | DSB share (DSB/(DSB+MITE))=96.49% | iTLB misses=7.4K
+  color-pad             : wall=515.01ms (-0.17% CI95[-1.33,+2.29] NI=not established) | cyc=1526.1M (-1.00% CI95[-1.43,+0.13] NI=not established) | L1I misses=0.27M | MITE uops=201.2M | DSB share (DSB/(DSB+MITE))=96.32% | iTLB misses=7.6K
+  color-nodsb           : wall=512.45ms (+0.32% CI95[-1.87,+2.72] NI=not established) | cyc=1522.4M (-0.75% CI95[-1.76,+0.18] NI=not established) | L1I misses=0.28M | MITE uops=205.4M | DSB share (DSB/(DSB+MITE))=96.23% | iTLB misses=7.5K
+  color-nosib           : wall=516.59ms (-0.48% CI95[-2.41,+2.73] NI=not established) | cyc=1512.1M (-0.07% CI95[-0.41,+0.64] NI=met) | L1I misses=0.28M | MITE uops=197.5M | DSB share (DSB/(DSB+MITE))=96.40% | iTLB misses=7.5K
+  color-hybrid          : wall=513.26ms (+0.17% CI95[-1.12,+2.20] NI=not established) | cyc=1515.9M (-0.32% CI95[-0.87,+0.37] NI=met) | L1I misses=0.28M | MITE uops=201.9M | DSB share (DSB/(DSB+MITE))=96.30% | iTLB misses=7.5K

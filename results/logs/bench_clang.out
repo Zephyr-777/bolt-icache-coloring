@@ -1,0 +1,11 @@
+[clang] Warmup (1x) across 6 configs...
+[clang] Running 5 randomized blocks on CPU 8...
+
+=== Summary: clang (baseline=bolt-default, sha256=f2cf7cf68395745fba87ee5c0a5c1ebb7c2ed02b704ac172e7bbc9a3212af511) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=21434.12ms (-18.00% CI95[-18.15,-17.64] NI=not established) | cyc=71619.6M (-18.06% CI95[-18.15,-17.72] NI=not established) | L1I misses=3935.11M | MITE uops=66963.4M | DSB share (DSB/(DSB+MITE))=50.04% | iTLB misses=23756.2K
+  bolt-default          : wall=18165.19ms (+0.00% CI95[+0.00,+0.00] NI=met) | cyc=60663.1M (+0.00% CI95[+0.00,+0.00] NI=met) | L1I misses=2235.42M | MITE uops=64568.4M | DSB share (DSB/(DSB+MITE))=52.63% | iTLB misses=18064.3K
+  color-swap            : wall=18196.98ms (-0.17% CI95[-0.42,+0.09] NI=met) | cyc=60710.3M (-0.08% CI95[-0.45,+0.02] NI=met) | L1I misses=2234.48M | MITE uops=64663.0M | DSB share (DSB/(DSB+MITE))=52.57% | iTLB misses=18394.5K
+  color-pad             : wall=18185.65ms (-0.11% CI95[-0.33,+0.10] NI=met) | cyc=60711.2M (-0.08% CI95[-0.23,+0.02] NI=met) | L1I misses=2239.85M | MITE uops=64728.5M | DSB share (DSB/(DSB+MITE))=52.50% | iTLB misses=18127.7K
+  color-nodsb           : wall=18179.18ms (-0.08% CI95[-0.31,+0.08] NI=met) | cyc=60688.2M (-0.04% CI95[-0.11,+0.07] NI=met) | L1I misses=2239.26M | MITE uops=64686.7M | DSB share (DSB/(DSB+MITE))=52.55% | iTLB misses=17788.3K
+  color-hybrid          : wall=18163.68ms (+0.01% CI95[-0.08,+0.11] NI=met) | cyc=60640.0M (+0.04% CI95[-0.10,+0.12] NI=met) | L1I misses=2241.52M | MITE uops=64616.9M | DSB share (DSB/(DSB+MITE))=52.60% | iTLB misses=17934.6K

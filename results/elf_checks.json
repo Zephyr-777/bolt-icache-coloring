@@ -1,0 +1,4483 @@
+[
+  {
+    "gate": "no-change",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "no profitable change committed (analyzed 25 hot functions, 98524 bytes; best gain 0.00% < 1.00% threshold)",
+    "baseline": {
+      "binary_bytes": 6299776,
+      "binary_sha256": "058cefe54dda97553deafa1047969532e166d21b1ada5a2657b83224b2d314f4",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "114a41060a6c39be0749361e68955a457effafcbe1e5ccb572326e145788b5d0"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 98598,
+          "flags": 6,
+          "type": 1,
+          "sha256": "41fea450ace49a7437e626618005a5cbd8a349d4a628fabaed6d156a209be998"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8487232,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4053b7c009470174164e95506a2814e6a16e611c62fae79dbb5b80d482ed4e93"
+        }
+      ],
+      "exec_bytes": 197592,
+      "function_symbols": 36,
+      "functions_sha256": "e5e7d20fb20f9e570eaf58f6922658919a4eb587e837ae29f58e45ef87ea8d4e",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8487206,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.bolt-default",
+      "hot_bytes": 98598
+    },
+    "candidate": {
+      "binary_bytes": 6299824,
+      "binary_sha256": "400e2f65d5079a6fb0083b2d46891a0d4fc793dde0d7172e6bdb99a6775fdae2",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "114a41060a6c39be0749361e68955a457effafcbe1e5ccb572326e145788b5d0"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 98598,
+          "flags": 6,
+          "type": 1,
+          "sha256": "41fea450ace49a7437e626618005a5cbd8a349d4a628fabaed6d156a209be998"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8487232,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4053b7c009470174164e95506a2814e6a16e611c62fae79dbb5b80d482ed4e93"
+        }
+      ],
+      "exec_bytes": 197592,
+      "function_symbols": 36,
+      "functions_sha256": "e5e7d20fb20f9e570eaf58f6922658919a4eb587e837ae29f58e45ef87ea8d4e",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8487206,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.color-swap",
+      "hot_bytes": 98598
+    },
+    "base_hot_bytes": 98598,
+    "hot_bytes": 98598,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 197592,
+    "exec_bytes": 197592,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6299776,
+    "binary_bytes": 6299824,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007619318528150843,
+    "workload": "bench_vm_dispatch",
+    "config": "color-swap",
+    "profile": {
+      "workload": "bench_vm_dispatch",
+      "binary_sha256": "4e291b7f79d043326a68463944724b4a796c3a76556cbcf869ff57e84af8fb8a",
+      "input_sha256": null,
+      "argv_template": [
+        "30000"
+      ],
+      "fdata_sha256": "8a05435ef24100d7adb223a15ae49ca54e7bb13bf202e82aaeb9f78c66d26df1"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 25 hot functions (98524 bytes); swapped 0 pairs, padded 15 functions (+1920 bytes, +1.95%); L1I eff-ways 23.3->23.3 (oversub sets 61->31), DSB eff-ways 46.6->4.0 (oversub sets 29->0), conflict score 899558.9->80859.3 (-91.01%)",
+    "baseline": {
+      "binary_bytes": 6299776,
+      "binary_sha256": "058cefe54dda97553deafa1047969532e166d21b1ada5a2657b83224b2d314f4",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "114a41060a6c39be0749361e68955a457effafcbe1e5ccb572326e145788b5d0"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 98598,
+          "flags": 6,
+          "type": 1,
+          "sha256": "41fea450ace49a7437e626618005a5cbd8a349d4a628fabaed6d156a209be998"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8487232,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4053b7c009470174164e95506a2814e6a16e611c62fae79dbb5b80d482ed4e93"
+        }
+      ],
+      "exec_bytes": 197592,
+      "function_symbols": 36,
+      "functions_sha256": "e5e7d20fb20f9e570eaf58f6922658919a4eb587e837ae29f58e45ef87ea8d4e",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8487206,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.bolt-default",
+      "hot_bytes": 98598
+    },
+    "candidate": {
+      "binary_bytes": 6299824,
+      "binary_sha256": "eca546733d90b43c7703911e36c1854409f2db8c2abcc0dcebc147c77e9d7679",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7474caf2ef5db9353183a0090a24db94f6bdf1c4669b8036210557d331a89502"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 100518,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f2dc7a6b23719bb5e79ede0760b899e01e845849dc4747f96b0c578f9b942565"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8489152,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9785e1ab33c6ac5f14e98741c3a4ed19a22a921a500e749212261e686951c7ac"
+        }
+      ],
+      "exec_bytes": 199512,
+      "function_symbols": 36,
+      "functions_sha256": "031e044c05bc6c76a11f05bb895d4136674ef413b20686245a2989a2551b4b93",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8489126,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.color-pad",
+      "hot_bytes": 100518
+    },
+    "base_hot_bytes": 98598,
+    "hot_bytes": 100518,
+    "hot_delta_bytes": 1920,
+    "hot_delta_pct": 1.9473011622953813,
+    "base_exec_bytes": 197592,
+    "exec_bytes": 199512,
+    "exec_delta_bytes": 1920,
+    "exec_delta_pct": 0.971699259079315,
+    "base_binary_bytes": 6299776,
+    "binary_bytes": 6299824,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007619318528150843,
+    "workload": "bench_vm_dispatch",
+    "config": "color-pad",
+    "profile": {
+      "workload": "bench_vm_dispatch",
+      "binary_sha256": "4e291b7f79d043326a68463944724b4a796c3a76556cbcf869ff57e84af8fb8a",
+      "input_sha256": null,
+      "argv_template": [
+        "30000"
+      ],
+      "fdata_sha256": "8a05435ef24100d7adb223a15ae49ca54e7bb13bf202e82aaeb9f78c66d26df1"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 25 hot functions (98524 bytes); swapped 0 pairs, padded 3 functions (+384 bytes, +0.39%); L1I eff-ways 23.3->23.3 (oversub sets 61->54), DSB eff-ways 0.0->0.0 (oversub sets 0->0), conflict score 301557.7->140851.6 (-53.29%)",
+    "baseline": {
+      "binary_bytes": 6299776,
+      "binary_sha256": "058cefe54dda97553deafa1047969532e166d21b1ada5a2657b83224b2d314f4",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "114a41060a6c39be0749361e68955a457effafcbe1e5ccb572326e145788b5d0"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 98598,
+          "flags": 6,
+          "type": 1,
+          "sha256": "41fea450ace49a7437e626618005a5cbd8a349d4a628fabaed6d156a209be998"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8487232,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4053b7c009470174164e95506a2814e6a16e611c62fae79dbb5b80d482ed4e93"
+        }
+      ],
+      "exec_bytes": 197592,
+      "function_symbols": 36,
+      "functions_sha256": "e5e7d20fb20f9e570eaf58f6922658919a4eb587e837ae29f58e45ef87ea8d4e",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8487206,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.bolt-default",
+      "hot_bytes": 98598
+    },
+    "candidate": {
+      "binary_bytes": 6299840,
+      "binary_sha256": "2e9ff8626105f2ef8df728399c41c5405b019342100a3bdd706c3b41a6e9a08a",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "d9f51aa70e64a256df50d8977c87dc68717635f4078ff91283649de9270ee699"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 98982,
+          "flags": 6,
+          "type": 1,
+          "sha256": "dbe011ae63d41abcac5efa1a26cd7456aca16a8849a63b5e15462ccca4289406"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8487616,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c71d2f33c4503a9179af679a82738e19ab035b3bfd89b7c203b3c4db4d42f24a"
+        }
+      ],
+      "exec_bytes": 197976,
+      "function_symbols": 36,
+      "functions_sha256": "e8cb019600f689f5dabd811ea936d98bf658a9ee82f69da4bf9a21b6e43be770",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8487590,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.color-nodsb",
+      "hot_bytes": 98982
+    },
+    "base_hot_bytes": 98598,
+    "hot_bytes": 98982,
+    "hot_delta_bytes": 384,
+    "hot_delta_pct": 0.38946023245907624,
+    "base_exec_bytes": 197592,
+    "exec_bytes": 197976,
+    "exec_delta_bytes": 384,
+    "exec_delta_pct": 0.194339851815863,
+    "base_binary_bytes": 6299776,
+    "binary_bytes": 6299840,
+    "binary_delta_bytes": 64,
+    "binary_delta_pct": 0.001015909137086779,
+    "workload": "bench_vm_dispatch",
+    "config": "color-nodsb",
+    "profile": {
+      "workload": "bench_vm_dispatch",
+      "binary_sha256": "4e291b7f79d043326a68463944724b4a796c3a76556cbcf869ff57e84af8fb8a",
+      "input_sha256": null,
+      "argv_template": [
+        "30000"
+      ],
+      "fdata_sha256": "8a05435ef24100d7adb223a15ae49ca54e7bb13bf202e82aaeb9f78c66d26df1"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 25 hot functions (98524 bytes); swapped 0 pairs, padded 15 functions (+1920 bytes, +1.95%); L1I eff-ways 23.3->23.3 (oversub sets 61->31), DSB eff-ways 46.6->4.0 (oversub sets 29->0), conflict score 886925.7->80859.3 (-90.88%)",
+    "baseline": {
+      "binary_bytes": 6299776,
+      "binary_sha256": "058cefe54dda97553deafa1047969532e166d21b1ada5a2657b83224b2d314f4",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "114a41060a6c39be0749361e68955a457effafcbe1e5ccb572326e145788b5d0"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 98598,
+          "flags": 6,
+          "type": 1,
+          "sha256": "41fea450ace49a7437e626618005a5cbd8a349d4a628fabaed6d156a209be998"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8487232,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4053b7c009470174164e95506a2814e6a16e611c62fae79dbb5b80d482ed4e93"
+        }
+      ],
+      "exec_bytes": 197592,
+      "function_symbols": 36,
+      "functions_sha256": "e5e7d20fb20f9e570eaf58f6922658919a4eb587e837ae29f58e45ef87ea8d4e",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8487206,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.bolt-default",
+      "hot_bytes": 98598
+    },
+    "candidate": {
+      "binary_bytes": 6299856,
+      "binary_sha256": "54cc6aefe4b77655d934e6e840248a4c7ddc4f0a72c6da6ab7d2a702a9d7a01d",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7474caf2ef5db9353183a0090a24db94f6bdf1c4669b8036210557d331a89502"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 100518,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f2dc7a6b23719bb5e79ede0760b899e01e845849dc4747f96b0c578f9b942565"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8489152,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9785e1ab33c6ac5f14e98741c3a4ed19a22a921a500e749212261e686951c7ac"
+        }
+      ],
+      "exec_bytes": 199512,
+      "function_symbols": 36,
+      "functions_sha256": "031e044c05bc6c76a11f05bb895d4136674ef413b20686245a2989a2551b4b93",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8489126,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.color-nosib",
+      "hot_bytes": 100518
+    },
+    "base_hot_bytes": 98598,
+    "hot_bytes": 100518,
+    "hot_delta_bytes": 1920,
+    "hot_delta_pct": 1.9473011622953813,
+    "base_exec_bytes": 197592,
+    "exec_bytes": 199512,
+    "exec_delta_bytes": 1920,
+    "exec_delta_pct": 0.971699259079315,
+    "base_binary_bytes": 6299776,
+    "binary_bytes": 6299856,
+    "binary_delta_bytes": 80,
+    "binary_delta_pct": 0.0012698864213584737,
+    "workload": "bench_vm_dispatch",
+    "config": "color-nosib",
+    "profile": {
+      "workload": "bench_vm_dispatch",
+      "binary_sha256": "4e291b7f79d043326a68463944724b4a796c3a76556cbcf869ff57e84af8fb8a",
+      "input_sha256": null,
+      "argv_template": [
+        "30000"
+      ],
+      "fdata_sha256": "8a05435ef24100d7adb223a15ae49ca54e7bb13bf202e82aaeb9f78c66d26df1"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 25 hot functions (98524 bytes); swapped 0 pairs, padded 15 functions (+1920 bytes, +1.95%); L1I eff-ways 23.3->23.3 (oversub sets 61->31), DSB eff-ways 46.6->4.0 (oversub sets 29->0), conflict score 899558.9->80859.3 (-91.01%)",
+    "baseline": {
+      "binary_bytes": 6299776,
+      "binary_sha256": "058cefe54dda97553deafa1047969532e166d21b1ada5a2657b83224b2d314f4",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "114a41060a6c39be0749361e68955a457effafcbe1e5ccb572326e145788b5d0"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 98598,
+          "flags": 6,
+          "type": 1,
+          "sha256": "41fea450ace49a7437e626618005a5cbd8a349d4a628fabaed6d156a209be998"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8487232,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4053b7c009470174164e95506a2814e6a16e611c62fae79dbb5b80d482ed4e93"
+        }
+      ],
+      "exec_bytes": 197592,
+      "function_symbols": 36,
+      "functions_sha256": "e5e7d20fb20f9e570eaf58f6922658919a4eb587e837ae29f58e45ef87ea8d4e",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8487206,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.bolt-default",
+      "hot_bytes": 98598
+    },
+    "candidate": {
+      "binary_bytes": 6299824,
+      "binary_sha256": "20888f53a8ec662f41f83e7e0419eb3036a47a0e58bd047935a7459a3fcced25",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ccfd020903c762af9036814a5fac2460944b31bfecbf02d3515cd1fdd27bc5ce"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e5159fc72445a007a3837e3c4b55d887d46e97ceafa493e8dffab4d08810cc53"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 98749,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7474caf2ef5db9353183a0090a24db94f6bdf1c4669b8036210557d331a89502"
+        },
+        {
+          "name": ".fini",
+          "address": 4297264,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 100518,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f2dc7a6b23719bb5e79ede0760b899e01e845849dc4747f96b0c578f9b942565"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8489152,
+          "size": 125,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9785e1ab33c6ac5f14e98741c3a4ed19a22a921a500e749212261e686951c7ac"
+        }
+      ],
+      "exec_bytes": 199512,
+      "function_symbols": 36,
+      "functions_sha256": "031e044c05bc6c76a11f05bb895d4136674ef413b20686245a2989a2551b4b93",
+      "order_sha256": "111a545e6952e451d89c21dcc250e5e96e6df1ebb49010dda47b0ac8694cb299",
+      "hot_start": 8388608,
+      "hot_end": 8489126,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_vm_dispatch.color-hybrid",
+      "hot_bytes": 100518
+    },
+    "base_hot_bytes": 98598,
+    "hot_bytes": 100518,
+    "hot_delta_bytes": 1920,
+    "hot_delta_pct": 1.9473011622953813,
+    "base_exec_bytes": 197592,
+    "exec_bytes": 199512,
+    "exec_delta_bytes": 1920,
+    "exec_delta_pct": 0.971699259079315,
+    "base_binary_bytes": 6299776,
+    "binary_bytes": 6299824,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007619318528150843,
+    "workload": "bench_vm_dispatch",
+    "config": "color-hybrid",
+    "profile": {
+      "workload": "bench_vm_dispatch",
+      "binary_sha256": "4e291b7f79d043326a68463944724b4a796c3a76556cbcf869ff57e84af8fb8a",
+      "input_sha256": null,
+      "argv_template": [
+        "30000"
+      ],
+      "fdata_sha256": "8a05435ef24100d7adb223a15ae49ca54e7bb13bf202e82aaeb9f78c66d26df1"
+    }
+  },
+  {
+    "gate": "no-change",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "no profitable change committed (analyzed 20 hot functions, 41147 bytes; best gain 0.00% < 1.00% threshold)",
+    "baseline": {
+      "binary_bytes": 6299040,
+      "binary_sha256": "db71a9f4ab48327116f2d7476e8ac6600d55ff471f808b65dbd9224e4bddcaf8",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "5cf8e66e403129c59333623ac5ce800db8b3afb5ec35227603008f6a3f2f63c0"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 41147,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9de58e29b254856b9afc51b7e3bcee383bed781a30700c138e1edbe994909c82"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8429760,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "d18705f2f399c2038822b725ea34e2d96df4a32eb58fadeffaebaba6686c952b"
+        }
+      ],
+      "exec_bytes": 82878,
+      "function_symbols": 31,
+      "functions_sha256": "e6d977a03b4c61672141dd5b2ced8910cf297de458785ed623ad571775e59ae5",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8429755,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.bolt-default",
+      "hot_bytes": 41147
+    },
+    "candidate": {
+      "binary_bytes": 6299088,
+      "binary_sha256": "186bfb0e49494cc6eea7a5a33185ba2ddd0613247238805b146a02fdc4801650",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "5cf8e66e403129c59333623ac5ce800db8b3afb5ec35227603008f6a3f2f63c0"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 41147,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9de58e29b254856b9afc51b7e3bcee383bed781a30700c138e1edbe994909c82"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8429760,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "d18705f2f399c2038822b725ea34e2d96df4a32eb58fadeffaebaba6686c952b"
+        }
+      ],
+      "exec_bytes": 82878,
+      "function_symbols": 31,
+      "functions_sha256": "e6d977a03b4c61672141dd5b2ced8910cf297de458785ed623ad571775e59ae5",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8429755,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.color-swap",
+      "hot_bytes": 41147
+    },
+    "base_hot_bytes": 41147,
+    "hot_bytes": 41147,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 82878,
+    "exec_bytes": 82878,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6299040,
+    "binary_bytes": 6299088,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007620208793720948,
+    "workload": "bench_pipeline_conflict",
+    "config": "color-swap",
+    "profile": {
+      "workload": "bench_pipeline_conflict",
+      "binary_sha256": "c5b90c9e6302781f0dd6518acfa15facb0c0ffea6f5e27c8c48ded8cd0262a00",
+      "input_sha256": null,
+      "argv_template": [
+        "2500000"
+      ],
+      "fdata_sha256": "65d2b15e6d339eb9643cc6e16312a39e3579040cc81c782f36ce0f81472b44d6"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 20 hot functions (41147 bytes); swapped 0 pairs, padded 10 functions (+1216 bytes, +2.96%); L1I eff-ways 9.1->9.1 (oversub sets 60->23), DSB eff-ways 17.2->17.2 (oversub sets 32->32), conflict score 437276.5->304062.9 (-30.46%)",
+    "baseline": {
+      "binary_bytes": 6299040,
+      "binary_sha256": "db71a9f4ab48327116f2d7476e8ac6600d55ff471f808b65dbd9224e4bddcaf8",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "5cf8e66e403129c59333623ac5ce800db8b3afb5ec35227603008f6a3f2f63c0"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 41147,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9de58e29b254856b9afc51b7e3bcee383bed781a30700c138e1edbe994909c82"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8429760,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "d18705f2f399c2038822b725ea34e2d96df4a32eb58fadeffaebaba6686c952b"
+        }
+      ],
+      "exec_bytes": 82878,
+      "function_symbols": 31,
+      "functions_sha256": "e6d977a03b4c61672141dd5b2ced8910cf297de458785ed623ad571775e59ae5",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8429755,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.bolt-default",
+      "hot_bytes": 41147
+    },
+    "candidate": {
+      "binary_bytes": 6299088,
+      "binary_sha256": "a0bbf9fd45aa85e90b37c6a2c811e75b501f0ecf54abf0cc04ff6d8d1fa9cb95",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "3eff2783353b0e2bee8b256cbbbef2418684f03bcfb45d2b542cdb59d1ecb2f1"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 42363,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e43d543d5708f4fba4c1b801fb86778fa2fe42dce581016eeb47e6f4fc69cb86"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8430976,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1d67def514a46c075fbdd14b672dd73f7d30b0a4a7816e47ec45401817295645"
+        }
+      ],
+      "exec_bytes": 84094,
+      "function_symbols": 31,
+      "functions_sha256": "d2f1345bc61a14163e186f4a065b42d40d563837dfc28e66212fc615502c91cd",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8430971,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.color-pad",
+      "hot_bytes": 42363
+    },
+    "base_hot_bytes": 41147,
+    "hot_bytes": 42363,
+    "hot_delta_bytes": 1216,
+    "hot_delta_pct": 2.9552579774953216,
+    "base_exec_bytes": 82878,
+    "exec_bytes": 84094,
+    "exec_delta_bytes": 1216,
+    "exec_delta_pct": 1.4672168729940394,
+    "base_binary_bytes": 6299040,
+    "binary_bytes": 6299088,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007620208793720948,
+    "workload": "bench_pipeline_conflict",
+    "config": "color-pad",
+    "profile": {
+      "workload": "bench_pipeline_conflict",
+      "binary_sha256": "c5b90c9e6302781f0dd6518acfa15facb0c0ffea6f5e27c8c48ded8cd0262a00",
+      "input_sha256": null,
+      "argv_template": [
+        "2500000"
+      ],
+      "fdata_sha256": "65d2b15e6d339eb9643cc6e16312a39e3579040cc81c782f36ce0f81472b44d6"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 20 hot functions (41147 bytes); swapped 0 pairs, padded 10 functions (+1216 bytes, +2.96%); L1I eff-ways 9.1->9.1 (oversub sets 60->28), DSB eff-ways 0.0->0.0 (oversub sets 0->0), conflict score 16336.3->7502.6 (-54.07%)",
+    "baseline": {
+      "binary_bytes": 6299040,
+      "binary_sha256": "db71a9f4ab48327116f2d7476e8ac6600d55ff471f808b65dbd9224e4bddcaf8",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "5cf8e66e403129c59333623ac5ce800db8b3afb5ec35227603008f6a3f2f63c0"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 41147,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9de58e29b254856b9afc51b7e3bcee383bed781a30700c138e1edbe994909c82"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8429760,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "d18705f2f399c2038822b725ea34e2d96df4a32eb58fadeffaebaba6686c952b"
+        }
+      ],
+      "exec_bytes": 82878,
+      "function_symbols": 31,
+      "functions_sha256": "e6d977a03b4c61672141dd5b2ced8910cf297de458785ed623ad571775e59ae5",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8429755,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.bolt-default",
+      "hot_bytes": 41147
+    },
+    "candidate": {
+      "binary_bytes": 6299104,
+      "binary_sha256": "639a278608e973b55e686ea3cb4ae5a2497a440bade0d5e4748eaff193da5b65",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4a51c332072ffbadf0b857c9dd2b5b28c1e088917253cd99f41a6205eec1d8b9"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 42363,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a67d962b7c184ef4e2f5477b5a09420dc5c28b4484b28921cff4963189b6856"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8430976,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "5d90b71e478d23db575779a335ea2a93d1ddedba986044dc893a2522a6a58ab5"
+        }
+      ],
+      "exec_bytes": 84094,
+      "function_symbols": 31,
+      "functions_sha256": "337a9f43732327502b12dfd937e805f631cc68d63c0f45ee05e4fcf6c06a9601",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8430971,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.color-nodsb",
+      "hot_bytes": 42363
+    },
+    "base_hot_bytes": 41147,
+    "hot_bytes": 42363,
+    "hot_delta_bytes": 1216,
+    "hot_delta_pct": 2.9552579774953216,
+    "base_exec_bytes": 82878,
+    "exec_bytes": 84094,
+    "exec_delta_bytes": 1216,
+    "exec_delta_pct": 1.4672168729940394,
+    "base_binary_bytes": 6299040,
+    "binary_bytes": 6299104,
+    "binary_delta_bytes": 64,
+    "binary_delta_pct": 0.0010160278391627931,
+    "workload": "bench_pipeline_conflict",
+    "config": "color-nodsb",
+    "profile": {
+      "workload": "bench_pipeline_conflict",
+      "binary_sha256": "c5b90c9e6302781f0dd6518acfa15facb0c0ffea6f5e27c8c48ded8cd0262a00",
+      "input_sha256": null,
+      "argv_template": [
+        "2500000"
+      ],
+      "fdata_sha256": "65d2b15e6d339eb9643cc6e16312a39e3579040cc81c782f36ce0f81472b44d6"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 20 hot functions (41147 bytes); swapped 0 pairs, padded 10 functions (+1216 bytes, +2.96%); L1I eff-ways 9.1->9.1 (oversub sets 60->23), DSB eff-ways 17.2->17.2 (oversub sets 32->32), conflict score 437276.5->304062.9 (-30.46%)",
+    "baseline": {
+      "binary_bytes": 6299040,
+      "binary_sha256": "db71a9f4ab48327116f2d7476e8ac6600d55ff471f808b65dbd9224e4bddcaf8",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "5cf8e66e403129c59333623ac5ce800db8b3afb5ec35227603008f6a3f2f63c0"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 41147,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9de58e29b254856b9afc51b7e3bcee383bed781a30700c138e1edbe994909c82"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8429760,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "d18705f2f399c2038822b725ea34e2d96df4a32eb58fadeffaebaba6686c952b"
+        }
+      ],
+      "exec_bytes": 82878,
+      "function_symbols": 31,
+      "functions_sha256": "e6d977a03b4c61672141dd5b2ced8910cf297de458785ed623ad571775e59ae5",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8429755,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.bolt-default",
+      "hot_bytes": 41147
+    },
+    "candidate": {
+      "binary_bytes": 6299120,
+      "binary_sha256": "91e789b53b4c1f97f335f2e671e9183918e8eb801707969289ac37c2f12f3ed8",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "3eff2783353b0e2bee8b256cbbbef2418684f03bcfb45d2b542cdb59d1ecb2f1"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 42363,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e43d543d5708f4fba4c1b801fb86778fa2fe42dce581016eeb47e6f4fc69cb86"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8430976,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1d67def514a46c075fbdd14b672dd73f7d30b0a4a7816e47ec45401817295645"
+        }
+      ],
+      "exec_bytes": 84094,
+      "function_symbols": 31,
+      "functions_sha256": "d2f1345bc61a14163e186f4a065b42d40d563837dfc28e66212fc615502c91cd",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8430971,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.color-nosib",
+      "hot_bytes": 42363
+    },
+    "base_hot_bytes": 41147,
+    "hot_bytes": 42363,
+    "hot_delta_bytes": 1216,
+    "hot_delta_pct": 2.9552579774953216,
+    "base_exec_bytes": 82878,
+    "exec_bytes": 84094,
+    "exec_delta_bytes": 1216,
+    "exec_delta_pct": 1.4672168729940394,
+    "base_binary_bytes": 6299040,
+    "binary_bytes": 6299120,
+    "binary_delta_bytes": 80,
+    "binary_delta_pct": 0.0012700347989534912,
+    "workload": "bench_pipeline_conflict",
+    "config": "color-nosib",
+    "profile": {
+      "workload": "bench_pipeline_conflict",
+      "binary_sha256": "c5b90c9e6302781f0dd6518acfa15facb0c0ffea6f5e27c8c48ded8cd0262a00",
+      "input_sha256": null,
+      "argv_template": [
+        "2500000"
+      ],
+      "fdata_sha256": "65d2b15e6d339eb9643cc6e16312a39e3579040cc81c782f36ce0f81472b44d6"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 20 hot functions (41147 bytes); swapped 0 pairs, padded 10 functions (+1216 bytes, +2.96%); L1I eff-ways 9.1->9.1 (oversub sets 60->23), DSB eff-ways 17.2->17.2 (oversub sets 32->32), conflict score 437276.5->304062.9 (-30.46%)",
+    "baseline": {
+      "binary_bytes": 6299040,
+      "binary_sha256": "db71a9f4ab48327116f2d7476e8ac6600d55ff471f808b65dbd9224e4bddcaf8",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "5cf8e66e403129c59333623ac5ce800db8b3afb5ec35227603008f6a3f2f63c0"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 41147,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9de58e29b254856b9afc51b7e3bcee383bed781a30700c138e1edbe994909c82"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8429760,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "d18705f2f399c2038822b725ea34e2d96df4a32eb58fadeffaebaba6686c952b"
+        }
+      ],
+      "exec_bytes": 82878,
+      "function_symbols": 31,
+      "functions_sha256": "e6d977a03b4c61672141dd5b2ced8910cf297de458785ed623ad571775e59ae5",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8429755,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.bolt-default",
+      "hot_bytes": 41147
+    },
+    "candidate": {
+      "binary_bytes": 6299088,
+      "binary_sha256": "df2e9e0977a2205e33865e618a7a515fc59a30082dfd690c477270ccd7c3208a",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a7942fdfad889a445545a62a50bd461a03a6d2056c2cb4c2c8fec3d731b50f0"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 48,
+          "flags": 6,
+          "type": 1,
+          "sha256": "28918ca50cf5785862570e1db90d2d80c014f881be7dc7c69dd2d6344f53565b"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198480,
+          "size": 41578,
+          "flags": 6,
+          "type": 1,
+          "sha256": "3eff2783353b0e2bee8b256cbbbef2418684f03bcfb45d2b542cdb59d1ecb2f1"
+        },
+        {
+          "name": ".fini",
+          "address": 4240060,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 42363,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e43d543d5708f4fba4c1b801fb86778fa2fe42dce581016eeb47e6f4fc69cb86"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8430976,
+          "size": 65,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1d67def514a46c075fbdd14b672dd73f7d30b0a4a7816e47ec45401817295645"
+        }
+      ],
+      "exec_bytes": 84094,
+      "function_symbols": 31,
+      "functions_sha256": "d2f1345bc61a14163e186f4a065b42d40d563837dfc28e66212fc615502c91cd",
+      "order_sha256": "a9fedd9d0d695bf4e8511d38aba0b8a15f50c7b3e3f350193b73ca8138ceb84e",
+      "hot_start": 8388608,
+      "hot_end": 8430971,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_pipeline_conflict.color-hybrid",
+      "hot_bytes": 42363
+    },
+    "base_hot_bytes": 41147,
+    "hot_bytes": 42363,
+    "hot_delta_bytes": 1216,
+    "hot_delta_pct": 2.9552579774953216,
+    "base_exec_bytes": 82878,
+    "exec_bytes": 84094,
+    "exec_delta_bytes": 1216,
+    "exec_delta_pct": 1.4672168729940394,
+    "base_binary_bytes": 6299040,
+    "binary_bytes": 6299088,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007620208793720948,
+    "workload": "bench_pipeline_conflict",
+    "config": "color-hybrid",
+    "profile": {
+      "workload": "bench_pipeline_conflict",
+      "binary_sha256": "c5b90c9e6302781f0dd6518acfa15facb0c0ffea6f5e27c8c48ded8cd0262a00",
+      "input_sha256": null,
+      "argv_template": [
+        "2500000"
+      ],
+      "fdata_sha256": "65d2b15e6d339eb9643cc6e16312a39e3579040cc81c782f36ce0f81472b44d6"
+    }
+  },
+  {
+    "gate": "skipped",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "skipped (83 hot functions, 24485 bytes; L1I eff-ways=2.7/8, DSB eff-ways=4.3/4, severity=0.00006 < 0.001; no significant set conflicts)",
+    "baseline": {
+      "binary_bytes": 6590976,
+      "binary_sha256": "cd838441d333b4b409a8cef428b0eeb11b4f959e2334130e18a8f5a5d8864810",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.bolt-default",
+      "hot_bytes": 27463
+    },
+    "candidate": {
+      "binary_bytes": 6591024,
+      "binary_sha256": "13315b4796ba1c2165a0d8ee9457242d00d12f0fc8af8b2319aaeeee914a7e29",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.color-swap",
+      "hot_bytes": 27463
+    },
+    "base_hot_bytes": 27463,
+    "hot_bytes": 27463,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 1255989,
+    "exec_bytes": 1255989,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6590976,
+    "binary_bytes": 6591024,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.000728268468888371,
+    "workload": "sqlite3",
+    "config": "color-swap",
+    "profile": {
+      "workload": "sqlite3",
+      "binary_sha256": "2c2f14bbafffb9027a8bdbedb0930ed0b1cfc2f05900caace57b5c86b57f5e09",
+      "input_sha256": "bcf6cf2d3df2ef532fb353787bb6c45e3d3f7dbbcc27c09084da5820be4ddeaa",
+      "argv_template": [
+        ":memory:",
+        ".read \"{input}\""
+      ],
+      "fdata_sha256": "a09fad281d49091e90607076d7c35587a2427d0909abb6ff856d9125ec1996d1"
+    }
+  },
+  {
+    "gate": "skipped",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "skipped (83 hot functions, 24485 bytes; L1I eff-ways=2.7/8, DSB eff-ways=4.3/4, severity=0.00006 < 0.001; no significant set conflicts)",
+    "baseline": {
+      "binary_bytes": 6590976,
+      "binary_sha256": "cd838441d333b4b409a8cef428b0eeb11b4f959e2334130e18a8f5a5d8864810",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.bolt-default",
+      "hot_bytes": 27463
+    },
+    "candidate": {
+      "binary_bytes": 6591024,
+      "binary_sha256": "99e41b9672de575b9ba9454f8b49d821318d5f550b6fff908922eaabddc55389",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.color-pad",
+      "hot_bytes": 27463
+    },
+    "base_hot_bytes": 27463,
+    "hot_bytes": 27463,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 1255989,
+    "exec_bytes": 1255989,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6590976,
+    "binary_bytes": 6591024,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.000728268468888371,
+    "workload": "sqlite3",
+    "config": "color-pad",
+    "profile": {
+      "workload": "sqlite3",
+      "binary_sha256": "2c2f14bbafffb9027a8bdbedb0930ed0b1cfc2f05900caace57b5c86b57f5e09",
+      "input_sha256": "bcf6cf2d3df2ef532fb353787bb6c45e3d3f7dbbcc27c09084da5820be4ddeaa",
+      "argv_template": [
+        ":memory:",
+        ".read \"{input}\""
+      ],
+      "fdata_sha256": "a09fad281d49091e90607076d7c35587a2427d0909abb6ff856d9125ec1996d1"
+    }
+  },
+  {
+    "gate": "skipped",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "skipped (83 hot functions, 24485 bytes; L1I eff-ways=2.7/8, DSB eff-ways=0.0/4, severity=0.00000 < 0.001; no significant set conflicts)",
+    "baseline": {
+      "binary_bytes": 6590976,
+      "binary_sha256": "cd838441d333b4b409a8cef428b0eeb11b4f959e2334130e18a8f5a5d8864810",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.bolt-default",
+      "hot_bytes": 27463
+    },
+    "candidate": {
+      "binary_bytes": 6591040,
+      "binary_sha256": "9a3740eb8beb85953f1c395431f79654db09df4c413a03f05676bf5a4797ca6b",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.color-nodsb",
+      "hot_bytes": 27463
+    },
+    "base_hot_bytes": 27463,
+    "hot_bytes": 27463,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 1255989,
+    "exec_bytes": 1255989,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6590976,
+    "binary_bytes": 6591040,
+    "binary_delta_bytes": 64,
+    "binary_delta_pct": 0.0009710246251844947,
+    "workload": "sqlite3",
+    "config": "color-nodsb",
+    "profile": {
+      "workload": "sqlite3",
+      "binary_sha256": "2c2f14bbafffb9027a8bdbedb0930ed0b1cfc2f05900caace57b5c86b57f5e09",
+      "input_sha256": "bcf6cf2d3df2ef532fb353787bb6c45e3d3f7dbbcc27c09084da5820be4ddeaa",
+      "argv_template": [
+        ":memory:",
+        ".read \"{input}\""
+      ],
+      "fdata_sha256": "a09fad281d49091e90607076d7c35587a2427d0909abb6ff856d9125ec1996d1"
+    }
+  },
+  {
+    "gate": "skipped",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "skipped (83 hot functions, 24485 bytes; L1I eff-ways=2.7/8, DSB eff-ways=4.3/4, severity=0.00006 < 0.001; no significant set conflicts)",
+    "baseline": {
+      "binary_bytes": 6590976,
+      "binary_sha256": "cd838441d333b4b409a8cef428b0eeb11b4f959e2334130e18a8f5a5d8864810",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.bolt-default",
+      "hot_bytes": 27463
+    },
+    "candidate": {
+      "binary_bytes": 6591072,
+      "binary_sha256": "a826b81d5da76ba9f3174a7246241c9b4fe1d975d53e1401b089124556b605ed",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.color-nosib",
+      "hot_bytes": 27463
+    },
+    "base_hot_bytes": 27463,
+    "hot_bytes": 27463,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 1255989,
+    "exec_bytes": 1255989,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6590976,
+    "binary_bytes": 6591072,
+    "binary_delta_bytes": 96,
+    "binary_delta_pct": 0.001456536937776742,
+    "workload": "sqlite3",
+    "config": "color-nosib",
+    "profile": {
+      "workload": "sqlite3",
+      "binary_sha256": "2c2f14bbafffb9027a8bdbedb0930ed0b1cfc2f05900caace57b5c86b57f5e09",
+      "input_sha256": "bcf6cf2d3df2ef532fb353787bb6c45e3d3f7dbbcc27c09084da5820be4ddeaa",
+      "argv_template": [
+        ":memory:",
+        ".read \"{input}\""
+      ],
+      "fdata_sha256": "a09fad281d49091e90607076d7c35587a2427d0909abb6ff856d9125ec1996d1"
+    }
+  },
+  {
+    "gate": "skipped",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "skipped (83 hot functions, 24485 bytes; L1I eff-ways=2.7/8, DSB eff-ways=4.3/4, severity=0.00006 < 0.001; no significant set conflicts)",
+    "baseline": {
+      "binary_bytes": 6590976,
+      "binary_sha256": "cd838441d333b4b409a8cef428b0eeb11b4f959e2334130e18a8f5a5d8864810",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.bolt-default",
+      "hot_bytes": 27463
+    },
+    "candidate": {
+      "binary_bytes": 6591040,
+      "binary_sha256": "6cac2e2630f02fea3c1270a0cd6bbee66711007d92a949c4c22f9ff47aff4b4e",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "269e91219aeca75e6b8f285b9294f6071f4400893a4dba31403d8d36c0294bcc"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1232,
+          "flags": 6,
+          "type": 1,
+          "sha256": "23320f5731733049b8cc42e4b73ee15456b2d31475512f2c013632d7478eb91e"
+        },
+        {
+          "name": ".plt.got",
+          "address": 4203760,
+          "size": 16,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f713d86fb57990cd532eb26f5806e9061183c6f7849e531c5ce11d8d8143838f"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203776,
+          "size": 1102050,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c1e78362e21912f72abdaf45ae7d87883d2595fef6651ede2e0e49b0fcc1c764"
+        },
+        {
+          "name": ".fini",
+          "address": 5305828,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 27463,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b30245de8fa445c21e72f250043bc5f4f5f7d248a843359508fcbcc261da34df"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8416128,
+          "size": 125188,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0204f4fbef599a0a525a6d3c545c794d5e8b6cb5b03754aa4cc8c7327e66f97e"
+        }
+      ],
+      "exec_bytes": 1255989,
+      "function_symbols": 1919,
+      "functions_sha256": "90a8a53a95d8bd0d5225719b38abbd31fa513509ac6b659c237809625e517b5b",
+      "order_sha256": "d015449d01a74d17f279738b281ee9e70ebd0a1561da15a8d6ac0a00a8d634de",
+      "hot_start": 8388608,
+      "hot_end": 8416071,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/sqlite3.color-hybrid",
+      "hot_bytes": 27463
+    },
+    "base_hot_bytes": 27463,
+    "hot_bytes": 27463,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 1255989,
+    "exec_bytes": 1255989,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6590976,
+    "binary_bytes": 6591040,
+    "binary_delta_bytes": 64,
+    "binary_delta_pct": 0.0009710246251844947,
+    "workload": "sqlite3",
+    "config": "color-hybrid",
+    "profile": {
+      "workload": "sqlite3",
+      "binary_sha256": "2c2f14bbafffb9027a8bdbedb0930ed0b1cfc2f05900caace57b5c86b57f5e09",
+      "input_sha256": "bcf6cf2d3df2ef532fb353787bb6c45e3d3f7dbbcc27c09084da5820be4ddeaa",
+      "argv_template": [
+        ":memory:",
+        ".read \"{input}\""
+      ],
+      "fdata_sha256": "a09fad281d49091e90607076d7c35587a2427d0909abb6ff856d9125ec1996d1"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": false,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "analyzed 123 hot functions (34284 bytes); swapped 1 pairs, padded 0 functions (+0 bytes, +0.00%); L1I eff-ways 3.6->3.6 (oversub sets 0->0), DSB eff-ways 5.0->5.0 (oversub sets 6->6), conflict score 128.8->117.8 (-8.51%)",
+    "baseline": {
+      "binary_bytes": 6404080,
+      "binary_sha256": "aab6456dea9fbda36646730aa91a128d680e98b0f551b740bcc5b9e8384cd20d",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "02a0b8008773be8741279e2014644c0f6c382b0b3fe79a970097541fdf018ea3"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37191,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a494b38130becf85847af5d97b9d6b070065ddc6b8478b5bae1a8c6cac54c97"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8425856,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1192269221135853d2dcbb93df793159962b71925ee054e524e4c3dc677b57f6"
+        }
+      ],
+      "exec_bytes": 265880,
+      "function_symbols": 859,
+      "functions_sha256": "d10cf634a745fbeb7a8a2ad56b2fef63474227385fe9f538b752b0922ad16237",
+      "order_sha256": "c3601e167cdcf59aa625f64427c9500638e654dc76497091c8be570cb8977455",
+      "hot_start": 8388608,
+      "hot_end": 8425799,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.bolt-default",
+      "hot_bytes": 37191
+    },
+    "candidate": {
+      "binary_bytes": 6404128,
+      "binary_sha256": "43b8ad39e1ea88d2a84c6fc54c43acd86df66e5ea86e4d5243add8cbd0bcfdfa",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6ce8de4dd0c7290ede7bbf13cf3c0e6f524db501054569854414113d06acd3c4"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37191,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9da67e492809c7167ebf0d9095fb0a5d9f710f5f8db5174bc32622009cfa77a3"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8425856,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "b2eb8456bae097d36f2422367d644a8328fc0bdc711336f9f9e0ce03535b773b"
+        }
+      ],
+      "exec_bytes": 265880,
+      "function_symbols": 859,
+      "functions_sha256": "ce07d521c4733f2f349883a210dc6dc2ae1f63b5368fac98eee2367ace470537",
+      "order_sha256": "2444b534f72504030831007e03cb512a7faa5647a0d6c5625459ec8ff2e9c1e7",
+      "hot_start": 8388608,
+      "hot_end": 8425799,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.color-swap",
+      "hot_bytes": 37191
+    },
+    "base_hot_bytes": 37191,
+    "hot_bytes": 37191,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 265880,
+    "exec_bytes": 265880,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6404080,
+    "binary_bytes": 6404128,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007495221796104983,
+    "workload": "lua",
+    "config": "color-swap",
+    "profile": {
+      "workload": "lua",
+      "binary_sha256": "89a9ede1a60452525ceabf72da6876ca48b700909b242338219da6b6ce0cf709",
+      "input_sha256": "f15caeba6810398b82833ffb061955cbab48f076bf1de04f2873aa65b5d89341",
+      "argv_template": [
+        "{input}"
+      ],
+      "fdata_sha256": "38633be52af95831dcbbc1544b7df7cd2f1022512178cf3d16bd3e61b98ac9fd"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 123 hot functions (34284 bytes); swapped 0 pairs, padded 5 functions (+512 bytes, +1.49%); L1I eff-ways 3.6->3.4 (oversub sets 0->0), DSB eff-ways 5.0->4.5 (oversub sets 6->3), conflict score 128.8->21.0 (-83.71%)",
+    "baseline": {
+      "binary_bytes": 6404080,
+      "binary_sha256": "aab6456dea9fbda36646730aa91a128d680e98b0f551b740bcc5b9e8384cd20d",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "02a0b8008773be8741279e2014644c0f6c382b0b3fe79a970097541fdf018ea3"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37191,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a494b38130becf85847af5d97b9d6b070065ddc6b8478b5bae1a8c6cac54c97"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8425856,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1192269221135853d2dcbb93df793159962b71925ee054e524e4c3dc677b57f6"
+        }
+      ],
+      "exec_bytes": 265880,
+      "function_symbols": 859,
+      "functions_sha256": "d10cf634a745fbeb7a8a2ad56b2fef63474227385fe9f538b752b0922ad16237",
+      "order_sha256": "c3601e167cdcf59aa625f64427c9500638e654dc76497091c8be570cb8977455",
+      "hot_start": 8388608,
+      "hot_end": 8425799,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.bolt-default",
+      "hot_bytes": 37191
+    },
+    "candidate": {
+      "binary_bytes": 6404128,
+      "binary_sha256": "67f8fe25929e3337fa846e58a63b5f647f4e608ef7969863a52c0c6049e02534",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "5fa12fdd1db98ec8472f76b8f733cf7cd991cc5bd49bc83840b4c74b7f6d1292"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37703,
+          "flags": 6,
+          "type": 1,
+          "sha256": "915c13ea7326179d92cb7cb1c9ad49030f68a023a3b271953c9ba35f3f6d89ae"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8426368,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "73d97a9b5d88cce911a5d4a3776953c94e2f42d0e900b862978db2ef643742f3"
+        }
+      ],
+      "exec_bytes": 266392,
+      "function_symbols": 859,
+      "functions_sha256": "7ff15708039dcbb64c516ebc03cb1d334d6b0e7ed47d75b3a6d63a309a31f5b4",
+      "order_sha256": "c3601e167cdcf59aa625f64427c9500638e654dc76497091c8be570cb8977455",
+      "hot_start": 8388608,
+      "hot_end": 8426311,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.color-pad",
+      "hot_bytes": 37703
+    },
+    "base_hot_bytes": 37191,
+    "hot_bytes": 37703,
+    "hot_delta_bytes": 512,
+    "hot_delta_pct": 1.3766771530746686,
+    "base_exec_bytes": 265880,
+    "exec_bytes": 266392,
+    "exec_delta_bytes": 512,
+    "exec_delta_pct": 0.19256807582367985,
+    "base_binary_bytes": 6404080,
+    "binary_bytes": 6404128,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007495221796104983,
+    "workload": "lua",
+    "config": "color-pad",
+    "profile": {
+      "workload": "lua",
+      "binary_sha256": "89a9ede1a60452525ceabf72da6876ca48b700909b242338219da6b6ce0cf709",
+      "input_sha256": "f15caeba6810398b82833ffb061955cbab48f076bf1de04f2873aa65b5d89341",
+      "argv_template": [
+        "{input}"
+      ],
+      "fdata_sha256": "38633be52af95831dcbbc1544b7df7cd2f1022512178cf3d16bd3e61b98ac9fd"
+    }
+  },
+  {
+    "gate": "skipped",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "skipped (123 hot functions, 34284 bytes; L1I eff-ways=3.6/8, DSB eff-ways=0.0/4, severity=0.00000 < 0.001; no significant set conflicts)",
+    "baseline": {
+      "binary_bytes": 6404080,
+      "binary_sha256": "aab6456dea9fbda36646730aa91a128d680e98b0f551b740bcc5b9e8384cd20d",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "02a0b8008773be8741279e2014644c0f6c382b0b3fe79a970097541fdf018ea3"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37191,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a494b38130becf85847af5d97b9d6b070065ddc6b8478b5bae1a8c6cac54c97"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8425856,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1192269221135853d2dcbb93df793159962b71925ee054e524e4c3dc677b57f6"
+        }
+      ],
+      "exec_bytes": 265880,
+      "function_symbols": 859,
+      "functions_sha256": "d10cf634a745fbeb7a8a2ad56b2fef63474227385fe9f538b752b0922ad16237",
+      "order_sha256": "c3601e167cdcf59aa625f64427c9500638e654dc76497091c8be570cb8977455",
+      "hot_start": 8388608,
+      "hot_end": 8425799,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.bolt-default",
+      "hot_bytes": 37191
+    },
+    "candidate": {
+      "binary_bytes": 6404144,
+      "binary_sha256": "234dd38c4b5f547c920cb2b3ad3cae07e8495378777bd27f2c9d7ed1a8c70ff6",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "02a0b8008773be8741279e2014644c0f6c382b0b3fe79a970097541fdf018ea3"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37191,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a494b38130becf85847af5d97b9d6b070065ddc6b8478b5bae1a8c6cac54c97"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8425856,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1192269221135853d2dcbb93df793159962b71925ee054e524e4c3dc677b57f6"
+        }
+      ],
+      "exec_bytes": 265880,
+      "function_symbols": 859,
+      "functions_sha256": "d10cf634a745fbeb7a8a2ad56b2fef63474227385fe9f538b752b0922ad16237",
+      "order_sha256": "c3601e167cdcf59aa625f64427c9500638e654dc76497091c8be570cb8977455",
+      "hot_start": 8388608,
+      "hot_end": 8425799,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.color-nodsb",
+      "hot_bytes": 37191
+    },
+    "base_hot_bytes": 37191,
+    "hot_bytes": 37191,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 265880,
+    "exec_bytes": 265880,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6404080,
+    "binary_bytes": 6404144,
+    "binary_delta_bytes": 64,
+    "binary_delta_pct": 0.0009993629061473312,
+    "workload": "lua",
+    "config": "color-nodsb",
+    "profile": {
+      "workload": "lua",
+      "binary_sha256": "89a9ede1a60452525ceabf72da6876ca48b700909b242338219da6b6ce0cf709",
+      "input_sha256": "f15caeba6810398b82833ffb061955cbab48f076bf1de04f2873aa65b5d89341",
+      "argv_template": [
+        "{input}"
+      ],
+      "fdata_sha256": "38633be52af95831dcbbc1544b7df7cd2f1022512178cf3d16bd3e61b98ac9fd"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": false,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 123 hot functions (34284 bytes); swapped 1 pairs, padded 5 functions (+512 bytes, +1.49%); L1I eff-ways 3.6->3.4 (oversub sets 0->0), DSB eff-ways 5.0->4.5 (oversub sets 6->3), conflict score 127.6->20.9 (-83.61%)",
+    "baseline": {
+      "binary_bytes": 6404080,
+      "binary_sha256": "aab6456dea9fbda36646730aa91a128d680e98b0f551b740bcc5b9e8384cd20d",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "02a0b8008773be8741279e2014644c0f6c382b0b3fe79a970097541fdf018ea3"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37191,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a494b38130becf85847af5d97b9d6b070065ddc6b8478b5bae1a8c6cac54c97"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8425856,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1192269221135853d2dcbb93df793159962b71925ee054e524e4c3dc677b57f6"
+        }
+      ],
+      "exec_bytes": 265880,
+      "function_symbols": 859,
+      "functions_sha256": "d10cf634a745fbeb7a8a2ad56b2fef63474227385fe9f538b752b0922ad16237",
+      "order_sha256": "c3601e167cdcf59aa625f64427c9500638e654dc76497091c8be570cb8977455",
+      "hot_start": 8388608,
+      "hot_end": 8425799,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.bolt-default",
+      "hot_bytes": 37191
+    },
+    "candidate": {
+      "binary_bytes": 6404160,
+      "binary_sha256": "3083801a9fb88b683334f8de3f29d2a90a857d64424ece20dce68d5e80775596",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8aa07ac9f5f485a05c93bbaebf483b0ab3a6b66c7489a3505b7fa0c5b417a1ed"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37703,
+          "flags": 6,
+          "type": 1,
+          "sha256": "fe4b2bec6b5c6ef6ecde6ac6f080b2ab40aa0655b210bbdf0c6147eebb26a640"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8426368,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4bd4fa77adf0748f9c07f6311db9013471060466f6fb98f15848d36757b20f4c"
+        }
+      ],
+      "exec_bytes": 266392,
+      "function_symbols": 859,
+      "functions_sha256": "324ceda8d45aed10c0b9edf1a5941d4f269e2c4f07d19b4a2d85473d7fd64e64",
+      "order_sha256": "2444b534f72504030831007e03cb512a7faa5647a0d6c5625459ec8ff2e9c1e7",
+      "hot_start": 8388608,
+      "hot_end": 8426311,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.color-nosib",
+      "hot_bytes": 37703
+    },
+    "base_hot_bytes": 37191,
+    "hot_bytes": 37703,
+    "hot_delta_bytes": 512,
+    "hot_delta_pct": 1.3766771530746686,
+    "base_exec_bytes": 265880,
+    "exec_bytes": 266392,
+    "exec_delta_bytes": 512,
+    "exec_delta_pct": 0.19256807582367985,
+    "base_binary_bytes": 6404080,
+    "binary_bytes": 6404160,
+    "binary_delta_bytes": 80,
+    "binary_delta_pct": 0.001249203632684164,
+    "workload": "lua",
+    "config": "color-nosib",
+    "profile": {
+      "workload": "lua",
+      "binary_sha256": "89a9ede1a60452525ceabf72da6876ca48b700909b242338219da6b6ce0cf709",
+      "input_sha256": "f15caeba6810398b82833ffb061955cbab48f076bf1de04f2873aa65b5d89341",
+      "argv_template": [
+        "{input}"
+      ],
+      "fdata_sha256": "38633be52af95831dcbbc1544b7df7cd2f1022512178cf3d16bd3e61b98ac9fd"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": false,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 123 hot functions (34284 bytes); swapped 1 pairs, padded 5 functions (+512 bytes, +1.49%); L1I eff-ways 3.6->3.4 (oversub sets 0->0), DSB eff-ways 5.0->4.5 (oversub sets 6->3), conflict score 128.8->21.0 (-83.73%)",
+    "baseline": {
+      "binary_bytes": 6404080,
+      "binary_sha256": "aab6456dea9fbda36646730aa91a128d680e98b0f551b740bcc5b9e8384cd20d",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "02a0b8008773be8741279e2014644c0f6c382b0b3fe79a970097541fdf018ea3"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37191,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a494b38130becf85847af5d97b9d6b070065ddc6b8478b5bae1a8c6cac54c97"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8425856,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1192269221135853d2dcbb93df793159962b71925ee054e524e4c3dc677b57f6"
+        }
+      ],
+      "exec_bytes": 265880,
+      "function_symbols": 859,
+      "functions_sha256": "d10cf634a745fbeb7a8a2ad56b2fef63474227385fe9f538b752b0922ad16237",
+      "order_sha256": "c3601e167cdcf59aa625f64427c9500638e654dc76497091c8be570cb8977455",
+      "hot_start": 8388608,
+      "hot_end": 8425799,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.bolt-default",
+      "hot_bytes": 37191
+    },
+    "candidate": {
+      "binary_bytes": 6404128,
+      "binary_sha256": "c2e7106d9bd727b17c517327546527d04a645c357ee29146c2c9dd7386573bd4",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7059d884ccca3442a851e8c6923c3f91e17736b9ba65a92a493707a5acef96a2"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1424,
+          "flags": 6,
+          "type": 1,
+          "sha256": "0e90ccc51042b59f1d651ac9ba5c429b343867ef6808d21d2278075e10074aa4"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203952,
+          "size": 192032,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8aa07ac9f5f485a05c93bbaebf483b0ab3a6b66c7489a3505b7fa0c5b417a1ed"
+        },
+        {
+          "name": ".fini",
+          "address": 4395984,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 37703,
+          "flags": 6,
+          "type": 1,
+          "sha256": "fe4b2bec6b5c6ef6ecde6ac6f080b2ab40aa0655b210bbdf0c6147eebb26a640"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8426368,
+          "size": 35193,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4bd4fa77adf0748f9c07f6311db9013471060466f6fb98f15848d36757b20f4c"
+        }
+      ],
+      "exec_bytes": 266392,
+      "function_symbols": 859,
+      "functions_sha256": "324ceda8d45aed10c0b9edf1a5941d4f269e2c4f07d19b4a2d85473d7fd64e64",
+      "order_sha256": "2444b534f72504030831007e03cb512a7faa5647a0d6c5625459ec8ff2e9c1e7",
+      "hot_start": 8388608,
+      "hot_end": 8426311,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/lua.color-hybrid",
+      "hot_bytes": 37703
+    },
+    "base_hot_bytes": 37191,
+    "hot_bytes": 37703,
+    "hot_delta_bytes": 512,
+    "hot_delta_pct": 1.3766771530746686,
+    "base_exec_bytes": 265880,
+    "exec_bytes": 266392,
+    "exec_delta_bytes": 512,
+    "exec_delta_pct": 0.19256807582367985,
+    "base_binary_bytes": 6404080,
+    "binary_bytes": 6404128,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007495221796104983,
+    "workload": "lua",
+    "config": "color-hybrid",
+    "profile": {
+      "workload": "lua",
+      "binary_sha256": "89a9ede1a60452525ceabf72da6876ca48b700909b242338219da6b6ce0cf709",
+      "input_sha256": "f15caeba6810398b82833ffb061955cbab48f076bf1de04f2873aa65b5d89341",
+      "argv_template": [
+        "{input}"
+      ],
+      "fdata_sha256": "38633be52af95831dcbbc1544b7df7cd2f1022512178cf3d16bd3e61b98ac9fd"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": false,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 10672 hot functions (3625400 bytes); swapped 22 pairs, padded 0 functions (+0 bytes, +0.00%); L1I eff-ways 136.6->130.7 (oversub sets 63->62), DSB eff-ways 177.5->177.5 (oversub sets 32->32), conflict score 18164697.2->17748970.0 (-2.29%)",
+    "baseline": {
+      "binary_bytes": 229023696,
+      "binary_sha256": "ae8369330c9f43aa1495bb00f2e82eb9f4eca1f91e5e7023f9d7c8ea1d4cc292",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 12365824,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "153182f7e60d00c9dfbdbf160c7be34cc97e7ab5edfb4e05d3ea9d9a24be10cb"
+        },
+        {
+          "name": ".plt",
+          "address": 12365856,
+          "size": 4560,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7eb34c30f3efe196ccb5cf47cc782b48347652ba51affacf726e0d7ddf31ef95"
+        },
+        {
+          "name": ".plt.got",
+          "address": 12370416,
+          "size": 192,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e61ce9cd9cf037a89e68c10f0c60fc837a0c32bcc87aadcf71822b7b73d69c36"
+        },
+        {
+          "name": ".plt.sec",
+          "address": 12370608,
+          "size": 4544,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8bcc3ad01f6026021cac67ab0346b4c692650bf0ffd902c1bfb501d3f6762a45"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 12375168,
+          "size": 106758384,
+          "flags": 6,
+          "type": 1,
+          "sha256": "a774af50f7c1e0fd7ef74f8988c9c365f812b250711de72300165d6c1bb03c80"
+        },
+        {
+          "name": ".fini",
+          "address": 119133552,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 163577856,
+          "size": 4041919,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ea666f047c583f3f95ee401eecc349b2d58e79ef6e60437a982b9249d6e7d949"
+        },
+        {
+          "name": ".text.cold",
+          "address": 167619776,
+          "size": 11983725,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a7b2755b979fa34cf7b2008542607cc51d2e7369809f67ff9978d78232e34bd"
+        }
+      ],
+      "exec_bytes": 122793364,
+      "function_symbols": 279680,
+      "functions_sha256": "21c500fd4b4236e109be23f8e63a9445ad2f6759e11abd85f239f8c99ecff80e",
+      "order_sha256": "3fdcae8b0eca961619de6aa3dce7f69b9dc0ba006eb2911b2232fec4a6eb1410",
+      "hot_start": 163577856,
+      "hot_end": 167619775,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/clang.bolt-default",
+      "hot_bytes": 4041919
+    },
+    "candidate": {
+      "binary_bytes": 229023744,
+      "binary_sha256": "3e7e39b65f837790ef6645d1c1455e21b528d2ecb58fe69d579c591e4ac25767",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 12365824,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "153182f7e60d00c9dfbdbf160c7be34cc97e7ab5edfb4e05d3ea9d9a24be10cb"
+        },
+        {
+          "name": ".plt",
+          "address": 12365856,
+          "size": 4560,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7eb34c30f3efe196ccb5cf47cc782b48347652ba51affacf726e0d7ddf31ef95"
+        },
+        {
+          "name": ".plt.got",
+          "address": 12370416,
+          "size": 192,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e61ce9cd9cf037a89e68c10f0c60fc837a0c32bcc87aadcf71822b7b73d69c36"
+        },
+        {
+          "name": ".plt.sec",
+          "address": 12370608,
+          "size": 4544,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8bcc3ad01f6026021cac67ab0346b4c692650bf0ffd902c1bfb501d3f6762a45"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 12375168,
+          "size": 106758384,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1fce425eb3de99eba9bf4eda318e51f742822113d0bd21a4c850be553e91bb50"
+        },
+        {
+          "name": ".fini",
+          "address": 119133552,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 163577856,
+          "size": 4042047,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e94f40519059df69055737453225b01ec9236bc2d73bcb748f2cc8d5a7f03be9"
+        },
+        {
+          "name": ".text.cold",
+          "address": 167619904,
+          "size": 11983597,
+          "flags": 6,
+          "type": 1,
+          "sha256": "f45fb0ac36517f2b9a29bc7427b803c296480f5e938234a6f3ad7ce8b9aaab9c"
+        }
+      ],
+      "exec_bytes": 122793364,
+      "function_symbols": 279680,
+      "functions_sha256": "6754f7e705656834060f69b043acaba36baf9c984a4b54e3efd22c8fda69cb7a",
+      "order_sha256": "bc8764506adbf12cc9d126628c12ff389ff647a090fdc4304a24ec8433de16cc",
+      "hot_start": 163577856,
+      "hot_end": 167619903,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/clang.color-swap",
+      "hot_bytes": 4042047
+    },
+    "base_hot_bytes": 4041919,
+    "hot_bytes": 4042047,
+    "hot_delta_bytes": 128,
+    "hot_delta_pct": 0.0031668125957002107,
+    "base_exec_bytes": 122793364,
+    "exec_bytes": 122793364,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 229023696,
+    "binary_bytes": 229023744,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 2.0958529985473644e-05,
+    "workload": "clang",
+    "config": "color-swap",
+    "profile": {
+      "workload": "clang",
+      "binary_sha256": "2a830fcd8b77c8802b79509a35bcfafc76cc2f8b3d3be50505f52b167416ab78",
+      "input_sha256": "9ca336fbcbff9f1d78b4f45b6a19583fcc097192310dd2f5f6cd43b9a33d7d69",
+      "argv_template": [
+        "-resource-dir",
+        "{resource}",
+        "-O2",
+        "-S",
+        "-o",
+        "-",
+        "{input}"
+      ],
+      "fdata_sha256": "6101072f0ec8dcf2e0b2e5bfd4a28aa2d4bb0fb31e0e94098bfdcb48deb7a904"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": true,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 10672 hot functions (3625400 bytes); swapped 0 pairs, padded 8 functions (+1664 bytes, +0.05%); L1I eff-ways 136.6->118.0 (oversub sets 63->63), DSB eff-ways 177.5->139.8 (oversub sets 32->32), conflict score 18164697.2->16739660.5 (-7.85%)",
+    "baseline": {
+      "binary_bytes": 229023696,
+      "binary_sha256": "ae8369330c9f43aa1495bb00f2e82eb9f4eca1f91e5e7023f9d7c8ea1d4cc292",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 12365824,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "153182f7e60d00c9dfbdbf160c7be34cc97e7ab5edfb4e05d3ea9d9a24be10cb"
+        },
+        {
+          "name": ".plt",
+          "address": 12365856,
+          "size": 4560,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7eb34c30f3efe196ccb5cf47cc782b48347652ba51affacf726e0d7ddf31ef95"
+        },
+        {
+          "name": ".plt.got",
+          "address": 12370416,
+          "size": 192,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e61ce9cd9cf037a89e68c10f0c60fc837a0c32bcc87aadcf71822b7b73d69c36"
+        },
+        {
+          "name": ".plt.sec",
+          "address": 12370608,
+          "size": 4544,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8bcc3ad01f6026021cac67ab0346b4c692650bf0ffd902c1bfb501d3f6762a45"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 12375168,
+          "size": 106758384,
+          "flags": 6,
+          "type": 1,
+          "sha256": "a774af50f7c1e0fd7ef74f8988c9c365f812b250711de72300165d6c1bb03c80"
+        },
+        {
+          "name": ".fini",
+          "address": 119133552,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 163577856,
+          "size": 4041919,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ea666f047c583f3f95ee401eecc349b2d58e79ef6e60437a982b9249d6e7d949"
+        },
+        {
+          "name": ".text.cold",
+          "address": 167619776,
+          "size": 11983725,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a7b2755b979fa34cf7b2008542607cc51d2e7369809f67ff9978d78232e34bd"
+        }
+      ],
+      "exec_bytes": 122793364,
+      "function_symbols": 279680,
+      "functions_sha256": "21c500fd4b4236e109be23f8e63a9445ad2f6759e11abd85f239f8c99ecff80e",
+      "order_sha256": "3fdcae8b0eca961619de6aa3dce7f69b9dc0ba006eb2911b2232fec4a6eb1410",
+      "hot_start": 163577856,
+      "hot_end": 167619775,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/clang.bolt-default",
+      "hot_bytes": 4041919
+    },
+    "candidate": {
+      "binary_bytes": 229025408,
+      "binary_sha256": "4ca4c411e6808f5e58f25ba4b7dc77de622f1a183e915a4966522df4a36b0f98",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 12365824,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "153182f7e60d00c9dfbdbf160c7be34cc97e7ab5edfb4e05d3ea9d9a24be10cb"
+        },
+        {
+          "name": ".plt",
+          "address": 12365856,
+          "size": 4560,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7eb34c30f3efe196ccb5cf47cc782b48347652ba51affacf726e0d7ddf31ef95"
+        },
+        {
+          "name": ".plt.got",
+          "address": 12370416,
+          "size": 192,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e61ce9cd9cf037a89e68c10f0c60fc837a0c32bcc87aadcf71822b7b73d69c36"
+        },
+        {
+          "name": ".plt.sec",
+          "address": 12370608,
+          "size": 4544,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8bcc3ad01f6026021cac67ab0346b4c692650bf0ffd902c1bfb501d3f6762a45"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 12375168,
+          "size": 106758384,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1724eab0943157f434624d4e8a084b5b2697036f4f0c402a1b1f3dadc3239151"
+        },
+        {
+          "name": ".fini",
+          "address": 119133552,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 163577856,
+          "size": 4043583,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1ce80960066442467a149f2870317229b41f897d3ca849c9034625637bc4185c"
+        },
+        {
+          "name": ".text.cold",
+          "address": 167621440,
+          "size": 11983725,
+          "flags": 6,
+          "type": 1,
+          "sha256": "1c1ea3525431294cc4f725c65f593a27e78016e0b0f8252720896c14c4be6ba1"
+        }
+      ],
+      "exec_bytes": 122795028,
+      "function_symbols": 279680,
+      "functions_sha256": "d9f28f95e81e98e2dad71e47f882c3e79a0c9ad92185964ef250dd80bca2ba6d",
+      "order_sha256": "3fdcae8b0eca961619de6aa3dce7f69b9dc0ba006eb2911b2232fec4a6eb1410",
+      "hot_start": 163577856,
+      "hot_end": 167621439,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/clang.color-pad",
+      "hot_bytes": 4043583
+    },
+    "base_hot_bytes": 4041919,
+    "hot_bytes": 4043583,
+    "hot_delta_bytes": 1664,
+    "hot_delta_pct": 0.041168563744102736,
+    "base_exec_bytes": 122793364,
+    "exec_bytes": 122795028,
+    "exec_delta_bytes": 1664,
+    "exec_delta_pct": 0.0013551220894966278,
+    "base_binary_bytes": 229023696,
+    "binary_bytes": 229025408,
+    "binary_delta_bytes": 1712,
+    "binary_delta_pct": 0.0007475209028152265,
+    "workload": "clang",
+    "config": "color-pad",
+    "profile": {
+      "workload": "clang",
+      "binary_sha256": "2a830fcd8b77c8802b79509a35bcfafc76cc2f8b3d3be50505f52b167416ab78",
+      "input_sha256": "9ca336fbcbff9f1d78b4f45b6a19583fcc097192310dd2f5f6cd43b9a33d7d69",
+      "argv_template": [
+        "-resource-dir",
+        "{resource}",
+        "-O2",
+        "-S",
+        "-o",
+        "-",
+        "{input}"
+      ],
+      "fdata_sha256": "6101072f0ec8dcf2e0b2e5bfd4a28aa2d4bb0fb31e0e94098bfdcb48deb7a904"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": false,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 10672 hot functions (3625400 bytes); swapped 17 pairs, padded 3 functions (+384 bytes, +0.01%); L1I eff-ways 136.6->104.1 (oversub sets 63->63), DSB eff-ways 0.0->0.0 (oversub sets 0->0), conflict score 6333233.4->5844404.9 (-7.72%)",
+    "baseline": {
+      "binary_bytes": 229023696,
+      "binary_sha256": "ae8369330c9f43aa1495bb00f2e82eb9f4eca1f91e5e7023f9d7c8ea1d4cc292",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 12365824,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "153182f7e60d00c9dfbdbf160c7be34cc97e7ab5edfb4e05d3ea9d9a24be10cb"
+        },
+        {
+          "name": ".plt",
+          "address": 12365856,
+          "size": 4560,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7eb34c30f3efe196ccb5cf47cc782b48347652ba51affacf726e0d7ddf31ef95"
+        },
+        {
+          "name": ".plt.got",
+          "address": 12370416,
+          "size": 192,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e61ce9cd9cf037a89e68c10f0c60fc837a0c32bcc87aadcf71822b7b73d69c36"
+        },
+        {
+          "name": ".plt.sec",
+          "address": 12370608,
+          "size": 4544,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8bcc3ad01f6026021cac67ab0346b4c692650bf0ffd902c1bfb501d3f6762a45"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 12375168,
+          "size": 106758384,
+          "flags": 6,
+          "type": 1,
+          "sha256": "a774af50f7c1e0fd7ef74f8988c9c365f812b250711de72300165d6c1bb03c80"
+        },
+        {
+          "name": ".fini",
+          "address": 119133552,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 163577856,
+          "size": 4041919,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ea666f047c583f3f95ee401eecc349b2d58e79ef6e60437a982b9249d6e7d949"
+        },
+        {
+          "name": ".text.cold",
+          "address": 167619776,
+          "size": 11983725,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a7b2755b979fa34cf7b2008542607cc51d2e7369809f67ff9978d78232e34bd"
+        }
+      ],
+      "exec_bytes": 122793364,
+      "function_symbols": 279680,
+      "functions_sha256": "21c500fd4b4236e109be23f8e63a9445ad2f6759e11abd85f239f8c99ecff80e",
+      "order_sha256": "3fdcae8b0eca961619de6aa3dce7f69b9dc0ba006eb2911b2232fec4a6eb1410",
+      "hot_start": 163577856,
+      "hot_end": 167619775,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/clang.bolt-default",
+      "hot_bytes": 4041919
+    },
+    "candidate": {
+      "binary_bytes": 229024208,
+      "binary_sha256": "be9f0345d99b3f6b70c3ef641b4a38a35601c8d49f0d392d8421f5a6168beacd",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 12365824,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "153182f7e60d00c9dfbdbf160c7be34cc97e7ab5edfb4e05d3ea9d9a24be10cb"
+        },
+        {
+          "name": ".plt",
+          "address": 12365856,
+          "size": 4560,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7eb34c30f3efe196ccb5cf47cc782b48347652ba51affacf726e0d7ddf31ef95"
+        },
+        {
+          "name": ".plt.got",
+          "address": 12370416,
+          "size": 192,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e61ce9cd9cf037a89e68c10f0c60fc837a0c32bcc87aadcf71822b7b73d69c36"
+        },
+        {
+          "name": ".plt.sec",
+          "address": 12370608,
+          "size": 4544,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8bcc3ad01f6026021cac67ab0346b4c692650bf0ffd902c1bfb501d3f6762a45"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 12375168,
+          "size": 106758384,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4c4e8ae6cda063f1033a82f40362151ad3e9caaa0c6615b1e469c980f33d5f55"
+        },
+        {
+          "name": ".fini",
+          "address": 119133552,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 163577856,
+          "size": 4042495,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4ac8a1504a64ee56dd75c8e189f54cce7bc14552f8d7ebefcf13d717b8a694ab"
+        },
+        {
+          "name": ".text.cold",
+          "address": 167620352,
+          "size": 11983597,
+          "flags": 6,
+          "type": 1,
+          "sha256": "5d440237cc611992a3a32515658a4e0345d129e6bae72774b1187dbbc7f4f5cc"
+        }
+      ],
+      "exec_bytes": 122793812,
+      "function_symbols": 279680,
+      "functions_sha256": "d7bad7478f4f9dd2e6c794da22b551cdc04504b6470fef7a341ac6646e438e4e",
+      "order_sha256": "2f04005eb1dc75c93b7e8e7a9d95fc9049112a9828d8b34e022b7157f9f340fb",
+      "hot_start": 163577856,
+      "hot_end": 167620351,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/clang.color-nodsb",
+      "hot_bytes": 4042495
+    },
+    "base_hot_bytes": 4041919,
+    "hot_bytes": 4042495,
+    "hot_delta_bytes": 576,
+    "hot_delta_pct": 0.014250656680650947,
+    "base_exec_bytes": 122793364,
+    "exec_bytes": 122793812,
+    "exec_delta_bytes": 448,
+    "exec_delta_pct": 0.0003648405625567844,
+    "base_binary_bytes": 229023696,
+    "binary_bytes": 229024208,
+    "binary_delta_bytes": 512,
+    "binary_delta_pct": 0.00022355765317838553,
+    "workload": "clang",
+    "config": "color-nodsb",
+    "profile": {
+      "workload": "clang",
+      "binary_sha256": "2a830fcd8b77c8802b79509a35bcfafc76cc2f8b3d3be50505f52b167416ab78",
+      "input_sha256": "9ca336fbcbff9f1d78b4f45b6a19583fcc097192310dd2f5f6cd43b9a33d7d69",
+      "argv_template": [
+        "-resource-dir",
+        "{resource}",
+        "-O2",
+        "-S",
+        "-o",
+        "-",
+        "{input}"
+      ],
+      "fdata_sha256": "6101072f0ec8dcf2e0b2e5bfd4a28aa2d4bb0fb31e0e94098bfdcb48deb7a904"
+    }
+  },
+  {
+    "gate": "committed",
+    "require_identical": false,
+    "exec_equal": false,
+    "functions_equal": false,
+    "order_equal": false,
+    "hot_equal": false,
+    "passed": true,
+    "coloring_summary": "analyzed 10672 hot functions (3625400 bytes); swapped 22 pairs, padded 8 functions (+768 bytes, +0.02%); L1I eff-ways 136.6->98.7 (oversub sets 63->63), DSB eff-ways 177.5->140.6 (oversub sets 32->32), conflict score 18164697.2->16591551.8 (-8.66%)",
+    "baseline": {
+      "binary_bytes": 229023696,
+      "binary_sha256": "ae8369330c9f43aa1495bb00f2e82eb9f4eca1f91e5e7023f9d7c8ea1d4cc292",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 12365824,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "153182f7e60d00c9dfbdbf160c7be34cc97e7ab5edfb4e05d3ea9d9a24be10cb"
+        },
+        {
+          "name": ".plt",
+          "address": 12365856,
+          "size": 4560,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7eb34c30f3efe196ccb5cf47cc782b48347652ba51affacf726e0d7ddf31ef95"
+        },
+        {
+          "name": ".plt.got",
+          "address": 12370416,
+          "size": 192,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e61ce9cd9cf037a89e68c10f0c60fc837a0c32bcc87aadcf71822b7b73d69c36"
+        },
+        {
+          "name": ".plt.sec",
+          "address": 12370608,
+          "size": 4544,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8bcc3ad01f6026021cac67ab0346b4c692650bf0ffd902c1bfb501d3f6762a45"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 12375168,
+          "size": 106758384,
+          "flags": 6,
+          "type": 1,
+          "sha256": "a774af50f7c1e0fd7ef74f8988c9c365f812b250711de72300165d6c1bb03c80"
+        },
+        {
+          "name": ".fini",
+          "address": 119133552,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 163577856,
+          "size": 4041919,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ea666f047c583f3f95ee401eecc349b2d58e79ef6e60437a982b9249d6e7d949"
+        },
+        {
+          "name": ".text.cold",
+          "address": 167619776,
+          "size": 11983725,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9a7b2755b979fa34cf7b2008542607cc51d2e7369809f67ff9978d78232e34bd"
+        }
+      ],
+      "exec_bytes": 122793364,
+      "function_symbols": 279680,
+      "functions_sha256": "21c500fd4b4236e109be23f8e63a9445ad2f6759e11abd85f239f8c99ecff80e",
+      "order_sha256": "3fdcae8b0eca961619de6aa3dce7f69b9dc0ba006eb2911b2232fec4a6eb1410",
+      "hot_start": 163577856,
+      "hot_end": 167619775,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/clang.bolt-default",
+      "hot_bytes": 4041919
+    },
+    "candidate": {
+      "binary_bytes": 229024528,
+      "binary_sha256": "32dcacc1af06126208fc8eb06016d2dd8bf663b006b54b5bd10741a7aabfce98",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 12365824,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "153182f7e60d00c9dfbdbf160c7be34cc97e7ab5edfb4e05d3ea9d9a24be10cb"
+        },
+        {
+          "name": ".plt",
+          "address": 12365856,
+          "size": 4560,
+          "flags": 6,
+          "type": 1,
+          "sha256": "7eb34c30f3efe196ccb5cf47cc782b48347652ba51affacf726e0d7ddf31ef95"
+        },
+        {
+          "name": ".plt.got",
+          "address": 12370416,
+          "size": 192,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e61ce9cd9cf037a89e68c10f0c60fc837a0c32bcc87aadcf71822b7b73d69c36"
+        },
+        {
+          "name": ".plt.sec",
+          "address": 12370608,
+          "size": 4544,
+          "flags": 6,
+          "type": 1,
+          "sha256": "8bcc3ad01f6026021cac67ab0346b4c692650bf0ffd902c1bfb501d3f6762a45"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 12375168,
+          "size": 106758384,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e93d2cd8200d0f6f57911fb0a2d587580cffc1caa128e0f95a9edf283d5eef05"
+        },
+        {
+          "name": ".fini",
+          "address": 119133552,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 163577856,
+          "size": 4042815,
+          "flags": 6,
+          "type": 1,
+          "sha256": "fe7c570d16d8fd981c52f512b29cc0c708a2b113c8a640a80fcfce072578f2f0"
+        },
+        {
+          "name": ".text.cold",
+          "address": 167620672,
+          "size": 11983597,
+          "flags": 6,
+          "type": 1,
+          "sha256": "9fa75813a5a86b1c977fdcdc9173e4073b7b753e1c8518798eb9d7bf669a2e36"
+        }
+      ],
+      "exec_bytes": 122794132,
+      "function_symbols": 279680,
+      "functions_sha256": "487f072d48c293e02aa3c046eb19312ff87072cf3614b04885abf054e785a926",
+      "order_sha256": "bc8764506adbf12cc9d126628c12ff389ff647a090fdc4304a24ec8433de16cc",
+      "hot_start": 163577856,
+      "hot_end": 167620671,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/clang.color-hybrid",
+      "hot_bytes": 4042815
+    },
+    "base_hot_bytes": 4041919,
+    "hot_bytes": 4042815,
+    "hot_delta_bytes": 896,
+    "hot_delta_pct": 0.022167688169901476,
+    "base_exec_bytes": 122793364,
+    "exec_bytes": 122794132,
+    "exec_delta_bytes": 768,
+    "exec_delta_pct": 0.000625440964383059,
+    "base_binary_bytes": 229023696,
+    "binary_bytes": 229024528,
+    "binary_delta_bytes": 832,
+    "binary_delta_pct": 0.0003632811864148765,
+    "workload": "clang",
+    "config": "color-hybrid",
+    "profile": {
+      "workload": "clang",
+      "binary_sha256": "2a830fcd8b77c8802b79509a35bcfafc76cc2f8b3d3be50505f52b167416ab78",
+      "input_sha256": "9ca336fbcbff9f1d78b4f45b6a19583fcc097192310dd2f5f6cd43b9a33d7d69",
+      "argv_template": [
+        "-resource-dir",
+        "{resource}",
+        "-O2",
+        "-S",
+        "-o",
+        "-",
+        "{input}"
+      ],
+      "fdata_sha256": "6101072f0ec8dcf2e0b2e5bfd4a28aa2d4bb0fb31e0e94098bfdcb48deb7a904"
+    }
+  },
+  {
+    "gate": "skipped",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "skipped (44 hot functions, 18599 bytes; L1I eff-ways=3.6/8, DSB eff-ways=6.1/4, severity=0.00003 < 0.001; no significant set conflicts)",
+    "baseline": {
+      "binary_bytes": 6458976,
+      "binary_sha256": "d952c9e72dafe738d0318879738156fd64ca2577e9b7a87ece032ea5d7b965fe",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "414b1f88da5268a0da5fe75c4c5ba87fc2ef385f8614aae61763b59bbc123b9d"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1280,
+          "flags": 6,
+          "type": 1,
+          "sha256": "2bc8254f4bd6bcc21a19faecb8f41a37b993ac2e16bd2f102766f65a83440faa"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203840,
+          "size": 793461,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ed38f7c63bf38df28f7f83f37b8f8d572a092a63830ae5f9e655558bd950180e"
+        },
+        {
+          "name": ".fini",
+          "address": 4997304,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 19954,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e21cff0c682afa7ed4bce6c66c59cca993ccb2294a7afb788b992ea22927e831"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8408576,
+          "size": 59847,
+          "flags": 6,
+          "type": 1,
+          "sha256": "55d25207ace5bba96eb9ec3a2cf4ce39be29c360e656becb0a70f82819a8e655"
+        }
+      ],
+      "exec_bytes": 874582,
+      "function_symbols": 1076,
+      "functions_sha256": "41beb4c7a50a63d0ae9c2fdeb33faf79042274f8b832957d8c80a4a3d838a094",
+      "order_sha256": "db91f51c86af9b4cbb099c64bb51f94dc1f80d4bd792fdbb0fe0e71eb239e502",
+      "hot_start": 8388608,
+      "hot_end": 8408562,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/zstd.bolt-default",
+      "hot_bytes": 19954
+    },
+    "candidate": {
+      "binary_bytes": 6459024,
+      "binary_sha256": "cf1a09c51dd815d4b4a344fdeccdaec79d499d00e27f4611b31b5899105bde66",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4202496,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "414b1f88da5268a0da5fe75c4c5ba87fc2ef385f8614aae61763b59bbc123b9d"
+        },
+        {
+          "name": ".plt",
+          "address": 4202528,
+          "size": 1280,
+          "flags": 6,
+          "type": 1,
+          "sha256": "2bc8254f4bd6bcc21a19faecb8f41a37b993ac2e16bd2f102766f65a83440faa"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4203840,
+          "size": 793461,
+          "flags": 6,
+          "type": 1,
+          "sha256": "ed38f7c63bf38df28f7f83f37b8f8d572a092a63830ae5f9e655558bd950180e"
+        },
+        {
+          "name": ".fini",
+          "address": 4997304,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 19954,
+          "flags": 6,
+          "type": 1,
+          "sha256": "e21cff0c682afa7ed4bce6c66c59cca993ccb2294a7afb788b992ea22927e831"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8408576,
+          "size": 59847,
+          "flags": 6,
+          "type": 1,
+          "sha256": "55d25207ace5bba96eb9ec3a2cf4ce39be29c360e656becb0a70f82819a8e655"
+        }
+      ],
+      "exec_bytes": 874582,
+      "function_symbols": 1076,
+      "functions_sha256": "41beb4c7a50a63d0ae9c2fdeb33faf79042274f8b832957d8c80a4a3d838a094",
+      "order_sha256": "db91f51c86af9b4cbb099c64bb51f94dc1f80d4bd792fdbb0fe0e71eb239e502",
+      "hot_start": 8388608,
+      "hot_end": 8408562,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/zstd.color-hybrid",
+      "hot_bytes": 19954
+    },
+    "base_hot_bytes": 19954,
+    "hot_bytes": 19954,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 874582,
+    "exec_bytes": 874582,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6458976,
+    "binary_bytes": 6459024,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007431518556501836,
+    "workload": "zstd",
+    "config": "color-hybrid",
+    "profile": {
+      "workload": "zstd",
+      "binary_sha256": "0865b50ded5f4e3e84ca815a59f87d9fe3f3799fa5eb838ab0b3277012c90cd4",
+      "input_sha256": "b2586027f96658ad46755a2f0ebd33a5570dccccee07505bbfc0dbb2bf34fb7b",
+      "argv_template": [
+        "-3",
+        "-q",
+        "-f",
+        "{input}",
+        "-o",
+        "{output}"
+      ],
+      "fdata_sha256": "e64f6c0b1d39cb6e0aa52f1e062fe1ea472fbf3d929235c3e24779c9cf378a23"
+    }
+  },
+  {
+    "gate": "skipped",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "skipped (<2 hot functions)",
+    "baseline": {
+      "binary_bytes": 6297392,
+      "binary_sha256": "9b68c471aba104983b39fa337df6adc84eb30c1d2d69c89f5b77c92998591446",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c3945262b32ae1241e115fc13b1ae408e3fb8d722dcef4e1a90c8bdc1f116a0e"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4b62fe5c0e477ae1dc99c0464a472ae842656814a4288d5c837e6530a908a3e1"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 762,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c99a3bfd20f4cc308bc2ccac5e8f1a6c55de88da3a247fa2d3afdbfeda056b27"
+        },
+        {
+          "name": ".fini",
+          "address": 4199276,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 157,
+          "flags": 6,
+          "type": 1,
+          "sha256": "41b4a1afa7778c6645b3e5c11abc3b809a320ea4b1bb188b562788f8e50fa696"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8388800,
+          "size": 120,
+          "flags": 6,
+          "type": 1,
+          "sha256": "79cf1416af3b5e639b8c99135f943349b522256cfa8bce5b52318bb27891edbe"
+        }
+      ],
+      "exec_bytes": 1159,
+      "function_symbols": 11,
+      "functions_sha256": "a1d3297d4162adbb37da3cb0a5302b1c6106797e7a91121abb6d559fb311a56a",
+      "order_sha256": "31affcb10a337401ed136ee0af38da5dfa954f04a7f51879f28a8fac1efc0d39",
+      "hot_start": 8388608,
+      "hot_end": 8388765,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_compute_tight.bolt-default",
+      "hot_bytes": 157
+    },
+    "candidate": {
+      "binary_bytes": 6297440,
+      "binary_sha256": "0841e1adce5e8a612779700e95c6f81b19fefddc669dc14f336fc58edc27251f",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c3945262b32ae1241e115fc13b1ae408e3fb8d722dcef4e1a90c8bdc1f116a0e"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4b62fe5c0e477ae1dc99c0464a472ae842656814a4288d5c837e6530a908a3e1"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 762,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c99a3bfd20f4cc308bc2ccac5e8f1a6c55de88da3a247fa2d3afdbfeda056b27"
+        },
+        {
+          "name": ".fini",
+          "address": 4199276,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 157,
+          "flags": 6,
+          "type": 1,
+          "sha256": "41b4a1afa7778c6645b3e5c11abc3b809a320ea4b1bb188b562788f8e50fa696"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8388800,
+          "size": 120,
+          "flags": 6,
+          "type": 1,
+          "sha256": "79cf1416af3b5e639b8c99135f943349b522256cfa8bce5b52318bb27891edbe"
+        }
+      ],
+      "exec_bytes": 1159,
+      "function_symbols": 11,
+      "functions_sha256": "a1d3297d4162adbb37da3cb0a5302b1c6106797e7a91121abb6d559fb311a56a",
+      "order_sha256": "31affcb10a337401ed136ee0af38da5dfa954f04a7f51879f28a8fac1efc0d39",
+      "hot_start": 8388608,
+      "hot_end": 8388765,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_compute_tight.color-hybrid",
+      "hot_bytes": 157
+    },
+    "base_hot_bytes": 157,
+    "hot_bytes": 157,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 1159,
+    "exec_bytes": 1159,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6297392,
+    "binary_bytes": 6297440,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.000762220296910213,
+    "workload": "bench_compute_tight",
+    "config": "color-hybrid",
+    "profile": {
+      "workload": "bench_compute_tight",
+      "binary_sha256": "888a0fc1c68c3ab9a0682f39d658682294c4626807c398a521d11fd165e7a4a7",
+      "input_sha256": null,
+      "argv_template": [
+        "50000"
+      ],
+      "fdata_sha256": "9da4f7ff2b99561e6cf8c2f66fd709182f7e6279ccad9562fabca5e8cd16c610"
+    }
+  },
+  {
+    "gate": "skipped",
+    "require_identical": true,
+    "exec_equal": true,
+    "functions_equal": true,
+    "order_equal": true,
+    "hot_equal": true,
+    "passed": true,
+    "coloring_summary": "skipped (<2 hot functions)",
+    "baseline": {
+      "binary_bytes": 6297728,
+      "binary_sha256": "7326cd6439d13d3e56bea6454de38cabbcac8f6a73a051611745b464bcce8523",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c3945262b32ae1241e115fc13b1ae408e3fb8d722dcef4e1a90c8bdc1f116a0e"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4b62fe5c0e477ae1dc99c0464a472ae842656814a4288d5c837e6530a908a3e1"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 963,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c7fc57c7d23c4768ebd2e0f6a5c960073ad41413d197316b1b38f90c044a1131"
+        },
+        {
+          "name": ".fini",
+          "address": 4199476,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 408,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4f9e480fdb65f774c3c1a80a69ba0097711e4827b813eae98080e1b3ed2ada9d"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8389056,
+          "size": 356,
+          "flags": 6,
+          "type": 1,
+          "sha256": "2f661de70e2f574c10bc8098c3e6d7104fead097496a46219725fe5fa1b91169"
+        }
+      ],
+      "exec_bytes": 1847,
+      "function_symbols": 12,
+      "functions_sha256": "189abe37b1a7538c0f5418e298c794fd424f5b2f2a54dd9be4055555045b74d6",
+      "order_sha256": "effc3055d731a426b64b28630598e25a585cee8fa9ece14428183fe7ed2cb59b",
+      "hot_start": 8388608,
+      "hot_end": 8389016,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_dram_chase.bolt-default",
+      "hot_bytes": 408
+    },
+    "candidate": {
+      "binary_bytes": 6297776,
+      "binary_sha256": "26581b9d364ed9078b8e75aeda53fc02243f5fa351617e4b7c2b9f0e681ace7d",
+      "exec_sections": [
+        {
+          "name": ".init",
+          "address": 4198400,
+          "size": 27,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c3945262b32ae1241e115fc13b1ae408e3fb8d722dcef4e1a90c8bdc1f116a0e"
+        },
+        {
+          "name": ".plt",
+          "address": 4198432,
+          "size": 80,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4b62fe5c0e477ae1dc99c0464a472ae842656814a4288d5c837e6530a908a3e1"
+        },
+        {
+          "name": ".bolt.org.text",
+          "address": 4198512,
+          "size": 963,
+          "flags": 6,
+          "type": 1,
+          "sha256": "c7fc57c7d23c4768ebd2e0f6a5c960073ad41413d197316b1b38f90c044a1131"
+        },
+        {
+          "name": ".fini",
+          "address": 4199476,
+          "size": 13,
+          "flags": 6,
+          "type": 1,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".text",
+          "address": 8388608,
+          "size": 408,
+          "flags": 6,
+          "type": 1,
+          "sha256": "4f9e480fdb65f774c3c1a80a69ba0097711e4827b813eae98080e1b3ed2ada9d"
+        },
+        {
+          "name": ".text.cold",
+          "address": 8389056,
+          "size": 356,
+          "flags": 6,
+          "type": 1,
+          "sha256": "2f661de70e2f574c10bc8098c3e6d7104fead097496a46219725fe5fa1b91169"
+        }
+      ],
+      "exec_bytes": 1847,
+      "function_symbols": 12,
+      "functions_sha256": "189abe37b1a7538c0f5418e298c794fd424f5b2f2a54dd9be4055555045b74d6",
+      "order_sha256": "effc3055d731a426b64b28630598e25a585cee8fa9ece14428183fe7ed2cb59b",
+      "hot_start": 8388608,
+      "hot_end": 8389016,
+      "path": "/home/ps/bolt-work-v4/project3/results-v4/bin/bench_dram_chase.color-hybrid",
+      "hot_bytes": 408
+    },
+    "base_hot_bytes": 408,
+    "hot_bytes": 408,
+    "hot_delta_bytes": 0,
+    "hot_delta_pct": 0.0,
+    "base_exec_bytes": 1847,
+    "exec_bytes": 1847,
+    "exec_delta_bytes": 0,
+    "exec_delta_pct": 0.0,
+    "base_binary_bytes": 6297728,
+    "binary_bytes": 6297776,
+    "binary_delta_bytes": 48,
+    "binary_delta_pct": 0.0007621796304953151,
+    "workload": "bench_dram_chase",
+    "config": "color-hybrid",
+    "profile": {
+      "workload": "bench_dram_chase",
+      "binary_sha256": "a341362c41b22d66e2c18ab5e873a5e42d7ed184e737a995d3e8858856330974",
+      "input_sha256": null,
+      "argv_template": [
+        "8000000"
+      ],
+      "fdata_sha256": "d03776c9af5c85384a255cfc6bc37d77e54f0c52be7ac3a1127fd25d9b1eacc5"
+    }
+  }
+]

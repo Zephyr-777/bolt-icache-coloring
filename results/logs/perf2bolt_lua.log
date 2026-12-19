@@ -1,0 +1,36 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: <unknown>
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling strict relocation mode for aggregation purposes
+BOLT-INFO: pre-processing profile using perf data aggregator
+PERF2BOLT: Starting data aggregation job for /home/ps/bolt-work-v4/project3/results-v4/data/lua.perf.data
+PERF2BOLT: spawning perf job to read branch events
+PERF2BOLT: spawning perf job to read mem events
+PERF2BOLT: spawning perf job to read process events
+PERF2BOLT: spawning perf job to read task events
+PERF2BOLT: spawning perf job to read buildid list
+BOLT-WARNING: build-id will not be checked because we could not read one from input binary
+PERF2BOLT: waiting for perf mmap events collection to finish...
+PERF2BOLT: parsing perf-script mmap events output
+PERF2BOLT: waiting for perf task events collection to finish...
+PERF2BOLT: parsing perf-script task events output
+PERF2BOLT: input binary is associated with 1 PID(s)
+PERF2BOLT: waiting for perf events collection to finish...
+PERF2BOLT: parse branch events...
+PERF2BOLT: read 4064 samples and 130028 brstack entries
+PERF2BOLT: ignored samples: 0 (0.0%)
+PERF2BOLT: waiting for perf mem events collection to finish...
+PERF2BOLT: parsing memory events...
+BOLT-INFO: forcing -jump-tables=move as PIC jump table was detected in function lua_rawlen
+PERF2BOLT: processing branch events...
+PERF2BOLT: traces mismatching disassembled function contents: 0 (0.0%)
+PERF2BOLT: out of range traces involving unknown regions: 2673 (2.1%)
+PERF2BOLT: wrote 1307 objects and 0 memory objects to /home/ps/bolt-work-v4/project3/results-v4/data/lua.fdata
+BOLT-INFO: 139 out of 655 functions in the binary (21.2%) have non-empty execution profile
+BOLT-INFO: 1 function with profile could not be optimized
+BOLT-INFO: profile for 155 objects was ignored
+BOLT-INFO: 2 functions have instructions with unknown control flow. Use -print-unknown to see the list.
+BOLT-WARNING: BOLT is estimated to optimize better with 15.3x more samples. Please consider increasing sampling rate or profiling for longer duration to get more samples.
+BOLT-INFO: Functions with density >= 3.9 account for 99.00% total sample counts.

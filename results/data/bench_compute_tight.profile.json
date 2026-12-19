@@ -1,0 +1,37 @@
+{
+  "identity": {
+    "workload": "bench_compute_tight",
+    "binary_sha256": "888a0fc1c68c3ab9a0682f39d658682294c4626807c398a521d11fd165e7a4a7",
+    "input_sha256": null,
+    "argv_template": [
+      "50000"
+    ],
+    "fdata_sha256": "9da4f7ff2b99561e6cf8c2f66fd709182f7e6279ccad9562fabca5e8cd16c610"
+  },
+  "record": [
+    "perf",
+    "record",
+    "-e",
+    "cycles:u",
+    "-j",
+    "any,u",
+    "-F",
+    "8000",
+    "-o",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/bench_compute_tight.perf.data",
+    "--",
+    "taskset",
+    "-c",
+    "8",
+    "/home/ps/bolt-work-v4/project3/workloads/bench_compute_tight",
+    "50000"
+  ],
+  "convert": [
+    "/home/ps/bolt-work-v4/build/bin/perf2bolt",
+    "-p",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/bench_compute_tight.perf.data",
+    "-o",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/bench_compute_tight.fdata",
+    "/home/ps/bolt-work-v4/project3/workloads/bench_compute_tight"
+  ]
+}

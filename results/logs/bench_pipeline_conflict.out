@@ -1,0 +1,12 @@
+[bench_pipeline_conflict] Warmup (1x) across 7 configs...
+[bench_pipeline_conflict] Running 11 randomized blocks on CPU 8...
+
+=== Summary: bench_pipeline_conflict (baseline=bolt-default, sha256=78d1e98296d968e43d749cf943be777a6e042650f293c792e523e98f91c10db6) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=230.89ms (-5.45% CI95[-7.49,-4.16] NI=not established) | cyc=567.4M (-8.19% CI95[-10.32,-8.14] NI=not established) | L1I misses=62.01M | MITE uops=1328.2M | DSB share (DSB/(DSB+MITE))=10.52% | iTLB misses=0.4K
+  bolt-default          : wall=218.96ms (+0.00% CI95[+0.00,+0.00] NI=met) | cyc=524.5M (+0.00% CI95[+0.00,+0.00] NI=met) | L1I misses=23.87M | MITE uops=1051.3M | DSB share (DSB/(DSB+MITE))=29.65% | iTLB misses=0.4K
+  color-swap            : wall=217.28ms (+0.77% CI95[-1.11,+1.99] NI=not established) | cyc=524.5M (-0.02% CI95[-0.04,+0.04] NI=met) | L1I misses=23.87M | MITE uops=1051.3M | DSB share (DSB/(DSB+MITE))=29.65% | iTLB misses=0.4K
+  color-pad             : wall=212.67ms (+2.87% CI95[-2.40,+3.74] NI=not established) | cyc=513.1M (+2.16% CI95[+2.12,+2.21] NI=met) | L1I misses=22.50M | MITE uops=445.2M | DSB share (DSB/(DSB+MITE))=70.08% | iTLB misses=0.4K
+  color-nodsb           : wall=211.25ms (+3.52% CI95[-0.82,+5.02] NI=met) | cyc=502.7M (+4.15% CI95[+4.07,+4.25] NI=met) | L1I misses=22.89M | MITE uops=589.8M | DSB share (DSB/(DSB+MITE))=60.36% | iTLB misses=0.4K
+  color-nosib           : wall=213.87ms (+2.32% CI95[-1.97,+4.25] NI=not established) | cyc=513.1M (+2.16% CI95[+2.10,+2.21] NI=met) | L1I misses=22.49M | MITE uops=445.0M | DSB share (DSB/(DSB+MITE))=70.09% | iTLB misses=0.4K
+  color-hybrid          : wall=215.02ms (+1.80% CI95[-0.83,+3.71] NI=met) | cyc=513.4M (+2.11% CI95[+2.07,+2.17] NI=met) | L1I misses=22.51M | MITE uops=445.2M | DSB share (DSB/(DSB+MITE))=70.08% | iTLB misses=0.4K

@@ -1,0 +1,8 @@
+[bench_compute_tight] Warmup (1x) across 3 configs...
+[bench_compute_tight] Running 9 randomized blocks on CPU 8...
+
+=== Summary: bench_compute_tight (baseline=bolt-default, sha256=edebd3479fd0ca088d92f9ae287d700fb4acd0c39bfbacc7c075c5120fdb73d4) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=417.91ms (-1.22% CI95[-2.79,+2.03] NI=not established) | cyc=1192.1M (-0.01% CI95[-0.02,-0.01] NI=met) | L1I misses=0.01M | MITE uops=0.5M | DSB share (DSB/(DSB+MITE))=99.98% | iTLB misses=0.3K
+  bolt-default          : wall=412.87ms (+0.00% CI95[+0.00,+0.00] NI=met) | cyc=1192.0M (+0.00% CI95[+0.00,+0.00] NI=met) | L1I misses=0.01M | MITE uops=0.3M | DSB share (DSB/(DSB+MITE))=99.99% | iTLB misses=0.3K
+  color-hybrid          : wall=413.43ms (-0.14% CI95[-1.42,+0.96] NI=not established) | cyc=1192.0M (+0.00% CI95[-0.00,+0.00] NI=met) | L1I misses=0.01M | MITE uops=0.3M | DSB share (DSB/(DSB+MITE))=99.99% | iTLB misses=0.3K

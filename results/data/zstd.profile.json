@@ -1,0 +1,47 @@
+{
+  "identity": {
+    "workload": "zstd",
+    "binary_sha256": "0865b50ded5f4e3e84ca815a59f87d9fe3f3799fa5eb838ab0b3277012c90cd4",
+    "input_sha256": "b2586027f96658ad46755a2f0ebd33a5570dccccee07505bbfc0dbb2bf34fb7b",
+    "argv_template": [
+      "-3",
+      "-q",
+      "-f",
+      "{input}",
+      "-o",
+      "{output}"
+    ],
+    "fdata_sha256": "e64f6c0b1d39cb6e0aa52f1e062fe1ea472fbf3d929235c3e24779c9cf378a23"
+  },
+  "record": [
+    "perf",
+    "record",
+    "-e",
+    "cycles:u",
+    "-j",
+    "any,u",
+    "-F",
+    "8000",
+    "-o",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/zstd.perf.data",
+    "--",
+    "taskset",
+    "-c",
+    "8",
+    "/home/ps/bolt-work-v4/project3/workloads/zstd",
+    "-3",
+    "-q",
+    "-f",
+    "/home/ps/bench/corpus.bin",
+    "-o",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/zstd.profile.zst"
+  ],
+  "convert": [
+    "/home/ps/bolt-work-v4/build/bin/perf2bolt",
+    "-p",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/zstd.perf.data",
+    "-o",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/zstd.fdata",
+    "/home/ps/bolt-work-v4/project3/workloads/zstd"
+  ]
+}

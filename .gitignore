@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# macOS / Editor
+.DS_Store
+._*
+*.swp
+
+# Large build / Docker / benchmark artifacts (exceed GitHub 100MB limit)
+*.tar.gz
+*.perf.data
+*.fdata
+workloads/
+docker-stage*/
+results/bin/

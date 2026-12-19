@@ -1,0 +1,13 @@
+  --dsb-sets=<uint>                                     - number of DSB (uop-cache) sets; 0 disables DSB modeling (default: 32)
+  --dsb-ways=<uint>                                     - DSB (uop-cache) set associativity (default: 8)
+  --dsb-weight=<number>                                 - relative weight of DSB conflicts versus L1I conflicts (default: 0.5)
+  --icache-coloring-max-bloat-pct=<number>              - maximum estimated hot-text growth (%) for cache-color padding (default: 3.0)
+  --icache-coloring-max-pad-bytes=<uint>                - maximum cache-color padding in bytes per function (default: 512)
+  --icache-coloring-min-gain-pct=<number>               - minimum relative conflict-score reduction (%) required to commit changes (default: 1.0)
+  --icache-coloring-mode=<value>                        - conflict mitigation strategy for --icache-set-coloring
+  --icache-coloring-sibling-weight=<number>             - weight factor for 2-hop co-caller sibling co-execution edges (default: 0.25)
+  --icache-coloring-window=<uint>                       - local intra-page swap window size in functions (default: 8)
+  --icache-line-size=<uint>                             - L1I/DSB cache line size in bytes, power of 2 (default: 64)
+  --icache-set-coloring                                 - reduce L1I and DSB cache-set conflicts among hot functions via locality-preserving swapping and budgeted cache coloring
+  --icache-sets=<uint>                                  - number of L1I cache sets for cache-set coloring (default: 64)
+  --icache-ways=<uint>                                  - L1I cache set associativity for cache-set coloring (default: 8)

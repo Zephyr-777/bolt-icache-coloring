@@ -1,0 +1,1849 @@
+diff --git a/bolt/docs/CommandLineArgumentReference.md b/bolt/docs/CommandLineArgumentReference.md
+index 0228b6694628..3acc8a73cd48 100644
+--- a/bolt/docs/CommandLineArgumentReference.md
++++ b/bolt/docs/CommandLineArgumentReference.md
+@@ -446,6 +446,18 @@
+   evaluating whether a basic block is cold (0 means it is only considered cold
+   if the block has zero samples). Default: 0
+ 
++- `--dsb-sets=<uint>`
++
++  Number of DSB (uop-cache) sets; 0 disables DSB modeling (default: 32)
++
++- `--dsb-ways=<uint>`
++
++  DSB (uop-cache) set associativity (default: 8)
++
++- `--dsb-weight=<number>`
++
++  Relative weight of DSB conflicts versus L1I conflicts (default: 0.5)
++
+ - `--elim-link-veneers`
+ 
+   Run veneer elimination pass
+@@ -509,6 +521,52 @@
+   Automatically put hot code on 2MB page(s) (hugify) at runtime. No manual call
+   to hugify is needed in the binary (which is what --hot-text relies on).
+ 
++- `--icache-coloring-max-bloat-pct=<number>`
++
++  Maximum hot-text size increase (%) allowed for cache-color padding (default:
++  3.0)
++
++- `--icache-coloring-max-pad-bytes=<uint>`
++
++  Maximum cache-color padding in bytes per function (default: 512)
++
++- `--icache-coloring-min-gain-pct=<number>`
++
++  Minimum relative conflict-score reduction (%) required to commit changes
++  (default: 1.0)
++
++- `--icache-coloring-mode=<value>`
++
++  Conflict mitigation strategy for --icache-set-coloring
++  - `swap`: intra-page function swapping only (zero code bloat)
++  - `pad`: budgeted cache-line-aligned padding only
++  - `hybrid`: combine intra-page swapping and budgeted padding
++
++- `--icache-coloring-sibling-weight=<number>`
++
++  Weight factor for 2-hop co-caller sibling co-execution edges (default: 0.25)
++
++- `--icache-coloring-window=<uint>`
++
++  Local intra-page swap window size in functions (default: 8)
++
++- `--icache-line-size=<uint>`
++
++  L1I/DSB cache line size in bytes, power of 2 (default: 64)
++
++- `--icache-set-coloring`
++
++  Reduce L1I and DSB cache-set conflicts among hot functions via
++  locality-preserving swapping and budgeted cache coloring
++
++- `--icache-sets=<uint>`
++
++  Number of L1I cache sets for cache-set coloring (default: 64)
++
++- `--icache-ways=<uint>`
++
++  L1I cache set associativity for cache-set coloring (default: 8)
++
+ - `--icf=<value>`
+ 
+   Fold functions with identical code
+diff --git a/bolt/include/bolt/Core/BinaryFunction.h b/bolt/include/bolt/Core/BinaryFunction.h
+index 86f49c9a5575..bc7d51949305 100644
+--- a/bolt/include/bolt/Core/BinaryFunction.h
++++ b/bolt/include/bolt/Core/BinaryFunction.h
+@@ -295,6 +295,10 @@ private:
+   /// Maximum number of bytes used for alignment of cold part of the function.
+   uint16_t MaxColdAlignmentBytes{0};
+ 
++  /// Extra pre-entry padding bytes (for hot main fragment) inserted by
++  /// cache-set coloring to shift function L1I/DSB cache-set index.
++  uint32_t CacheColorPadding{0};
++
+   const MCSymbol *PersonalityFunction{nullptr};
+   uint8_t PersonalityEncoding{dwarf::DW_EH_PE_sdata4 | dwarf::DW_EH_PE_pcrel};
+ 
+@@ -1261,6 +1265,12 @@ public:
+     Index = Idx;
+   }
+ 
++  /// Update an existing streaming order index (e.g., after local reordering).
++  void updateIndex(uint32_t Idx) {
++    assert(hasValidIndex() && Idx != -1U);
++    Index = Idx;
++  }
++
+   /// Return offset of the function body in the binary file.
+   uint64_t getFileOffset() const {
+     return getLayout().getMainFragment().getFileOffset();
+@@ -2055,6 +2065,13 @@ public:
+ 
+   uint16_t getMaxColdAlignmentBytes() const { return MaxColdAlignmentBytes; }
+ 
++  BinaryFunction &setCacheColorPadding(uint32_t PadBytes) {
++    CacheColorPadding = PadBytes;
++    return *this;
++  }
++
++  uint32_t getCacheColorPadding() const { return CacheColorPadding; }
++
+   BinaryFunction &setImageAddress(uint64_t Address) {
+     getLayout().getMainFragment().setImageAddress(Address);
+     return *this;
+diff --git a/bolt/include/bolt/Passes/CacheSetColoring.h b/bolt/include/bolt/Passes/CacheSetColoring.h
+new file mode 100644
+index 000000000000..54712da4ba5d
+--- /dev/null
++++ b/bolt/include/bolt/Passes/CacheSetColoring.h
+@@ -0,0 +1,58 @@
++//===- bolt/Passes/CacheSetColoring.h - L1I/DSB set coloring ----*- C++ -*-===//
++//
++// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
++// See https://llvm.org/LICENSE.txt for license information.
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++//
++//===----------------------------------------------------------------------===//
++//
++// This pass estimates set pressure for an instruction cache (L1I) and a
++// decoded stream buffer (DSB) proxy among hot functions after function
++// reordering and alignment. It models direct caller-callee edges, 2-hop
++// co-caller (sibling) temporal working sets, and per-set associativity
++// over-subscription, applying estimated page-local function swapping
++// and budgeted cache-line-aligned pre-entry cache-color padding.
++//
++//===----------------------------------------------------------------------===//
++
++#ifndef BOLT_PASSES_CACHESETCOLORING_H
++#define BOLT_PASSES_CACHESETCOLORING_H
++
++#include "bolt/Passes/BinaryPasses.h"
++
++namespace opts {
++extern llvm::cl::opt<unsigned> ICacheSets, ICacheWays, ICacheLineSize;
++extern llvm::cl::opt<unsigned> DSBSets, DSBWays;
++} // namespace opts
++
++namespace llvm {
++namespace bolt {
++
++class CacheSetColoring : public BinaryFunctionPass {
++public:
++  static bool validGeometry();
++
++  // Keep rounding noise at the associativity boundary from activating the
++  // full co-execution penalty for a set that just fits.
++  static bool overloaded(double Demand, double Ways) {
++    return Demand > Ways * (1.0 + 1e-10);
++  }
++
++  enum ColoringMode : char {
++    CM_SWAP = 0,
++    CM_PAD,
++    CM_HYBRID,
++  };
++
++  explicit CacheSetColoring(const cl::opt<bool> &PrintPass)
++      : BinaryFunctionPass(PrintPass) {}
++
++  const char *getName() const override { return "cache-set-coloring"; }
++
++  Error runOnFunctions(BinaryContext &BC) override;
++};
++
++} // namespace bolt
++} // namespace llvm
++
++#endif // BOLT_PASSES_CACHESETCOLORING_H
+diff --git a/bolt/lib/Core/BinaryEmitter.cpp b/bolt/lib/Core/BinaryEmitter.cpp
+index 3094387fa078..fd250e062721 100644
+--- a/bolt/lib/Core/BinaryEmitter.cpp
++++ b/bolt/lib/Core/BinaryEmitter.cpp
+@@ -344,6 +344,16 @@ bool BinaryEmitter::emitFunction(BinaryFunction &Function,
+     Streamer.emitFill(Padding, 0);
+   }
+ 
++  if (FF.isMainFragment() && BC.HasRelocations) {
++    if (size_t ColorPad = Function.getCacheColorPadding()) {
++      if (isAligned(Function.getMinAlign(), ColorPad)) {
++        LLVM_DEBUG(dbgs() << "BOLT-DEBUG: cache-color padding before function "
++                          << Function << " with " << ColorPad << " bytes\n");
++        Streamer.emitFill(ColorPad, 0);
++      }
++    }
++  }
++
+   MCContext &Context = Streamer.getContext();
+   const MCAsmInfo &MAI = Context.getAsmInfo();
+ 
+diff --git a/bolt/lib/Core/BinaryFunction.cpp b/bolt/lib/Core/BinaryFunction.cpp
+index dc79c11940ec..ad9f461c4362 100644
+--- a/bolt/lib/Core/BinaryFunction.cpp
++++ b/bolt/lib/Core/BinaryFunction.cpp
+@@ -3294,7 +3294,7 @@ bool BinaryFunction::requiresAddressMap() const {
+     return false;
+ 
+   return isMultiEntry() || !getInternalRefDataRelocations().empty() ||
+-         requiresPreciseAddressMap();
++         opts::PrintCacheMetrics || requiresPreciseAddressMap();
+ }
+ 
+ uint64_t BinaryFunction::getInstructionCount() const {
+diff --git a/bolt/lib/Passes/CMakeLists.txt b/bolt/lib/Passes/CMakeLists.txt
+index a7514d4be945..ff48a0fa176c 100644
+--- a/bolt/lib/Passes/CMakeLists.txt
++++ b/bolt/lib/Passes/CMakeLists.txt
+@@ -7,6 +7,7 @@ add_llvm_library(LLVMBOLTPasses
+   BranchLivenessUtils.cpp
+   CMOVConversion.cpp
+   CacheMetrics.cpp
++  CacheSetColoring.cpp
+   DataflowAnalysis.cpp
+   DataflowInfoManager.cpp
+   FrameAnalysis.cpp
+diff --git a/bolt/lib/Passes/CacheMetrics.cpp b/bolt/lib/Passes/CacheMetrics.cpp
+index 7514096d41d6..5bbde248b0ae 100644
+--- a/bolt/lib/Passes/CacheMetrics.cpp
++++ b/bolt/lib/Passes/CacheMetrics.cpp
+@@ -14,6 +14,8 @@
+ #include "bolt/Passes/CacheMetrics.h"
+ #include "bolt/Core/BinaryBasicBlock.h"
+ #include "bolt/Core/BinaryFunction.h"
++#include "bolt/Passes/CacheSetColoring.h"
++#include <algorithm>
+ #include <cmath>
+ 
+ using namespace llvm;
+@@ -277,4 +279,165 @@ void CacheMetrics::printAll(raw_ostream &OS,
+      << format("%.2lf%% (%zu out of %zu)\n",
+                100.0 * Stats.first / std::max<uint64_t>(Stats.second, 1),
+                Stats.first, Stats.second);
++
++  // Emitted-address diagnostics cover all profiled fragments. They are not
++  // PMU measurements or the pass's main-fragment-only objective.
++  if (!CacheSetColoring::validGeometry())
++    return;
++  const unsigned L1ILineSize = opts::ICacheLineSize;
++  const unsigned L1ISets = opts::ICacheSets;
++  const unsigned L1IWays = opts::ICacheWays;
++  const unsigned DSBSets = opts::DSBSets;
++  const unsigned DSBEffectiveWays = std::max(1u, opts::DSBWays / 2);
++
++  DenseMap<uint64_t, uint64_t> HotLineHeat;
++  for (BinaryFunction *BF : BFs) {
++    if (!BF->hasProfile())
++      continue;
++    for (BinaryBasicBlock *BB : BF->getLayout().blocks()) {
++      const uint64_t Count = BB->getKnownExecutionCount();
++      if (Count == 0)
++        continue;
++      auto AddrIt = BBAddr.find(BB);
++      auto SizeIt = BBSize.find(BB);
++      if (AddrIt == BBAddr.end() || SizeIt == BBSize.end() ||
++          SizeIt->second == 0)
++        continue;
++      const uint64_t FirstLine = AddrIt->second / L1ILineSize;
++      const uint64_t LastLine =
++          (AddrIt->second + SizeIt->second - 1) / L1ILineSize;
++      for (uint64_t Line = FirstLine; Line <= LastLine; ++Line) {
++        uint64_t &H = HotLineHeat[Line];
++        if (Count > H)
++          H = Count;
++      }
++    }
++  }
++
++  if (!HotLineHeat.empty()) {
++    double TotalHeat = 0;
++    uint64_t MaxHeat = 1;
++    for (const auto &KV : HotLineHeat) {
++      TotalHeat += KV.second;
++      if (KV.second > MaxHeat)
++        MaxHeat = KV.second;
++    }
++    const double ActiveThresh = std::max(1.0, TotalHeat / HotLineHeat.size() / 10);
++    const double InvMaxHeat = 1.0 / double(MaxHeat);
++
++    std::vector<uint32_t> L1ISetWays(L1ISets, 0);
++    std::vector<double> L1ISetHeat(L1ISets, 0);
++    std::vector<double> L1IM1(L1ISets, 0.0), L1IM2(L1ISets, 0.0);
++    std::vector<uint32_t> DSBSetWays(DSBSets, 0);
++    std::vector<double> DSBSetHeat(DSBSets, 0);
++    std::vector<double> DSBM1(DSBSets, 0.0), DSBM2(DSBSets, 0.0);
++
++    for (const auto &KV : HotLineHeat) {
++      const uint64_t Line = KV.first;
++      const uint64_t Heat = KV.second;
++      const double W = double(Heat) * InvMaxHeat;
++      const uint32_t S = static_cast<uint32_t>(Line % L1ISets);
++      L1ISetHeat[S] += Heat;
++      L1IM1[S] += W;
++      L1IM2[S] += W * W;
++      if (Heat >= ActiveThresh)
++        L1ISetWays[S]++;
++      if (DSBSets) {
++        const unsigned D = Line % DSBSets;
++        DSBSetHeat[D] += Heat;
++        DSBM1[D] += W;
++        DSBM2[D] += W * W;
++        if (Heat >= ActiveThresh)
++          DSBSetWays[D]++;
++      }
++    }
++
++    uint32_t MaxL1I = 0, OversubL1I = 0;
++    double MaxL1IWeff = 0.0;
++    double L1IOvfScore = 0.0;
++    double MeanSetHeat = double(TotalHeat) / double(L1ISets);
++    double VarSetHeat = 0.0;
++    for (unsigned S = 0; S < L1ISets; ++S) {
++      MaxL1I = std::max(MaxL1I, L1ISetWays[S]);
++      const double Weff =
++          L1IM2[S] > 0.0 ? (L1IM1[S] * L1IM1[S] / L1IM2[S]) : 0.0;
++      MaxL1IWeff = std::max(MaxL1IWeff, Weff);
++      if (CacheSetColoring::overloaded(Weff, L1IWays)) {
++        OversubL1I++;
++        L1IOvfScore +=
++            ((Weff - double(L1IWays)) / double(L1IWays)) * double(L1ISetHeat[S]);
++      }
++      double Diff = double(L1ISetHeat[S]) - MeanSetHeat;
++      VarSetHeat += Diff * Diff;
++    }
++    double L1ICoV = MeanSetHeat > 0.0
++                        ? std::sqrt(VarSetHeat / double(L1ISets)) / MeanSetHeat
++                        : 0.0;
++
++    uint32_t MaxDSB = 0, OversubDSB = 0;
++    double MaxDSBWeff = 0.0;
++    double DSBOvfScore = 0.0;
++    for (unsigned D = 0; D < DSBSets; ++D) {
++      MaxDSB = std::max(MaxDSB, DSBSetWays[D]);
++      const double Weff =
++          DSBM2[D] > 0.0 ? (DSBM1[D] * DSBM1[D] / DSBM2[D]) : 0.0;
++      MaxDSBWeff = std::max(MaxDSBWeff, Weff);
++      if (CacheSetColoring::overloaded(Weff, DSBEffectiveWays)) {
++        OversubDSB++;
++        DSBOvfScore += ((Weff - double(DSBEffectiveWays)) /
++                        double(DSBEffectiveWays)) *
++                       double(DSBSetHeat[D]);
++      }
++    }
++
++    // Caller-callee entry set-aliasing rate.
++    DenseMap<const BinaryFunction *, Predecessors> Calls =
++        extractFunctionCalls(BFs);
++    uint64_t TotalCallWeight = 0;
++    uint64_t L1IAliasCalls = 0;
++    uint64_t DSBAliasCalls = 0;
++    for (BinaryFunction *DstBF : BFs) {
++      if (DstBF->getLayout().block_empty())
++        continue;
++      auto DstIt = BBAddr.find(DstBF->getLayout().block_front());
++      if (DstIt == BBAddr.end())
++        continue;
++      const uint64_t DstLine = DstIt->second / L1ILineSize;
++      for (const auto &[SrcBF, W] : Calls[DstBF]) {
++        if (SrcBF->getLayout().block_empty())
++          continue;
++        auto SrcIt = BBAddr.find(SrcBF->getLayout().block_front());
++        if (SrcIt == BBAddr.end())
++          continue;
++        const uint64_t SrcLine = SrcIt->second / L1ILineSize;
++        TotalCallWeight += W;
++        if ((SrcLine % L1ISets) == (DstLine % L1ISets))
++          L1IAliasCalls += W;
++        if (DSBSets && (SrcLine % DSBSets) == (DstLine % DSBSets))
++          DSBAliasCalls += W;
++      }
++    }
++
++    OS << format("  L1I set conflict (%ux%u, %uB): max-ways=%u, "
++                 "oversub-sets=%u/%u, heat-CoV=%.3lf, overflow-score=%.1lf, "
++                 "eff-ways=%.1lf\n",
++                 L1ISets, L1IWays, L1ILineSize, MaxL1I, OversubL1I, L1ISets,
++                 L1ICoV, L1IOvfScore, MaxL1IWeff);
++    if (DSBSets)
++      OS << format("  DSB set conflict (%ux%u, %uB): max-ways=%u, "
++                   "oversub-sets=%u/%u, overflow-score=%.1lf, eff-ways=%.1lf "
++                   "(proxy: %u effective ways)\n", DSBSets, opts::DSBWays.getValue(),
++                   L1ILineSize, MaxDSB, OversubDSB, DSBSets, DSBOvfScore,
++                   MaxDSBWeff, DSBEffectiveWays);
++    if (TotalCallWeight > 0) {
++      OS << format("  Caller-callee set aliasing: L1I=%.2lf%% (%lu/%lu)",
++                   100.0 * double(L1IAliasCalls) / double(TotalCallWeight),
++                   L1IAliasCalls, TotalCallWeight);
++      if (DSBSets)
++        OS << format(", DSB=%.2lf%% (%lu/%lu)",
++                     100.0 * double(DSBAliasCalls) / double(TotalCallWeight),
++                     DSBAliasCalls, TotalCallWeight);
++      OS << '\n';
++    }
++  }
+ }
+diff --git a/bolt/lib/Passes/CacheSetColoring.cpp b/bolt/lib/Passes/CacheSetColoring.cpp
+new file mode 100644
+index 000000000000..04156e184713
+--- /dev/null
++++ b/bolt/lib/Passes/CacheSetColoring.cpp
+@@ -0,0 +1,1011 @@
++//===- bolt/Passes/CacheSetColoring.cpp - L1I/DSB set coloring ------------===//
++//
++// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
++// See https://llvm.org/LICENSE.txt for license information.
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++//
++//===----------------------------------------------------------------------===//
++//
++// This pass implements L1I and DSB (uop-cache) set-conflict-aware function
++// placement and cache coloring after function reordering (hfsort/cdsort) and
++// alignment (AlignerPass).
++//
++//===----------------------------------------------------------------------===//
++
++#include "bolt/Passes/CacheSetColoring.h"
++#include "bolt/Core/BinaryBasicBlock.h"
++#include "bolt/Core/BinaryContext.h"
++#include "bolt/Core/BinaryFunction.h"
++#include "bolt/Core/BinaryFunctionCallGraph.h"
++#include "bolt/Utils/CommandLineOpts.h"
++#include "llvm/ADT/DenseMap.h"
++#include "llvm/ADT/SmallVector.h"
++#include "llvm/ADT/bit.h"
++#include "llvm/Support/CommandLine.h"
++#include "llvm/Support/Debug.h"
++#include "llvm/Support/Format.h"
++#include "llvm/Support/MathExtras.h"
++#include "llvm/Support/raw_ostream.h"
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <limits>
++#include <numeric>
++#include <utility>
++#include <vector>
++
++#define DEBUG_TYPE "icache-coloring"
++
++using namespace llvm;
++using namespace bolt;
++
++namespace opts {
++
++extern cl::OptionCategory BoltCategory;
++extern cl::OptionCategory BoltOptCategory;
++extern cl::opt<unsigned> Verbosity;
++extern bool isHotTextMover(const bolt::BinaryFunction &Function);
++
++cl::opt<bool> ICacheSetColoring(
++    "icache-set-coloring",
++    cl::desc("reduce L1I and DSB cache-set conflicts among hot functions via "
++             "locality-preserving swapping and budgeted cache coloring"),
++    cl::init(false), cl::cat(BoltOptCategory));
++
++static cl::opt<bolt::CacheSetColoring::ColoringMode> ICacheColoringMode(
++    "icache-coloring-mode",
++    cl::desc("conflict mitigation strategy for --icache-set-coloring"),
++    cl::init(bolt::CacheSetColoring::CM_HYBRID),
++    cl::values(clEnumValN(bolt::CacheSetColoring::CM_SWAP, "swap",
++                          "page-local swaps without estimated text growth"),
++               clEnumValN(bolt::CacheSetColoring::CM_PAD, "pad",
++                          "budgeted cache-line-aligned padding only"),
++               clEnumValN(bolt::CacheSetColoring::CM_HYBRID, "hybrid",
++                          "combine intra-page swapping and budgeted padding")),
++    cl::cat(BoltOptCategory));
++
++cl::opt<unsigned> ICacheSets(
++    "icache-sets",
++    cl::desc("number of L1I cache sets for cache-set coloring (default: 64)"),
++    cl::init(64), cl::cat(BoltOptCategory));
++
++cl::opt<unsigned> ICacheWays(
++    "icache-ways",
++    cl::desc("L1I cache set associativity for cache-set coloring (default: 8)"),
++    cl::init(8), cl::cat(BoltOptCategory));
++
++cl::opt<unsigned> ICacheLineSize(
++    "icache-line-size",
++    cl::desc("L1I/DSB cache line size in bytes, power of 2 (default: 64)"),
++    cl::init(64), cl::cat(BoltOptCategory));
++
++cl::opt<unsigned>
++    DSBSets("dsb-sets",
++            cl::desc("number of DSB (uop-cache) sets; 0 disables DSB modeling "
++                     "(default: 32)"),
++            cl::init(32), cl::cat(BoltOptCategory));
++
++cl::opt<unsigned>
++    DSBWays("dsb-ways",
++            cl::desc("DSB (uop-cache) set associativity (default: 8)"),
++            cl::init(8), cl::cat(BoltOptCategory));
++
++static cl::opt<double>
++    DSBWeight("dsb-weight",
++              cl::desc("relative weight of DSB conflicts versus L1I conflicts "
++                       "(default: 0.5)"),
++              cl::init(0.5), cl::cat(BoltOptCategory));
++
++static cl::opt<double> ICacheColoringMaxBloatPct(
++    "icache-coloring-max-bloat-pct",
++    cl::desc("maximum estimated hot-text growth (%) for cache-color "
++             "padding (default: 3.0)"),
++    cl::init(3.0), cl::cat(BoltOptCategory));
++
++static cl::opt<unsigned> ICacheColoringMaxPadBytes(
++    "icache-coloring-max-pad-bytes",
++    cl::desc(
++        "maximum cache-color padding in bytes per function (default: 512)"),
++    cl::init(512), cl::cat(BoltOptCategory));
++
++static cl::opt<unsigned> ICacheColoringWindow(
++    "icache-coloring-window",
++    cl::desc("local intra-page swap window size in functions (default: 8)"),
++    cl::init(8), cl::cat(BoltOptCategory));
++
++static cl::opt<double> ICacheColoringMinGainPct(
++    "icache-coloring-min-gain-pct",
++    cl::desc("minimum relative conflict-score reduction (%) required to commit "
++             "changes (default: 1.0)"),
++    cl::init(1.0), cl::cat(BoltOptCategory));
++
++static cl::opt<double> ICacheColoringSiblingWeight(
++    "icache-coloring-sibling-weight",
++    cl::desc("weight factor for 2-hop co-caller sibling co-execution edges "
++             "(default: 0.25)"),
++    cl::init(0.25), cl::cat(BoltOptCategory));
++
++} // namespace opts
++
++namespace {
++
++constexpr uint64_t ITLBPageSize = 4096;
++constexpr uint64_t L1ITLBReachBytes =
++    64 * ITLBPageSize; // 256KB (64-entry L1 i-TLB)
++constexpr size_t MaxSiblingCalleesPerCaller = 32;
++constexpr size_t MaxSwapFunctions = 256;
++constexpr size_t MaxPadCutCandidates = 128;
++constexpr size_t MaxExactPadVerifications = 12;
++constexpr size_t MaxPadIterations = 64;
++
++struct BlockSpan {
++  uint64_t Size, Heat, Alignment, MaxBytes;
++};
++
++struct HotLineInfo {
++  uint64_t Number, Heat;
++  size_t Owner; // First function touching this line, for the prefix sweep.
++};
++
++struct HotFuncInfo {
++  BinaryFunction *BF = nullptr;
++  size_t OutputListIdx = 0; // Index in BC.getOutputBinaryFunctions()
++  uint32_t OrigIndex = 0;
++  uint64_t PeakHeat = 0;
++  uint64_t ExecCount = 0;
++  uint64_t Align = 1;
++  uint64_t MinAlign = 1;
++  uint64_t MaxAlignBytes = 0;
++  bool CanModify = true;
++  SmallVector<BlockSpan, 4> Blocks;
++};
++
++struct CoExecEdge {
++  uint32_t U; // Index into HotFuncs (U < V)
++  uint32_t V;
++  double Weight;
++  bool IsDirectCall;
++  double DirectWeight;
++};
++
++struct LayoutEval {
++  std::vector<uint64_t> StartAddr, EndAddr;
++  std::vector<HotLineInfo> Lines;
++  std::vector<uint8_t> TouchesOverflow;
++  double TotalHeat = 0;
++  uint64_t TotalHotBytes = 0;
++  std::vector<double> L1IM1;
++  std::vector<double> L1IM2;
++  std::vector<double> L1IWeff;
++  std::vector<double> L1IHeat;
++  std::vector<double> DSBM1;
++  std::vector<double> DSBM2;
++  std::vector<double> DSBWeff;
++  std::vector<double> DSBHeat;
++  double MaxL1IWeff = 0.0;
++  double MaxDSBWeff = 0.0;
++  uint32_t OversubL1ISets = 0;
++  uint32_t OversubDSBSets = 0;
++  double L1IOverflowScore = 0.0;
++  double DSBOverflowScore = 0.0;
++  double CoExecScore = 0.0;
++  double TotalScore = 0.0;
++  double ITLBCrossWeight = 0.0;
++  double TotalDirectCallWeight = 0.0;
++};
++
++struct CacheGeom {
++  uint32_t LineSize;
++  uint32_t L1ISets;
++  uint32_t L1IWays;
++  uint32_t DSBSets;
++  uint32_t DSBEffectiveWays;
++  double DSBWeight;
++};
++
++static uint64_t advanceFunctionOffset(uint64_t CurOffset, const HotFuncInfo &Fn,
++                                      uint64_t ColorPad) {
++  CurOffset = alignTo(CurOffset, Fn.MinAlign);
++  if (Fn.MaxAlignBytes > 0 && Fn.Align > 1) {
++    const uint64_t Aligned = alignTo(CurOffset, Fn.Align);
++    if (Aligned - CurOffset <= Fn.MaxAlignBytes)
++      CurOffset = Aligned;
++  }
++  CurOffset += ColorPad;
++  return CurOffset;
++}
++
++// Each bit represents a set, not a cache line. Wider geometries must not
++// count a set repeatedly just because a function wraps around the cache.
++struct SetMasks {
++  size_t Words;
++  std::vector<uint64_t> Sets, Overflow;
++  SetMasks(size_t N, unsigned Count)
++      : Words((Count + 63) / 64), Sets(N * Words), Overflow(Words) {}
++  void mark(size_t Pos, unsigned S) {
++    Sets[Pos * Words + S / 64] |= uint64_t(1) << (S % 64);
++  }
++  void overload(unsigned S) { Overflow[S / 64] |= uint64_t(1) << (S % 64); }
++  unsigned overlap(size_t U, size_t V) const {
++    unsigned Count = 0;
++    for (size_t I = 0; I < Words; ++I)
++      Count += llvm::popcount(Sets[U * Words + I] & Sets[V * Words + I] &
++                              Overflow[I]);
++    return Count;
++  }
++};
++
++static LayoutEval evaluateLayout(const std::vector<HotFuncInfo> &HotFuncs,
++                                 const std::vector<uint32_t> &Order,
++                                 const std::vector<uint32_t> &Pads,
++                                 const std::vector<CoExecEdge> &Edges,
++                                 const CacheGeom &G, uint64_t BaseOffset) {
++  const size_t H = Order.size();
++  LayoutEval Eval;
++  Eval.StartAddr.resize(H, 0);
++  Eval.L1IM1.assign(G.L1ISets, 0.0);
++  Eval.L1IM2.assign(G.L1ISets, 0.0);
++  Eval.L1IWeff.assign(G.L1ISets, 0.0);
++  Eval.L1IHeat.assign(G.L1ISets, 0.0);
++  if (G.DSBSets > 0) {
++    Eval.DSBM1.assign(G.DSBSets, 0.0);
++    Eval.DSBM2.assign(G.DSBSets, 0.0);
++    Eval.DSBWeff.assign(G.DSBSets, 0.0);
++    Eval.DSBHeat.assign(G.DSBSets, 0.0);
++  }
++
++  std::vector<uint32_t> FuncToPos(H, 0);
++  uint64_t CurOffset = BaseOffset;
++
++  SetMasks L1I(H, G.L1ISets), DSB(H, G.DSBSets);
++  Eval.EndAddr.resize(H);
++  Eval.TouchesOverflow.resize(H);
++  // Compute absolute offsets *in this section* before rounding to lines. The
++  // section is modeled at page offset zero; MC relaxation can still move it.
++  for (size_t Pos = 0; Pos < H; ++Pos) {
++    const uint32_t Id = Order[Pos];
++    FuncToPos[Id] = Pos;
++    const HotFuncInfo &Fn = HotFuncs[Id];
++    CurOffset = advanceFunctionOffset(CurOffset, Fn, Pads[Pos]);
++    Eval.StartAddr[Pos] = CurOffset;
++    for (const BlockSpan &B : Fn.Blocks) {
++      uint64_t Aligned = alignTo(CurOffset, B.Alignment);
++      if (!B.MaxBytes || Aligned - CurOffset <= B.MaxBytes)
++        CurOffset = Aligned;
++      const uint64_t End = CurOffset + B.Size;
++      if (B.Size && B.Heat) {
++        for (uint64_t L = CurOffset / G.LineSize; L <= (End - 1) / G.LineSize;
++             ++L) {
++          // Ordered disjoint spans only share the most recently visited line.
++          if (!Eval.Lines.empty() && Eval.Lines.back().Number == L)
++            Eval.Lines.back().Heat = std::max(Eval.Lines.back().Heat, B.Heat);
++          else
++            Eval.Lines.push_back({L, B.Heat, Pos});
++          if (B.Heat >= divideCeil(Fn.PeakHeat, 4u)) {
++            L1I.mark(Pos, L % G.L1ISets);
++            if (G.DSBSets)
++              DSB.mark(Pos, L % G.DSBSets);
++          }
++        }
++      }
++      CurOffset = End;
++    }
++    Eval.EndAddr[Pos] = CurOffset;
++  }
++  Eval.TotalHotBytes = CurOffset - BaseOffset;
++  // Counts are uint64_t; even their squares fit in the exponent of a double.
++  for (const HotLineInfo &L : Eval.Lines) {
++    const unsigned S = L.Number % G.L1ISets;
++    const double W = L.Heat;
++    Eval.TotalHeat += W;
++    Eval.L1IM1[S] += W;
++    Eval.L1IM2[S] += W * W;
++    Eval.L1IHeat[S] += W;
++    if (G.DSBSets) {
++      const unsigned D = L.Number % G.DSBSets;
++      Eval.DSBM1[D] += W;
++      Eval.DSBM2[D] += W * W;
++      Eval.DSBHeat[D] += W;
++    }
++  }
++  // Inverse-Simpson effective demand, not a hardware miss probability.
++  const double L1IW = double(G.L1IWays);
++  for (uint32_t S = 0; S < G.L1ISets; ++S) {
++    const double Weff = Eval.L1IM2[S] > 0.0
++                            ? (Eval.L1IM1[S] * Eval.L1IM1[S] / Eval.L1IM2[S])
++                            : 0.0;
++    Eval.L1IWeff[S] = Weff;
++    if (Weff > Eval.MaxL1IWeff)
++      Eval.MaxL1IWeff = Weff;
++    if (CacheSetColoring::overloaded(Weff, L1IW)) {
++      Eval.OversubL1ISets++;
++      Eval.L1IOverflowScore += ((Weff - L1IW) / L1IW) * Eval.L1IHeat[S];
++      L1I.overload(S);
++    }
++  }
++
++  if (G.DSBSets > 0) {
++    const double DSBW = double(G.DSBEffectiveWays);
++    for (uint32_t D = 0; D < G.DSBSets; ++D) {
++      const double Weff = Eval.DSBM2[D] > 0.0
++                              ? (Eval.DSBM1[D] * Eval.DSBM1[D] / Eval.DSBM2[D])
++                              : 0.0;
++      Eval.DSBWeff[D] = Weff;
++      if (Weff > Eval.MaxDSBWeff)
++        Eval.MaxDSBWeff = Weff;
++      if (CacheSetColoring::overloaded(Weff, DSBW)) {
++        Eval.OversubDSBSets++;
++        Eval.DSBOverflowScore += ((Weff - DSBW) / DSBW) * Eval.DSBHeat[D];
++        DSB.overload(D);
++      }
++    }
++  }
++
++  for (size_t I = 0; I < H; ++I)
++    Eval.TouchesOverflow[I] = L1I.overlap(I, I) || DSB.overlap(I, I);
++  for (const CoExecEdge &E : Edges) {
++    const uint32_t PosU = FuncToPos[E.U];
++    const uint32_t PosV = FuncToPos[E.V];
++
++    if (E.IsDirectCall) {
++      Eval.TotalDirectCallWeight += E.DirectWeight;
++      if ((Eval.StartAddr[PosU] / ITLBPageSize) !=
++          (Eval.StartAddr[PosV] / ITLBPageSize))
++        Eval.ITLBCrossWeight += E.DirectWeight;
++    }
++
++    const double OverlapPenalty =
++        L1I.overlap(PosU, PosV) + G.DSBWeight * DSB.overlap(PosU, PosV);
++    Eval.CoExecScore += E.Weight * OverlapPenalty;
++  }
++
++  Eval.TotalScore = Eval.L1IOverflowScore +
++                    G.DSBWeight * Eval.DSBOverflowScore + Eval.CoExecScore;
++  return Eval;
++}
++
++} // namespace
++
++namespace llvm {
++namespace bolt {
++
++bool CacheSetColoring::validGeometry() {
++  return opts::ICacheSets && opts::ICacheSets <= 256 && opts::ICacheWays &&
++         opts::DSBSets <= 256 && (!opts::DSBSets || opts::DSBWays) &&
++         opts::ICacheLineSize && opts::ICacheLineSize <= 4096 &&
++         isPowerOf2_32(opts::ICacheLineSize);
++}
++
++Error CacheSetColoring::runOnFunctions(BinaryContext &BC) {
++  auto skip = [&](StringRef Reason) {
++    BC.outs() << "BOLT-INFO: cache-set coloring: skipped (" << Reason << ")\n";
++    return Error::success();
++  };
++  if (!BC.isX86() || !BC.isELF() || !BC.HasRelocations ||
++      !BC.NumProfiledFuncs || opts::Instrument || opts::UseOldText)
++    return skip("requires profiled x86 ELF with relocations and new text");
++  // Respect explicit placement, output order dumps, profiling and debug
++  // transforms. A second call graph construction would overwrite --dump-cg.
++  for (StringRef Name :
++       {"function-order", "generate-function-order", "generate-link-sections",
++        "dump-cg", "break-funcs", "mark-funcs", "pad-funcs", "pad-funcs-before",
++        "x86-align-branch-boundary", "x86-branches-within-32B-boundaries"}) {
++    auto *Opt = cl::getRegisteredOptions().lookup(Name);
++    if (Opt && Opt->getNumOccurrences())
++      return skip(Name);
++  }
++  if (!validGeometry() || !std::isfinite(opts::ICacheColoringMaxBloatPct) ||
++      opts::ICacheColoringMaxBloatPct < 0 ||
++      opts::ICacheColoringMaxBloatPct > 100 ||
++      !std::isfinite(opts::ICacheColoringMinGainPct) ||
++      opts::ICacheColoringMinGainPct < 0 || !std::isfinite(opts::DSBWeight) ||
++      opts::DSBWeight < 0 ||
++      !std::isfinite(opts::ICacheColoringSiblingWeight) ||
++      opts::ICacheColoringSiblingWeight < 0)
++    return skip("invalid geometry or cost parameter");
++
++  const CacheGeom Geom{
++      opts::ICacheLineSize,
++      opts::ICacheSets,
++      opts::ICacheWays,
++      opts::DSBWeight > 0 ? opts::DSBSets.getValue() : 0u,
++      std::max<uint32_t>(1, opts::DSBWays / 2),
++      std::max<double>(0.0, opts::DSBWeight),
++  };
++
++  const BinaryFunctionListType &OrigOutputFuncs = BC.getOutputBinaryFunctions();
++  if (OrigOutputFuncs.empty())
++    return Error::success();
++
++  BinaryContext::IndependentCodeEmitter Emitter =
++      BC.createIndependentMCCodeEmitter();
++  const MCCodeEmitter *MCE = Emitter.MCE.get();
++
++  // Fixed entries still consume space in the emission stream. They remain in
++  // Order but may neither participate in swaps nor be used as padding sites.
++  std::vector<HotFuncInfo> HotFuncs;
++  DenseMap<const BinaryFunction *, uint32_t> FuncToHotIdx;
++  const uint64_t BaseOffset = 0;
++  for (size_t Idx = 0; Idx < OrigOutputFuncs.size(); ++Idx) {
++    BinaryFunction *BF = OrigOutputFuncs[Idx];
++    if (!BC.shouldEmit(*BF) || BF->getState() == BinaryFunction::State::Empty ||
++        (!BF->size() && !BF->hasIslandsInfo()) ||
++        StringRef(BF->getCodeSectionName()) != BC.getMainCodeSectionName())
++      continue;
++    if (BF->hasConstantIsland())
++      return skip("constant island");
++    HotFuncInfo Info;
++    Info.BF = BF;
++    Info.OutputListIdx = Idx;
++    Info.OrigIndex = BF->getIndex();
++    Info.ExecCount = BF->getKnownExecutionCount();
++    Info.Align = BF->getAlignment();
++    Info.MinAlign = BF->getMinAlignment();
++    Info.MaxAlignBytes = BF->getMaxAlignmentBytes();
++    Info.CanModify = BF->hasValidIndex() && BF->hasValidProfile() &&
++                     Info.ExecCount && !BF->isInjected() &&
++                     !opts::isHotTextMover(*BF);
++    for (BinaryBasicBlock *BB : BF->getLayout().getMainFragment()) {
++      const uint64_t Size = BC.computeCodeSize(BB->begin(), BB->end(), MCE);
++      const uint64_t Heat =
++          Size && Info.CanModify ? BB->getKnownExecutionCount() : 0;
++      const uint64_t Alignment = (BC.AlignBlocks || BC.PreserveBlocksAlignment)
++                                     ? std::max<uint64_t>(1, BB->getAlignment())
++                                     : 1;
++      Info.Blocks.push_back(
++          {Size, Heat, Alignment, BB->getAlignmentMaxBytes()});
++      Info.PeakHeat = std::max(Info.PeakHeat, Heat);
++    }
++    Info.CanModify &= Info.PeakHeat != 0;
++    if (Info.CanModify)
++      FuncToHotIdx[BF] = HotFuncs.size();
++    HotFuncs.push_back(std::move(Info));
++  }
++  const size_t H = HotFuncs.size();
++  if (FuncToHotIdx.size() < 2)
++    return skip("<2 hot functions");
++
++  // Build co-execution graph: direct call edges + 2-hop co-caller siblings.
++  BinaryFunctionCallGraph Cg = buildCallGraph(
++      BC, [&](const BinaryFunction &BF) { return !FuncToHotIdx.contains(&BF); },
++      /*CgFromPerfData=*/true, /*IncludeSplitCalls=*/false,
++      /*UseFunctionHotSize=*/true, /*UseSplitHotSize=*/false,
++      /*UseEdgeCounts=*/true, /*IgnoreRecursiveCalls=*/true);
++
++  DenseMap<uint64_t, CoExecEdge> EdgeMap;
++  auto addCoExecEdge = [&](uint32_t A, uint32_t B, double W, bool Direct) {
++    if (A == B || W <= 0.0)
++      return;
++    if (A > B)
++      std::swap(A, B);
++    const uint64_t Key = (uint64_t(A) << 32) | uint64_t(B);
++    auto It = EdgeMap.find(Key);
++    if (It == EdgeMap.end()) {
++      EdgeMap.try_emplace(Key, CoExecEdge{A, B, W, Direct, Direct ? W : 0.0});
++    } else {
++      It->second.Weight += W;
++      if (Direct) {
++        It->second.IsDirectCall = true;
++        It->second.DirectWeight += W;
++      }
++    }
++  };
++
++  for (CallGraph::NodeId SrcId = 0; SrcId < Cg.numNodes(); ++SrcId) {
++    const BinaryFunction *SrcBF = Cg.nodeIdToFunc(SrcId);
++    auto SrcIt = FuncToHotIdx.find(SrcBF);
++    if (SrcIt == FuncToHotIdx.end())
++      continue;
++    const uint32_t U = SrcIt->second;
++
++    SmallVector<std::pair<uint32_t, double>, 16> Callees;
++    for (CallGraph::NodeId DstId : Cg.successors(SrcId)) {
++      if (DstId == SrcId)
++        continue;
++      const BinaryFunction *DstBF = Cg.nodeIdToFunc(DstId);
++      auto DstIt = FuncToHotIdx.find(DstBF);
++      if (DstIt == FuncToHotIdx.end())
++        continue;
++      const uint32_t V = DstIt->second;
++      const double W = Cg.findArc(SrcId, DstId)->weight();
++      if (W > 0.0) {
++        addCoExecEdge(U, V, W, /*Direct=*/true);
++        Callees.emplace_back(V, W);
++      }
++    }
++
++    if (opts::ICacheColoringSiblingWeight > 0.0 && Callees.size() >= 2) {
++      llvm::sort(Callees, [](const auto &A, const auto &B) {
++        if (A.second != B.second)
++          return A.second > B.second;
++        return A.first < B.first;
++      });
++      if (Callees.size() > MaxSiblingCalleesPerCaller)
++        Callees.resize(MaxSiblingCalleesPerCaller);
++      const double Norm =
++          opts::ICacheColoringSiblingWeight / double(Callees.size() - 1);
++      for (size_t A = 0; A < Callees.size(); ++A) {
++        for (size_t B = A + 1; B < Callees.size(); ++B) {
++          const double SibW =
++              Norm * std::min(Callees[A].second, Callees[B].second);
++          addCoExecEdge(Callees[A].first, Callees[B].first, SibW,
++                        /*Direct=*/false);
++        }
++      }
++    }
++  }
++
++  std::vector<CoExecEdge> Edges;
++  Edges.reserve(EdgeMap.size());
++  for (const auto &KV : EdgeMap)
++    Edges.push_back(KV.second);
++  llvm::sort(Edges, [](const CoExecEdge &A, const CoExecEdge &B) {
++    if (A.U != B.U)
++      return A.U < B.U;
++    return A.V < B.V;
++  });
++
++  // Initialize Order = [0, 1, ..., H-1], Pads = [0, ..., 0].
++  std::vector<uint32_t> Order(H);
++  std::iota(Order.begin(), Order.end(), 0u);
++  std::vector<uint32_t> Pads(H, 0u);
++
++  const LayoutEval InitEval =
++      evaluateLayout(HotFuncs, Order, Pads, Edges, Geom, BaseOffset);
++
++  // Eligibility Gate 1: hot footprint cannot wrap around DSB or L1I sets.
++  const uint64_t MinSetPeriod =
++      uint64_t(Geom.DSBSets > 0 ? std::min(Geom.DSBSets, Geom.L1ISets)
++                                : Geom.L1ISets) *
++      Geom.LineSize;
++  if (InitEval.TotalHotBytes <= MinSetPeriod) {
++    BC.outs() << format(
++        "BOLT-INFO: cache-set coloring: skipped (%zu hot functions, %lu bytes "
++        "<= %luB set period; no set conflicts possible)\n",
++        FuncToHotIdx.size(), InitEval.TotalHotBytes, MinSetPeriod);
++    return Error::success();
++  }
++
++  // Eligibility Gate 2: no L1I or DSB set exceeds effective associativity, or
++  // aggregate conflict severity is negligible (< 0.1% of hot line fetches).
++  constexpr double MinConflictSeverity = 0.001;
++  const double ConflictSeverity =
++      InitEval.TotalHeat > 0 ? InitEval.TotalScore / InitEval.TotalHeat : 0.0;
++  if (InitEval.TotalScore <= 1e-9 || ConflictSeverity < MinConflictSeverity) {
++    BC.outs() << format(
++        "BOLT-INFO: cache-set coloring: skipped (%zu hot functions, %lu bytes; "
++        "L1I eff-ways=%.1lf/%u, DSB eff-ways=%.1lf/%u, severity=%.5lf < %.3lf; "
++        "no significant set conflicts)\n",
++        FuncToHotIdx.size(), InitEval.TotalHotBytes, InitEval.MaxL1IWeff,
++        Geom.L1IWays, InitEval.MaxDSBWeff, Geom.DSBEffectiveWays,
++        ConflictSeverity, MinConflictSeverity);
++    return Error::success();
++  }
++
++  LayoutEval CurEval = InitEval;
++  // Hardware-aware i-TLB guard: strictly enforce <=0.5% cross-page growth when
++  // hot code exceeds L1 i-TLB reach (256KB = 64 x 4KB pages); allow minor
++  // page-boundary flexibility when hot code fits completely inside L1 i-TLB.
++  const double MaxAllowedITLB =
++      InitEval.TotalHotBytes > L1ITLBReachBytes
++          ? (InitEval.ITLBCrossWeight > 0.0 ? InitEval.ITLBCrossWeight * 1.005
++                                            : 0.0)
++          : (InitEval.ITLBCrossWeight * 1.05 +
++             0.05 * InitEval.TotalDirectCallWeight);
++  uint32_t NumSwaps = 0;
++
++  // Stage 1: i-TLB-preserving intra-page swapping (unchanged estimated span).
++  if (opts::ICacheColoringMode == CM_SWAP ||
++      opts::ICacheColoringMode == CM_HYBRID) {
++    const unsigned Win = std::min(256u, opts::ICacheColoringWindow.getValue());
++    if (Win >= 2) {
++      for (unsigned Pass = 0; Pass < 2 && CurEval.TotalScore > 1e-9; ++Pass) {
++        std::vector<size_t> SwapCandidates;
++        for (size_t I = 0; I < H; ++I) {
++          const HotFuncInfo &Fn = HotFuncs[Order[I]];
++          if (!Fn.CanModify)
++            continue;
++          if (CurEval.TouchesOverflow[I])
++            SwapCandidates.push_back(I);
++        }
++        if (SwapCandidates.size() > MaxSwapFunctions) {
++          std::nth_element(SwapCandidates.begin(),
++                           SwapCandidates.begin() + MaxSwapFunctions,
++                           SwapCandidates.end(), [&](size_t A, size_t B) {
++                             return HotFuncs[Order[A]].ExecCount >
++                                    HotFuncs[Order[B]].ExecCount;
++                           });
++          SwapCandidates.resize(MaxSwapFunctions);
++          llvm::sort(SwapCandidates.begin(), SwapCandidates.end());
++        }
++
++        bool Changed = false;
++        for (size_t I : SwapCandidates) {
++          if (CurEval.TotalScore <= 1e-9)
++            break;
++          if (!HotFuncs[Order[I]].CanModify)
++            continue;
++          const uint64_t PageI = CurEval.StartAddr[I] / ITLBPageSize;
++          size_t BestJ = I;
++          LayoutEval BestEval = CurEval;
++
++          const size_t Limit = std::min(H, I + size_t(Win));
++          for (size_t J = I + 1; J < Limit; ++J) {
++            if (!HotFuncs[Order[J]].CanModify)
++              break;
++            // Strictly stay inside the same 4KB i-TLB page.
++            if (CurEval.StartAddr[J] / ITLBPageSize != PageI)
++              break;
++
++            std::swap(Order[I], Order[J]);
++            LayoutEval CandEval =
++                evaluateLayout(HotFuncs, Order, Pads, Edges, Geom, BaseOffset);
++            std::swap(Order[I], Order[J]);
++
++            // Compare identities, not slots. No change to the next function's
++            // input offset is permitted, even if the change is a whole line.
++            if (CandEval.EndAddr[J] != CurEval.EndAddr[J] ||
++                CandEval.TotalHotBytes != InitEval.TotalHotBytes)
++              continue;
++            bool Safe = true;
++            for (size_t K = I; K <= J; ++K) {
++              const size_t Old = K == I ? J : (K == J ? I : K);
++              const uint64_t A = CurEval.StartAddr[Old],
++                             B = CandEval.StartAddr[K];
++              if (A / ITLBPageSize != B / ITLBPageSize ||
++                  (CurEval.EndAddr[Old] - 1) / ITLBPageSize !=
++                      (CandEval.EndAddr[K] - 1) / ITLBPageSize ||
++                  (A % Geom.LineSize == 0 && B % Geom.LineSize != 0) ||
++                  (A % HotFuncs[Order[Old]].Align == 0 &&
++                   B % HotFuncs[Order[Old]].Align != 0)) {
++                Safe = false;
++                break;
++              }
++            }
++            if (Safe && CandEval.ITLBCrossWeight <= MaxAllowedITLB &&
++                CandEval.TotalScore + 1e-6 < BestEval.TotalScore) {
++              BestEval = std::move(CandEval);
++              BestJ = J;
++            }
++          }
++
++          if (BestJ != I) {
++            std::swap(Order[I], Order[BestJ]);
++            CurEval = std::move(BestEval);
++            NumSwaps++;
++            Changed = true;
++          }
++        }
++        if (!Changed)
++          break;
++      }
++    }
++  }
++
++  // Stage 2: Budgeted 64B-multiple cache-color padding using prefix-suffix
++  // cyclic-rotation screening followed by exact verification.
++  uint64_t UsedPadBytes = 0;
++  uint32_t NumPaddedFuncs = 0;
++
++  if ((opts::ICacheColoringMode == CM_PAD ||
++       opts::ICacheColoringMode == CM_HYBRID) &&
++      opts::ICacheColoringMaxBloatPct > 0.0 &&
++      opts::ICacheColoringMaxPadBytes >= Geom.LineSize) {
++    uint64_t MaxTotalPadBytes =
++        static_cast<uint64_t>(double(InitEval.TotalHotBytes) *
++                              opts::ICacheColoringMaxBloatPct / 100.0);
++    MaxTotalPadBytes = (MaxTotalPadBytes / Geom.LineSize) * Geom.LineSize;
++
++    for (size_t Iter = 0; Iter < MaxPadIterations &&
++                          UsedPadBytes + Geom.LineSize <= MaxTotalPadBytes &&
++                          CurEval.TotalScore > 1e-9;
++         ++Iter) {
++      // Precompute prefix Inverse-Simpson moments along Order[0..H-1] in O(H *
++      // avgLines).
++      std::vector<double> PrefL1IM1(Geom.L1ISets, 0.0);
++      std::vector<double> PrefL1IM2(Geom.L1ISets, 0.0);
++      std::vector<double> PrefL1IHeat(Geom.L1ISets, 0.0);
++      std::vector<double> PrefDSBM1(Geom.DSBSets, 0.0);
++      std::vector<double> PrefDSBM2(Geom.DSBSets, 0.0);
++      std::vector<double> PrefDSBHeat(Geom.DSBSets, 0.0);
++
++      const double CurOvfScore =
++          CurEval.L1IOverflowScore + Geom.DSBWeight * CurEval.DSBOverflowScore;
++
++      struct PadCandidate {
++        size_t Pos;
++        uint32_t DeltaPad;
++        double FastROI;
++      };
++      std::vector<PadCandidate> Candidates;
++
++      size_t NextLine = 0;
++      auto addFuncToPrefix = [&](size_t Pos) {
++        while (NextLine < CurEval.Lines.size() &&
++               CurEval.Lines[NextLine].Owner == Pos) {
++          const HotLineInfo &LI = CurEval.Lines[NextLine++];
++          const uint64_t LineNum = LI.Number;
++          const uint32_t S = static_cast<uint32_t>(LineNum % Geom.L1ISets);
++          const double W = LI.Heat;
++          const double W2 = W * W;
++          PrefL1IM1[S] += W;
++          PrefL1IM2[S] += W2;
++          PrefL1IHeat[S] += double(LI.Heat);
++          if (Geom.DSBSets > 0) {
++            const uint32_t D = static_cast<uint32_t>(LineNum % Geom.DSBSets);
++            PrefDSBM1[D] += W;
++            PrefDSBM2[D] += W2;
++            PrefDSBHeat[D] += double(LI.Heat);
++          }
++        }
++      };
++
++      addFuncToPrefix(0);
++
++      // Identify cut positions that touch over-subscribed sets or divide hot
++      // code.
++      std::vector<size_t> CutPositions;
++      for (size_t Pos = 1; Pos < H; ++Pos) {
++        const HotFuncInfo &Fn = HotFuncs[Order[Pos]];
++        if (!Fn.CanModify)
++          continue;
++        const uint32_t PadStep = static_cast<uint32_t>(std::max<uint64_t>(
++            Geom.LineSize, std::max<uint64_t>(Fn.Align, Fn.MinAlign)));
++        if (uint64_t(Pads[Pos]) + PadStep > opts::ICacheColoringMaxPadBytes ||
++            UsedPadBytes + PadStep > MaxTotalPadBytes)
++          continue;
++        if (CurEval.TouchesOverflow[Pos])
++          CutPositions.push_back(Pos);
++      }
++
++      if (CutPositions.empty())
++        break;
++
++      // Bound the number of screened cuts on very large binaries by keeping
++      // the hottest conflicting functions while preserving index order for the
++      // linear prefix sweep.
++      if (CutPositions.size() > MaxPadCutCandidates) {
++        std::nth_element(CutPositions.begin(),
++                         CutPositions.begin() + MaxPadCutCandidates,
++                         CutPositions.end(), [&](size_t A, size_t B) {
++                           return HotFuncs[Order[A]].ExecCount >
++                                  HotFuncs[Order[B]].ExecCount;
++                         });
++        CutPositions.resize(MaxPadCutCandidates);
++        llvm::sort(CutPositions.begin(), CutPositions.end());
++      }
++
++      const double L1IW = double(Geom.L1IWays);
++      const double DSBW = double(Geom.DSBEffectiveWays);
++      size_t SweepPos = 1;
++      for (size_t Pos : CutPositions) {
++        while (SweepPos < Pos) {
++          addFuncToPrefix(SweepPos);
++          ++SweepPos;
++        }
++
++        const HotFuncInfo &Fn = HotFuncs[Order[Pos]];
++        const uint32_t PadStep = static_cast<uint32_t>(std::max<uint64_t>(
++            Geom.LineSize, std::max<uint64_t>(Fn.Align, Fn.MinAlign)));
++        const uint32_t LineStep = PadStep / Geom.LineSize;
++        const uint32_t MaxExtra = static_cast<uint32_t>(
++            std::min<uint64_t>(opts::ICacheColoringMaxPadBytes - Pads[Pos],
++                               MaxTotalPadBytes - UsedPadBytes));
++        const uint32_t MaxSteps = std::min<uint32_t>(8, MaxExtra / PadStep);
++
++        double BestCutROI = 0.0;
++        uint32_t BestCutPad = 0;
++
++        double BaseCrossHeat = 0.0;
++        for (uint32_t S = 0; S < Geom.L1ISets; ++S) {
++          const double SuffH =
++              std::max(0.0, CurEval.L1IHeat[S] - PrefL1IHeat[S]);
++          BaseCrossHeat += PrefL1IHeat[S] * SuffH;
++        }
++
++        for (uint32_t Step = 1; Step <= MaxSteps; ++Step) {
++          const uint32_t ShiftLines = Step * LineStep;
++          double NewL1IOvf = 0.0;
++          double NewCrossHeat = 0.0;
++          for (uint32_t S = 0; S < Geom.L1ISets; ++S) {
++            const uint32_t SrcS =
++                (S + Geom.L1ISets - (ShiftLines % Geom.L1ISets)) % Geom.L1ISets;
++            const double SuffM1 =
++                std::max(0.0, CurEval.L1IM1[SrcS] - PrefL1IM1[SrcS]);
++            const double SuffM2 =
++                std::max(0.0, CurEval.L1IM2[SrcS] - PrefL1IM2[SrcS]);
++            const double SuffH =
++                std::max(0.0, CurEval.L1IHeat[SrcS] - PrefL1IHeat[SrcS]);
++            NewCrossHeat += PrefL1IHeat[S] * SuffH;
++            const double TotM1 = PrefL1IM1[S] + SuffM1;
++            const double TotM2 = PrefL1IM2[S] + SuffM2;
++            if (TotM2 > 0.0) {
++              const double Weff = (TotM1 * TotM1) / TotM2;
++              if (CacheSetColoring::overloaded(Weff, L1IW)) {
++                const double TotH = PrefL1IHeat[S] + SuffH;
++                NewL1IOvf += ((Weff - L1IW) / L1IW) * TotH;
++              }
++            }
++          }
++
++          double NewDSBOvf = 0.0;
++          if (Geom.DSBSets > 0 && Geom.DSBWeight > 0.0) {
++            for (uint32_t D = 0; D < Geom.DSBSets; ++D) {
++              const uint32_t SrcD =
++                  (D + Geom.DSBSets - (ShiftLines % Geom.DSBSets)) %
++                  Geom.DSBSets;
++              const double SuffM1 =
++                  std::max(0.0, CurEval.DSBM1[SrcD] - PrefDSBM1[SrcD]);
++              const double SuffM2 =
++                  std::max(0.0, CurEval.DSBM2[SrcD] - PrefDSBM2[SrcD]);
++              const double SuffH =
++                  std::max(0.0, CurEval.DSBHeat[SrcD] - PrefDSBHeat[SrcD]);
++              const double TotM1 = PrefDSBM1[D] + SuffM1;
++              const double TotM2 = PrefDSBM2[D] + SuffM2;
++              if (TotM2 > 0.0) {
++                const double Weff = (TotM1 * TotM1) / TotM2;
++                if (CacheSetColoring::overloaded(Weff, DSBW)) {
++                  const double TotH = PrefDSBHeat[D] + SuffH;
++                  NewDSBOvf += ((Weff - DSBW) / DSBW) * TotH;
++                }
++              }
++            }
++          }
++
++          const double NewOvf = NewL1IOvf + Geom.DSBWeight * NewDSBOvf;
++          double Gain = CurOvfScore - NewOvf;
++          if (Gain <= 1e-6 && CurEval.CoExecScore > 0.0 &&
++              BaseCrossHeat > NewCrossHeat) {
++            // Tie-breaker when overflow ways are uniform: prefer shifts that
++            // de-correlate hot prefix sets from hot suffix sets.
++            Gain = (BaseCrossHeat - NewCrossHeat) /
++                   std::max(1.0, BaseCrossHeat) * CurEval.CoExecScore;
++          }
++          const uint32_t DeltaPad = Step * PadStep;
++          if (Gain > 1e-6) {
++            const double ROI = Gain / double(DeltaPad);
++            if (ROI > BestCutROI) {
++              BestCutROI = ROI;
++              BestCutPad = DeltaPad;
++            }
++          }
++        }
++
++        if (BestCutPad > 0)
++          Candidates.push_back({Pos, BestCutPad, BestCutROI});
++      }
++
++      if (Candidates.empty())
++        break;
++
++      llvm::sort(Candidates, [](const PadCandidate &A, const PadCandidate &B) {
++        if (A.FastROI != B.FastROI)
++          return A.FastROI > B.FastROI;
++        return A.Pos < B.Pos;
++      });
++      if (Candidates.size() > MaxExactPadVerifications)
++        Candidates.resize(MaxExactPadVerifications);
++
++      // Exact verification of the top screened candidates.
++      size_t BestPos = H;
++      uint32_t BestPad = 0;
++      double BestExactROI = 0.0;
++      LayoutEval BestEval;
++
++      for (const PadCandidate &Cand : Candidates) {
++        Pads[Cand.Pos] += Cand.DeltaPad;
++        LayoutEval CandEval =
++            evaluateLayout(HotFuncs, Order, Pads, Edges, Geom, BaseOffset);
++        Pads[Cand.Pos] -= Cand.DeltaPad;
++
++        // Require a rigid suffix translation. Alignment/BB padding must
++        // neither absorb a shift nor amplify it beyond the global budget.
++        if (CandEval.TotalHotBytes !=
++                InitEval.TotalHotBytes + UsedPadBytes + Cand.DeltaPad ||
++            CandEval.TotalHotBytes > InitEval.TotalHotBytes + MaxTotalPadBytes)
++          continue;
++        bool Rigid = true;
++        for (size_t I = Cand.Pos; I < H; ++I) {
++          if (CandEval.StartAddr[I] != CurEval.StartAddr[I] + Cand.DeltaPad ||
++              CandEval.EndAddr[I] != CurEval.EndAddr[I] + Cand.DeltaPad ||
++              Cand.DeltaPad % HotFuncs[Order[I]].Align != 0) {
++            Rigid = false;
++            break;
++          }
++        }
++        if (!Rigid || CandEval.ITLBCrossWeight > MaxAllowedITLB)
++          continue;
++        const double ExactGain = CurEval.TotalScore - CandEval.TotalScore;
++        if (ExactGain <= 1e-6)
++          continue;
++        const double ExactROI = ExactGain / double(Cand.DeltaPad);
++        if (ExactROI > BestExactROI) {
++          BestExactROI = ExactROI;
++          BestPos = Cand.Pos;
++          BestPad = Cand.DeltaPad;
++          BestEval = std::move(CandEval);
++        }
++      }
++
++      if (BestPos == H)
++        break;
++
++      if (Pads[BestPos] == 0)
++        NumPaddedFuncs++;
++      Pads[BestPos] += BestPad;
++      UsedPadBytes += BestPad;
++      CurEval = std::move(BestEval);
++    }
++  }
++
++  // Final global commit guard: rollback everything unless total conflict score
++  // improved by at least --icache-coloring-min-gain-pct.
++  const double RelGainPct =
++      InitEval.TotalScore > 0.0
++          ? 100.0 * (InitEval.TotalScore - CurEval.TotalScore) /
++                InitEval.TotalScore
++          : 0.0;
++  if (!std::isfinite(RelGainPct) ||
++      CurEval.TotalHotBytes != InitEval.TotalHotBytes + UsedPadBytes ||
++      (NumSwaps == 0 && UsedPadBytes == 0) ||
++      RelGainPct < opts::ICacheColoringMinGainPct) {
++    BC.outs() << format(
++        "BOLT-INFO: cache-set coloring: no profitable change committed "
++        "(analyzed %zu hot functions, %lu bytes; best gain %.2lf%% < %.2lf%% "
++        "threshold)\n",
++        FuncToHotIdx.size(), InitEval.TotalHotBytes, RelGainPct,
++        opts::ICacheColoringMinGainPct.getValue());
++    return Error::success();
++  }
++
++  // Commit updated hot-function ordering and pre-entry cache-color padding.
++  if (NumSwaps > 0) {
++    BinaryFunctionListType NewOutputFuncs = OrigOutputFuncs;
++    for (size_t Pos = 0; Pos < H; ++Pos) {
++      const HotFuncInfo &NewFn = HotFuncs[Order[Pos]];
++      const size_t TargetOutIdx = HotFuncs[Pos].OutputListIdx;
++      NewOutputFuncs[TargetOutIdx] = NewFn.BF;
++      if (Order[Pos] != Pos)
++        NewFn.BF->updateIndex(HotFuncs[Pos].OrigIndex);
++    }
++    BC.updateOutputBinaryFunctions(std::move(NewOutputFuncs));
++  }
++
++  for (size_t Pos = 0; Pos < H; ++Pos) {
++    if (Pads[Pos] > 0)
++      HotFuncs[Order[Pos]].BF->setCacheColorPadding(Pads[Pos]);
++  }
++
++  const double BloatPct =
++      InitEval.TotalHotBytes > 0
++          ? 100.0 * double(UsedPadBytes) / double(InitEval.TotalHotBytes)
++          : 0.0;
++
++  BC.outs() << format(
++      "BOLT-INFO: cache-set coloring: analyzed %zu hot functions (%lu bytes); "
++      "swapped %u pairs, padded %u functions (+%lu bytes, +%.2lf%%); "
++      "L1I eff-ways %.1lf->%.1lf (oversub sets %u->%u), "
++      "DSB eff-ways %.1lf->%.1lf (oversub sets %u->%u), "
++      "conflict score %.1lf->%.1lf (-%.2lf%%)\n",
++      FuncToHotIdx.size(), InitEval.TotalHotBytes, NumSwaps, NumPaddedFuncs,
++      UsedPadBytes, BloatPct, InitEval.MaxL1IWeff, CurEval.MaxL1IWeff,
++      InitEval.OversubL1ISets, CurEval.OversubL1ISets, InitEval.MaxDSBWeff,
++      CurEval.MaxDSBWeff, InitEval.OversubDSBSets, CurEval.OversubDSBSets,
++      InitEval.TotalScore, CurEval.TotalScore, RelGainPct);
++
++  if (PrintPass || opts::Verbosity > 1) {
++    BC.outs() << format(
++        "BOLT-INFO: cache-set coloring detail: "
++        "L1I-overflow %.1lf->%.1lf, DSB-overflow %.1lf->%.1lf, "
++        "coexec-aliasing %.1lf->%.1lf, iTLB-cross-weight %.1lf->%.1lf\n",
++        InitEval.L1IOverflowScore, CurEval.L1IOverflowScore,
++        InitEval.DSBOverflowScore, CurEval.DSBOverflowScore,
++        InitEval.CoExecScore, CurEval.CoExecScore, InitEval.ITLBCrossWeight,
++        CurEval.ITLBCrossWeight);
++  }
++
++  return Error::success();
++}
++
++} // namespace bolt
++} // namespace llvm
+diff --git a/bolt/lib/Rewrite/BinaryPassManager.cpp b/bolt/lib/Rewrite/BinaryPassManager.cpp
+index 9bc3f1b62c7d..f96c3166326e 100644
+--- a/bolt/lib/Rewrite/BinaryPassManager.cpp
++++ b/bolt/lib/Rewrite/BinaryPassManager.cpp
+@@ -12,6 +12,7 @@
+ #include "bolt/Passes/AllocCombiner.h"
+ #include "bolt/Passes/AsmDump.h"
+ #include "bolt/Passes/CMOVConversion.h"
++#include "bolt/Passes/CacheSetColoring.h"
+ #include "bolt/Passes/FixRISCVCallsPass.h"
+ #include "bolt/Passes/FixRelaxationPass.h"
+ #include "bolt/Passes/FrameOptimizer.h"
+@@ -58,6 +59,10 @@ extern cl::opt<bool> DumpDotAll;
+ extern bool shouldDumpDot(const bolt::BinaryFunction &Function);
+ extern cl::opt<std::string> AsmDump;
+ extern cl::opt<bolt::PLTCall::OptType> PLT;
++extern cl::opt<bool> ICacheSetColoring;
++static cl::opt<bool> PrintICacheColoring(
++    "print-icache-coloring", cl::desc("print cache coloring model details"),
++    cl::Hidden, cl::cat(BoltCategory));
+ extern cl::opt<bolt::IdenticalCodeFolding::ICFLevel, false,
+                llvm::bolt::DeprecatedICFNumericOptionParser>
+     ICF;
+@@ -529,6 +534,9 @@ Error BinaryFunctionPassManager::runAllPasses(BinaryContext &BC) {
+ 
+   Manager.registerPass(std::make_unique<AlignerPass>());
+ 
++  Manager.registerPass(std::make_unique<CacheSetColoring>(PrintICacheColoring),
++                       opts::ICacheSetColoring);
++
+   // Perform reordering on data contained in one or more sections using
+   // memory profiling data.
+   Manager.registerPass(std::make_unique<ReorderData>());
+diff --git a/bolt/test/X86/icache-set-coloring-gate.s b/bolt/test/X86/icache-set-coloring-gate.s
+new file mode 100644
+index 000000000000..40dbfe4d4c48
+--- /dev/null
++++ b/bolt/test/X86/icache-set-coloring-gate.s
+@@ -0,0 +1,59 @@
++## Verify that --icache-set-coloring is off by default, safely skips small
++## non-conflicting binaries when enabled (zero regression guard), and that
++## --print-cache-metrics reports L1I and DSB set-conflict diagnostics.
++
++# REQUIRES: system-linux
++
++# RUN: llvm-mc -filetype=obj -triple x86_64-unknown-unknown %s -o %t.o
++# RUN: link_fdata %s %t.o %t.fdata
++# RUN: llvm-strip --strip-unneeded %t.o
++# RUN: %clang %cflags -no-pie %t.o -o %t.exe -Wl,-q
++
++# RUN: llvm-bolt %t.exe --relocs=1 --data %t.fdata --reorder-functions=cdsort \
++# RUN:   -o %t.off 2>&1 | FileCheck %s --check-prefix=CHECK-OFF
++# CHECK-OFF-NOT: cache-set coloring
++
++# RUN: llvm-bolt %t.exe --relocs=1 --data %t.fdata --reorder-functions=cdsort \
++# RUN:   --icache-set-coloring --print-cache-metrics --verify-cfg \
++# RUN:   -o %t.on 2>&1 | FileCheck %s --check-prefix=CHECK-GATE
++# CHECK-GATE: BOLT-INFO: cache-set coloring: skipped
++# CHECK-GATE: L1I set conflict (64x8, 64B):
++# CHECK-GATE: DSB set conflict (32x8, 64B):
++# RUN: llvm-objcopy -O binary --only-section=.text %t.off %t.off.text
++# RUN: llvm-objcopy -O binary --only-section=.text %t.on %t.on.text
++# RUN: cmp %t.off.text %t.on.text
++
++  .text
++  .globl foo
++  .type foo, %function
++  .p2align 6
++foo:
++  movl $42, %eax
++  retq
++  .size foo, .-foo
++
++  .globl bar
++  .type bar, %function
++  .p2align 6
++bar:
++  movl $7, %eax
++  retq
++  .size bar, .-bar
++
++  .globl main
++  .type main, %function
++  .p2align 6
++main:
++# FDATA: 0 [unknown] 0 1 main 0 0 1000
++  pushq %rbp
++  movq %rsp, %rbp
++Lcall_foo:
++  callq foo
++# FDATA: 1 main #Lcall_foo# 1 foo 0 0 1000
++Lcall_bar:
++  callq bar
++# FDATA: 1 main #Lcall_bar# 1 bar 0 0 1000
++  xorl %eax, %eax
++  popq %rbp
++  retq
++  .size main, .-main
+diff --git a/bolt/test/X86/icache-set-coloring-pad.s b/bolt/test/X86/icache-set-coloring-pad.s
+new file mode 100644
+index 000000000000..be2e9340a6e2
+--- /dev/null
++++ b/bolt/test/X86/icache-set-coloring-pad.s
+@@ -0,0 +1,125 @@
++## Four equally hot, single-line fast paths initially occupy one set. Keep
++## the cold paths in .text to give the functions an 8192-byte stride. With
++## 128 sets this also exercises geometries wider than a single 64-bit mask.
++
++# REQUIRES: system-linux
++# RUN: llvm-mc -filetype=obj -triple=x86_64-unknown-linux %s -o %t.o
++# RUN: link_fdata %s %t.o %t.fdata
++# RUN: ld.lld -q %t.o -o %t.exe
++
++# DEFINE: %{bolt} = llvm-bolt %t.exe --relocs --data %t.fdata --verify-cfg \
++# DEFINE:   --reorder-functions=exec-count --align-functions=64 \
++# DEFINE:   --align-functions-max-bytes=63 --icache-sets=128 --dsb-sets=0
++# DEFINE: %{pad} = %{bolt} --icache-set-coloring --icache-coloring-mode=pad
++# DEFINE: %{one-line} = %{pad} --icache-ways=1 --icache-coloring-max-bloat-pct=0.20
++# DEFINE: %{dump} = llvm-objcopy -O binary --only-section=.text
++
++# RUN: %{bolt} --icache-ways=1 -o %t.base
++# RUN: %{dump} %t.base %t.base.text
++# RUN: llvm-nm -n %t.base | FileCheck %s --check-prefix=BASE
++# BASE: [[#%x,START:]] T hot0
++# BASE: [[#START + 8192]] T hot1
++# BASE: [[#START + 16384]] T hot2
++# BASE: [[#START + 24576]] T hot3
++
++## 0.20% of just under 32 KiB permits exactly one 64-byte pad. Splitting
++## the four lines into two pairs leaves a nonzero score (4 * 1000), so the
++## minimum gain guard below can reject a genuinely profitable candidate.
++# RUN: %{one-line} --print-cache-metrics -o %t.pad 2>&1 | \
++# RUN:   FileCheck %s --check-prefix=PAD --implicit-check-not='DSB set conflict'
++# PAD: BOLT-INFO: cache-set coloring: analyzed 4 hot functions
++# PAD-SAME: swapped 0 pairs, padded 1 functions (+64 bytes,
++# PAD-SAME: L1I eff-ways 4.0->2.0
++# PAD-SAME: conflict score 12000.0->4000.0 (-66.67%)
++# PAD: L1I set conflict (128x1, 64B): max-ways=2
++# RUN: llvm-nm -n %t.pad | FileCheck %s --check-prefix=MOVED
++# MOVED: [[#%x,START:]] T hot0
++# MOVED: [[#START + 8192]] T hot1
++# MOVED: [[#START + 16384 + 64]] T hot2
++# MOVED: [[#START + 24576 + 64]] T hot3
++
++## Compare only emitted code, not ELF metadata such as the BOLT command line.
++# RUN: %{one-line} --icache-coloring-min-gain-pct=90 -o %t.rollback 2>&1 | \
++# RUN:   FileCheck %s --check-prefix=ROLLBACK
++# ROLLBACK: cache-set coloring: no profitable change committed
++# ROLLBACK-SAME: best gain 66.67% < 90.00% threshold
++# RUN: %{dump} %t.rollback %t.rollback.text
++# RUN: cmp %t.base.text %t.rollback.text
++
++## Neither a global budget below one line nor a 63-byte per-function cap
++## may round up to the profitable 64-byte pad.
++# RUN: %{pad} --icache-ways=1 --icache-coloring-max-bloat-pct=0.19 \
++# RUN:   -o %t.budget 2>&1 | FileCheck %s --check-prefix=REJECT
++# RUN: %{dump} %t.budget %t.budget.text
++# RUN: cmp %t.base.text %t.budget.text
++# RUN: %{one-line} --icache-coloring-max-pad-bytes=63 \
++# RUN:   -o %t.cap 2>&1 | FileCheck %s --check-prefix=REJECT
++# RUN: %{dump} %t.cap %t.cap.text
++# RUN: cmp %t.base.text %t.cap.text
++# REJECT: cache-set coloring: {{skipped|no profitable change committed}}
++
++## Four equal weights require exactly four ways, not an oversubscribed set.
++# RUN: %{pad} --icache-ways=4 --print-cache-metrics -o %t.equal 2>&1 | \
++# RUN:   FileCheck %s --check-prefix=EQUAL
++# EQUAL: cache-set coloring: skipped
++# EQUAL: L1I set conflict (128x4, 64B): max-ways=4, oversub-sets=0/128
++# RUN: %{dump} %t.equal %t.equal.text
++# RUN: cmp %t.base.text %t.equal.text
++
++## Pin a function ahead of the exec-count order. Compare with the *same*
++## pinned baseline, not the unpinned one used above.
++# RUN: echo hot3 > %t.order
++# RUN: %{bolt} --icache-ways=1 --function-order=%t.order -o %t.pinned
++# RUN: %{one-line} --function-order=%t.order -o %t.fixed 2>&1 | \
++# RUN:   FileCheck %s --check-prefix=FIXED
++# FIXED: cache-set coloring: skipped
++# RUN: llvm-nm -n %t.fixed | FileCheck %s --check-prefix=PINNED
++# PINNED: [[#%x,START:]] T hot3
++# PINNED: [[#START + 8192]] T hot0
++# RUN: %{dump} %t.pinned %t.pinned.text
++# RUN: %{dump} %t.fixed %t.fixed.text
++# RUN: cmp %t.pinned.text %t.fixed.text
++
++  .text
++  .macro handler id
++  .globl hot\id
++  .type hot\id, @function
++hot\id:
++  testl %edi, %edi
++  jne 1f
++  movl $\id, %eax
++  retq
++1:
++  .rept 815
++  movabsq $0x123456789abcdef0, %rax
++  .endr
++  retq
++  .size hot\id, .-hot\id
++  .endm
++
++  handler 0
++  handler 1
++  handler 2
++  handler 3
++
++## The branch at offset 2 always falls through to offset 4.
++# FDATA: 0 [unknown] 0 1 hot0 0 0 1000
++# FDATA: 1 hot0 2 1 hot0 4 0 1000
++# FDATA: 0 [unknown] 0 1 hot1 0 0 1000
++# FDATA: 1 hot1 2 1 hot1 4 0 1000
++# FDATA: 0 [unknown] 0 1 hot2 0 0 1000
++# FDATA: 1 hot2 2 1 hot2 4 0 1000
++# FDATA: 0 [unknown] 0 1 hot3 0 0 1000
++# FDATA: 1 hot3 2 1 hot3 4 0 1000
++
++  .globl _start
++  .type _start, @function
++_start:
++  xorl %edi, %edi
++  callq hot0
++  callq hot1
++  callq hot2
++  callq hot3
++  movl $60, %eax
++  syscall
++  .size _start, .-_start
+diff --git a/bolt/test/X86/icache-set-coloring-swap.s b/bolt/test/X86/icache-set-coloring-swap.s
+new file mode 100644
+index 000000000000..02e0eb871e11
+--- /dev/null
++++ b/bolt/test/X86/icache-set-coloring-swap.s
+@@ -0,0 +1,78 @@
++## Five equally hot, 64-byte functions fill a two-set, two-way cache. No
++## permutation can improve the 3:2 occupancy, but swapping hot0 with hot1
++## removes the only caller-callee alias in the overloaded set.
++
++# REQUIRES: system-linux
++# RUN: llvm-mc -filetype=obj -triple=x86_64-unknown-linux %s -o %t.o
++# RUN: link_fdata %s %t.o %t.fdata
++# RUN: ld.lld -q %t.o -o %t.exe
++
++# DEFINE: %{bolt} = llvm-bolt %t.exe --relocs --data %t.fdata --verify-cfg \
++# DEFINE:   --reorder-functions=exec-count --icache-sets=2 --icache-ways=2 \
++# DEFINE:   --dsb-sets=0 --icache-coloring-mode=swap --icache-coloring-window=2
++
++# RUN: %{bolt} -o %t.base
++# RUN: llvm-nm -n %t.base | FileCheck %s --check-prefix=BASE
++# BASE: [[#%x,START:]] T hot0
++# BASE: [[#START + 64]] T hot1
++# BASE: [[#START + 128]] T hot2
++# BASE: [[#START + 192]] T hot3
++# BASE: [[#START + 256]] T hot4
++
++# RUN: %{bolt} --icache-set-coloring -o %t.swap 2>&1 | FileCheck %s
++# CHECK: cache-set coloring: analyzed 5 hot functions (320 bytes)
++# CHECK-SAME: swapped 1 pairs, padded 0 functions (+0 bytes,
++# CHECK-SAME: conflict score 2500.0->1500.0 (-40.00%)
++# RUN: llvm-nm -n %t.swap | FileCheck %s --check-prefix=SWAP
++# SWAP: [[#%x,START:]] T hot1
++# SWAP: [[#START + 64]] T hot0
++# SWAP: [[#START + 128]] T hot2
++# SWAP: [[#START + 192]] T hot3
++# SWAP: [[#START + 256]] T hot4
++
++## Rejecting the candidate must also restore the original call displacement.
++# RUN: %{bolt} --icache-set-coloring --icache-coloring-min-gain-pct=50 \
++# RUN:   -o %t.rollback 2>&1 | FileCheck %s --check-prefix=ROLLBACK
++# ROLLBACK: cache-set coloring: no profitable change committed
++# ROLLBACK-SAME: best gain 40.00% < 50.00% threshold
++# RUN: llvm-objcopy -O binary --only-section=.text %t.base %t.base.text
++# RUN: llvm-objcopy -O binary --only-section=.text %t.rollback %t.rollback.text
++# RUN: cmp %t.base.text %t.rollback.text
++
++  .text
++  .macro handler id
++  .globl hot\id
++  .type hot\id, @function
++hot\id:
++  .if \id == 0
++  callq hot2
++  .else
++  movl $\id, %eax
++  .endif
++  .rept 29
++  incl %eax
++  .endr
++  retq
++  .size hot\id, .-hot\id
++  .endm
++
++  handler 0
++  handler 1
++  handler 2
++  handler 3
++  handler 4
++
++# FDATA: 0 [unknown] 0 1 hot0 0 0 1000
++# FDATA: 1 hot0 0 1 hot2 0 0 1000
++# FDATA: 0 [unknown] 0 1 hot1 0 0 1000
++# FDATA: 0 [unknown] 0 1 hot3 0 0 1000
++# FDATA: 0 [unknown] 0 1 hot4 0 0 1000
++
++  .globl _start
++  .type _start, @function
++_start:
++  callq hot0
++  xorl %edi, %edi
++  movl $60, %eax
++  syscall
++  .size _start, .-_start
+diff --git a/bolt/test/runtime/X86/icache-set-coloring-conflict.c b/bolt/test/runtime/X86/icache-set-coloring-conflict.c
+new file mode 100644
+index 000000000000..9219af706a08
+--- /dev/null
++++ b/bolt/test/runtime/X86/icache-set-coloring-conflict.c
+@@ -0,0 +1,106 @@
++/* Check CFG validity and runtime output across all coloring modes with an
++ * instrumentation profile. The assembly test checks the exact layout change
++ * independently of the compiler's choice of instructions for these functions.
++ */
++#include <stdint.h>
++#include <stdio.h>
++
++static volatile uint64_t cold_sink = 0;
++
++// Test only part of x, or the optimizer will constant-fold the cold path.
++#define COLD_PAD_BODY(N)                                                       \
++  if (__builtin_expect((x & 0xffff) == 0xcafe, 0)) {                           \
++    uint64_t t = x + N;                                                        \
++    t = t * 6364136223846793005ULL + 1442695040888963407ULL;                   \
++    t ^= (t >> 17) + (N * 19ULL);                                              \
++    t = t * 2862933555777941757ULL + 3037000493ULL;                            \
++    t ^= (t >> 23) + (N * 31ULL);                                              \
++    t = t * 3202034522624059733ULL + 1ULL;                                     \
++    t ^= (t >> 19) + (N * 43ULL);                                              \
++    t = t * 3935559000370003845ULL + 2691343689449507681ULL;                   \
++    t ^= (t >> 29) + (N * 53ULL);                                              \
++    t = t * 2685821657736338717ULL + (N * 71ULL);                              \
++    cold_sink = t;                                                             \
++  }
++
++#define DEFINE_HOT_FN(N)                                                       \
++  __attribute__((noinline)) uint64_t hot_fn_##N(uint64_t x) {                  \
++    x ^= (x << 7) + (N * 131ULL + 17ULL);                                      \
++    x += (x >> 3) ^ (N * 17ULL + 5ULL);                                        \
++    COLD_PAD_BODY(N)                                                           \
++    return x + N;                                                              \
++  }
++
++DEFINE_HOT_FN(0)
++DEFINE_HOT_FN(1)
++DEFINE_HOT_FN(2)
++DEFINE_HOT_FN(3)
++DEFINE_HOT_FN(4)
++DEFINE_HOT_FN(5)
++DEFINE_HOT_FN(6)
++DEFINE_HOT_FN(7)
++DEFINE_HOT_FN(8)
++DEFINE_HOT_FN(9)
++
++typedef uint64_t (*fn_t)(uint64_t);
++static fn_t table[10] = {hot_fn_0, hot_fn_1, hot_fn_2, hot_fn_3, hot_fn_4,
++                         hot_fn_5, hot_fn_6, hot_fn_7, hot_fn_8, hot_fn_9};
++
++__attribute__((noinline)) uint64_t driver_loop(int iters) {
++  uint64_t acc = 123456789ULL;
++  for (int r = 0; r < iters; ++r) {
++    for (int i = 0; i < 10; ++i)
++      acc = table[i](acc);
++  }
++  return acc;
++}
++
++int main(void) {
++  printf("result=%llu\n", (unsigned long long)driver_loop(200));
++  return 0;
++}
++
++/*
++REQUIRES: system-linux,bolt-runtime
++
++RUN: %clang %cflags -O2 -no-pie %s -o %t.exe -Wl,-q
++RUN: %t.exe > %t.expected
++
++RUN: llvm-bolt %t.exe --instrument --instrumentation-file=%t.fdata \
++RUN:   -o %t.instr
++RUN: %t.instr > %t.instr.out
++RUN: diff -u %t.expected %t.instr.out
++
++RUN: llvm-bolt %t.exe --relocs=1 --data %t.fdata \
++RUN:   --reorder-blocks=ext-tsp --reorder-functions=cdsort \
++RUN:   --align-functions=64 --align-functions-max-bytes=63 \
++RUN:   --icache-set-coloring --icache-coloring-mode=hybrid \
++RUN:   --icache-sets=4 --icache-ways=2 --dsb-sets=2 --dsb-ways=2 \
++RUN:   --icache-coloring-max-bloat-pct=35.0 --print-cache-metrics \
++RUN:   --verify-cfg -o %t.hybrid 2>&1 | FileCheck %s --check-prefix=CHECK-HYBRID
++RUN: %t.hybrid > %t.hybrid.out
++RUN: diff -u %t.expected %t.hybrid.out
++
++RUN: llvm-bolt %t.exe --relocs=1 --data %t.fdata \
++RUN:   --reorder-blocks=ext-tsp --reorder-functions=cdsort \
++RUN:   --align-functions=64 --align-functions-max-bytes=63 \
++RUN:   --icache-set-coloring --icache-coloring-mode=swap \
++RUN:   --icache-sets=4 --icache-ways=2 --dsb-sets=2 --dsb-ways=2 \
++RUN:   --verify-cfg -o %t.swap
++RUN: %t.swap > %t.swap.out
++RUN: diff -u %t.expected %t.swap.out
++
++RUN: llvm-bolt %t.exe --relocs=1 --data %t.fdata \
++RUN:   --reorder-blocks=ext-tsp --reorder-functions=cdsort \
++RUN:   --align-functions=64 --align-functions-max-bytes=63 \
++RUN:   --icache-set-coloring --icache-coloring-mode=pad \
++RUN:   --icache-sets=4 --icache-ways=2 --dsb-sets=2 --dsb-ways=2 \
++RUN:   --icache-coloring-max-bloat-pct=35.0 --verify-cfg -o %t.pad
++RUN: %t.pad > %t.pad.out
++RUN: diff -u %t.expected %t.pad.out
++
++CHECK-HYBRID: BOLT-INFO: cache-set coloring: analyzed
++CHECK-HYBRID-SAME: conflict score
++CHECK-HYBRID: L1I set conflict (4x2, 64B):
++CHECK-HYBRID: DSB set conflict (2x2, 64B):
++*/

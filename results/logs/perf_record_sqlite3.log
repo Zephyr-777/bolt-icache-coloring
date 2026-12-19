@@ -1,0 +1,2 @@
+[ perf record: Woken up 11 times to write data ]
+[ perf record: Captured and wrote 2.390 MB /home/ps/bolt-work-v4/project3/results-v4/data/sqlite3.perf.data (3062 samples) ]

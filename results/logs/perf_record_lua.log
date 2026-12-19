@@ -1,0 +1,2 @@
+[ perf record: Woken up 13 times to write data ]
+[ perf record: Captured and wrote 3.170 MB /home/ps/bolt-work-v4/project3/results-v4/data/lua.perf.data (4064 samples) ]

@@ -1,0 +1,17 @@
+ninja: Entering directory `/home/ps/bolt-work-v4/build'
+[1/4] Performing build step for 'bolt_rt'
+ninja: no work to do.
+[2/4] No install step for 'bolt_rt'
+[3/4] Completed 'bolt_rt'
+[3/4] Running the BOLT regression tests
+llvm-lit: /home/ps/bolt-work-v4/src/llvm/utils/lit/lit/llvm/config.py:580: note: using clang: /home/ps/bolt-work/build/bin/clang
+llvm-lit: /home/ps/bolt-work-v4/src/llvm/utils/lit/lit/llvm/config.py:580: note: using ld.lld: /home/ps/bolt-work/build/bin/ld.lld
+-- Testing: 838 tests, 160 workers --
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90..
+
+Testing Time: 3.34s
+
+Total Discovered Tests: 838
+  Unsupported      : 290 (34.61%)
+  Passed           : 547 (65.27%)
+  Expectedly Failed:   1 (0.12%)

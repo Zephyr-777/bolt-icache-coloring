@@ -1,0 +1,12 @@
+[lua] Warmup (1x) across 7 configs...
+[lua] Running 9 randomized blocks on CPU 8...
+
+=== Summary: lua (baseline=bolt-default, sha256=27abd1452749f1e4719e1b2e576eeb57308de12c523c1b9789b5794cb6dc582a) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=354.19ms (-2.97% CI95[-6.31,+2.30] NI=not established) | cyc=970.8M (-3.46% CI95[-7.92,+0.19] NI=not established) | L1I misses=0.84M | MITE uops=251.4M | DSB share (DSB/(DSB+MITE))=93.15% | iTLB misses=11.6K
+  bolt-default          : wall=343.98ms (+0.00% CI95[+0.00,+0.00] NI=met) | cyc=938.3M (+0.00% CI95[+0.00,+0.00] NI=met) | L1I misses=0.18M | MITE uops=281.5M | DSB share (DSB/(DSB+MITE))=92.08% | iTLB misses=9.7K
+  color-swap            : wall=344.23ms (-0.07% CI95[-5.09,+2.98] NI=not established) | cyc=952.9M (-1.56% CI95[-3.97,+3.20] NI=not established) | L1I misses=0.18M | MITE uops=268.9M | DSB share (DSB/(DSB+MITE))=92.47% | iTLB misses=19.9K
+  color-pad             : wall=348.00ms (-1.17% CI95[-3.98,+4.02] NI=not established) | cyc=936.5M (+0.20% CI95[-1.83,+1.93] NI=not established) | L1I misses=0.17M | MITE uops=267.5M | DSB share (DSB/(DSB+MITE))=92.46% | iTLB misses=8.7K
+  color-nodsb           : wall=348.56ms (-1.33% CI95[-3.84,+1.36] NI=not established) | cyc=940.6M (-0.25% CI95[-2.89,+3.17] NI=not established) | L1I misses=0.18M | MITE uops=268.7M | DSB share (DSB/(DSB+MITE))=92.46% | iTLB misses=8.7K
+  color-nosib           : wall=341.28ms (+0.79% CI95[-3.08,+5.61] NI=not established) | cyc=936.8M (+0.16% CI95[-2.16,+5.39] NI=not established) | L1I misses=0.17M | MITE uops=264.6M | DSB share (DSB/(DSB+MITE))=92.49% | iTLB misses=9.9K
+  color-hybrid          : wall=336.79ms (+2.09% CI95[-0.63,+6.76] NI=met) | cyc=924.6M (+1.46% CI95[-2.57,+6.73] NI=not established) | L1I misses=0.17M | MITE uops=263.8M | DSB share (DSB/(DSB+MITE))=92.56% | iTLB misses=12.2K

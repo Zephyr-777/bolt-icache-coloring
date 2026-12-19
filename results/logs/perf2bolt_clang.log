@@ -1,0 +1,41 @@
+BOLT-INFO: shared object or position-independent executable detected
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: <unknown>
+BOLT-INFO: first alloc address is 0x0
+BOLT-INFO: creating new program header table at address 0x9a00000, offset 0x9a00000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling strict relocation mode for aggregation purposes
+BOLT-WARNING: ignoring symbol __bss_start at 0x98423d0, which lies outside .bss
+BOLT-WARNING: split function detected on input : _Z10clang_mainiPPcRKN4llvm11ToolContextE.cold. The support is limited in relocation mode
+BOLT-WARNING: Failed to analyze 1226 relocations
+BOLT-INFO: pre-processing profile using perf data aggregator
+PERF2BOLT: Starting data aggregation job for /home/ps/bolt-work-v4/project3/results-v4/data/clang.perf.data
+PERF2BOLT: spawning perf job to read branch events
+PERF2BOLT: spawning perf job to read mem events
+PERF2BOLT: spawning perf job to read process events
+PERF2BOLT: spawning perf job to read task events
+PERF2BOLT: spawning perf job to read buildid list
+BOLT-INFO: binary build-id is:     f8d90e3585ab61c2384f04bd4e8031568a34a5ca
+PERF2BOLT: waiting for perf buildid collection to finish...
+PERF2BOLT: matched build-id and file name
+PERF2BOLT: waiting for perf mmap events collection to finish...
+PERF2BOLT: parsing perf-script mmap events output
+PERF2BOLT: waiting for perf task events collection to finish...
+PERF2BOLT: parsing perf-script task events output
+PERF2BOLT: input binary is associated with 1 PID(s)
+PERF2BOLT: waiting for perf events collection to finish...
+PERF2BOLT: parse branch events...
+PERF2BOLT: read 46639 samples and 1492297 brstack entries
+PERF2BOLT: ignored samples: 0 (0.0%)
+PERF2BOLT: waiting for perf mem events collection to finish...
+PERF2BOLT: parsing memory events...
+BOLT-INFO: forcing -jump-tables=move as PIC jump table was detected in function _ZNK4llvm14TargetLowering32getMultipleConstraintMatchWeightERNS0_14AsmOperandInfoEi.cold/1(*2)
+PERF2BOLT: processing branch events...
+PERF2BOLT: traces mismatching disassembled function contents: 0 (0.0%)
+PERF2BOLT: out of range traces involving unknown regions: 88948 (6.2%)
+PERF2BOLT: wrote 195671 objects and 0 memory objects to /home/ps/bolt-work-v4/project3/results-v4/data/clang.fdata
+BOLT-INFO: 11876 out of 165815 functions in the binary (7.2%) have non-empty execution profile
+BOLT-INFO: profile for 11922 objects was ignored
+BOLT-INFO: 183 functions have instructions with unknown control flow. Use -print-unknown to see the list.
+BOLT-WARNING: BOLT is estimated to optimize better with 269.3x more samples. Please consider increasing sampling rate or profiling for longer duration to get more samples.
+BOLT-INFO: Functions with density >= 0.2 account for 99.00% total sample counts.

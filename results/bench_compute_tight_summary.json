@@ -1,0 +1,124 @@
+{
+  "baseline": "bolt-default",
+  "blocks": 9,
+  "pmu_min_active_pct": 100.0,
+  "perf_events": [
+    "cycles:u",
+    "instructions:u",
+    "L1-icache-load-misses:u",
+    "iTLB-load-misses:u",
+    "idq.dsb_uops:u",
+    "idq.mite_uops:u"
+  ],
+  "bootstrap": {
+    "method": "paired block percentile",
+    "statistic": "100 * (median(base) - median(config)) / median(base)",
+    "resamples": 10000,
+    "confidence": 0.95,
+    "seed": 20261215
+  },
+  "noninferiority_margin_pct": 1.0,
+  "configs": {
+    "no-bolt": {
+      "wall_ms_median": 417.9108769749291,
+      "cycles:u_median": 1192133404.0,
+      "instructions:u_median": 2970518076.0,
+      "L1-icache-load-misses:u_median": 12946.0,
+      "iTLB-load-misses:u_median": 333.0,
+      "idq.dsb_uops:u_median": 2871267307.0,
+      "idq.mite_uops:u_median": 459047.0,
+      "wall_ms_mean": 418.15684089023205,
+      "wall_ms_stdev": 5.395962291049734,
+      "ipc": 2.4917664969649653,
+      "l1i_mpki": 0.004358162336932368,
+      "dsb_share_pct": 99.98401494629317,
+      "wall_reduction_vs_base_pct": -1.2215181619528033,
+      "wall_ci95_pct": [
+        -2.7900646436538485,
+        2.0348624430915256
+      ],
+      "wall_noninferior": false,
+      "wall_reduction_vs_nobolt_pct": 0.0,
+      "cycles_reduction_vs_base_pct": -0.012075274477173483,
+      "cycles_ci95_pct": [
+        -0.018708236761559305,
+        -0.009509236007382198
+      ],
+      "cycles_noninferior": true,
+      "cycles_reduction_vs_nobolt_pct": 0.0,
+      "L1-icache-load-misses:u_change_pct": 5.54377955323659,
+      "iTLB-load-misses:u_change_pct": -0.0,
+      "idq.dsb_uops:u_change_pct": -0.0014571402058286063,
+      "idq.mite_uops:u_change_pct": 40.579532613256
+    },
+    "bolt-default": {
+      "wall_ms_median": 412.86762396339327,
+      "cycles:u_median": 1191989468.0,
+      "instructions:u_median": 2970418842.0,
+      "L1-icache-load-misses:u_median": 12266.0,
+      "iTLB-load-misses:u_median": 333.0,
+      "idq.dsb_uops:u_median": 2871309146.0,
+      "idq.mite_uops:u_median": 326539.0,
+      "wall_ms_mean": 415.09364555046585,
+      "wall_ms_stdev": 4.536326220808744,
+      "ipc": 2.4919841338732365,
+      "l1i_mpki": 0.004129383986717924,
+      "dsb_share_pct": 99.98862881521825,
+      "wall_reduction_vs_base_pct": 0.0,
+      "wall_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "wall_noninferior": true,
+      "wall_reduction_vs_nobolt_pct": 1.2067771597718915,
+      "cycles_reduction_vs_base_pct": 0.0,
+      "cycles_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cycles_noninferior": true,
+      "cycles_reduction_vs_nobolt_pct": 0.012073816530687533,
+      "L1-icache-load-misses:u_change_pct": -0.0,
+      "iTLB-load-misses:u_change_pct": -0.0,
+      "idq.dsb_uops:u_change_pct": -0.0,
+      "idq.mite_uops:u_change_pct": -0.0
+    },
+    "color-hybrid": {
+      "wall_ms_median": 413.4264659951441,
+      "cycles:u_median": 1191973011.0,
+      "instructions:u_median": 2970418842.0,
+      "L1-icache-load-misses:u_median": 12309.0,
+      "iTLB-load-misses:u_median": 340.0,
+      "idq.dsb_uops:u_median": 2871304018.0,
+      "idq.mite_uops:u_median": 322886.0,
+      "wall_ms_mean": 416.0108833457343,
+      "wall_ms_stdev": 5.8985834161793305,
+      "ipc": 2.49201853950366,
+      "l1i_mpki": 0.004143860059718811,
+      "dsb_share_pct": 99.98875599056582,
+      "wall_reduction_vs_base_pct": -0.13535622541339729,
+      "wall_ci95_pct": [
+        -1.4214579795700675,
+        0.9574328351350958
+      ],
+      "wall_noninferior": false,
+      "wall_reduction_vs_nobolt_pct": 1.0730543823711125,
+      "cycles_reduction_vs_base_pct": 0.0013806330040493277,
+      "cycles_ci95_pct": [
+        -0.0030342269958060957,
+        0.004955139028914393
+      ],
+      "cycles_noninferior": true,
+      "cycles_reduction_vs_nobolt_pct": 0.01345428283964099,
+      "L1-icache-load-misses:u_change_pct": 0.3505625305723137,
+      "iTLB-load-misses:u_change_pct": 2.1021021021021022,
+      "idq.dsb_uops:u_change_pct": -0.00017859449259038443,
+      "idq.mite_uops:u_change_pct": -1.118702513329189
+    }
+  },
+  "workload": "bench_compute_tight",
+  "ref_sha256": "edebd3479fd0ca088d92f9ae287d700fb4acd0c39bfbacc7c075c5120fdb73d4",
+  "cpu": 8,
+  "warmup": 1,
+  "seed": 20261215
+}

@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "workload": "sqlite3",
+    "binary_sha256": "2c2f14bbafffb9027a8bdbedb0930ed0b1cfc2f05900caace57b5c86b57f5e09",
+    "input_sha256": "bcf6cf2d3df2ef532fb353787bb6c45e3d3f7dbbcc27c09084da5820be4ddeaa",
+    "argv_template": [
+      ":memory:",
+      ".read \"{input}\""
+    ],
+    "fdata_sha256": "a09fad281d49091e90607076d7c35587a2427d0909abb6ff856d9125ec1996d1"
+  },
+  "record": [
+    "perf",
+    "record",
+    "-e",
+    "cycles:u",
+    "-j",
+    "any,u",
+    "-F",
+    "4000",
+    "-o",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/sqlite3.perf.data",
+    "--",
+    "taskset",
+    "-c",
+    "8",
+    "/home/ps/bolt-work-v4/project3/workloads/sqlite3",
+    ":memory:",
+    ".read \"/home/ps/bolt-work-v4/project3/benchmarks/sqlite_bench.sql\""
+  ],
+  "convert": [
+    "/home/ps/bolt-work-v4/build/bin/perf2bolt",
+    "-p",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/sqlite3.perf.data",
+    "-o",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/sqlite3.fdata",
+    "/home/ps/bolt-work-v4/project3/workloads/sqlite3"
+  ]
+}

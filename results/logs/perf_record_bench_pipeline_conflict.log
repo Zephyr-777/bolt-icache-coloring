@@ -1,0 +1,2 @@
+[ perf record: Woken up 8 times to write data ]
+[ perf record: Captured and wrote 1.858 MB /home/ps/bolt-work-v4/project3/results-v4/data/bench_pipeline_conflict.perf.data (2377 samples) ]

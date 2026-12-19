@@ -1,0 +1,2 @@
+[ perf record: Woken up 146 times to write data ]
+[ perf record: Captured and wrote 36.301 MB /home/ps/bolt-work-v4/project3/results-v4/data/clang.perf.data (46639 samples) ]

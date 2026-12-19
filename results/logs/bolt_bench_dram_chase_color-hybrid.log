@@ -1,0 +1,67 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: <unknown>
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: 2 out of 11 functions in the binary (18.2%) have non-empty execution profile
+BOLT-INFO: profile quality metrics for the hottest 2 functions (reporting top 5% values): function CFG discontinuity 100.00%; call graph flow conservation gap 0.00%; CFG flow conservation gap 1.55% (weighted) 3.12% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: 2 instructions were shortened
+BOLT-INFO: removed 1 empty block
+BOLT-INFO: basic block reordering modified layout of 1 functions (50.00% of profiled, 6.67% of total)
+BOLT-INFO: splitting separates 407 hot bytes from 340 cold bytes (54.48% of split functions is hot).
+BOLT-INFO: 0 Functions were reordered by LoopInversionPass
+BOLT-INFO: program-wide dynostats after all optimizations before SCTC and FOP:
+
+               21728 : executed forward branches
+                   0 : taken forward branches
+              130372 : executed backward branches
+              130372 : taken backward branches
+               21728 : executed unconditional branches
+                   0 : all function calls
+                   0 : indirect calls
+                   0 : PLT calls
+             2976262 : executed instructions
+              946141 : executed load instructions
+              324373 : executed store instructions
+                   0 : taken jump table branches
+                   0 : taken unknown indirect branches
+              173828 : total branches
+              152100 : taken branches
+               21728 : non-taken conditional branches
+              130372 : taken conditional branches
+              152100 : all conditional branches
+
+                   0 : executed forward branches (-100.0%)
+                   0 : taken forward branches (=)
+              152100 : executed backward branches (+16.7%)
+              151421 : taken backward branches (+16.1%)
+                   0 : executed unconditional branches (-100.0%)
+                   0 : all function calls (=)
+                   0 : indirect calls (=)
+                   0 : PLT calls (=)
+             3106634 : executed instructions (+4.4%)
+              946141 : executed load instructions (=)
+              324373 : executed store instructions (=)
+                   0 : taken jump table branches (=)
+                   0 : taken unknown indirect branches (=)
+              152100 : total branches (-12.5%)
+              151421 : taken branches (-0.4%)
+                 679 : non-taken conditional branches (-96.9%)
+              151421 : taken conditional branches (+16.1%)
+              152100 : all conditional branches (=)
+
+BOLT-INFO: cache-set coloring: skipped (<2 hot functions)
+BOLT-INFO: padding code to 0xa00000 to accommodate hot text
+BOLT-INFO: cache metrics after emitting functions:
+  There are 15 functions; 2 (13.33%) are in the hot section, 2 (13.33%) have profile
+  There are 21 basic blocks; 7 (33.33%) are in the hot section
+  Hot code takes 50.75% of binary (408 bytes out of 804, 0.00 huge pages)
+  Expected i-TLB cache hit ratio: -nan%
+  TSP score: 50.79% (21728 out of 42777)
+  L1I set conflict (64x8, 64B): max-ways=1, oversub-sets=0/64, heat-CoV=3.738, overflow-score=0.0, eff-ways=1.0
+  DSB set conflict (32x8, 64B): max-ways=1, oversub-sets=0/32, overflow-score=0.0, eff-ways=1.0 (proxy: 4 effective ways)
+BOLT-INFO: setting _end to 0xa001a8
+BOLT-INFO: setting __hot_start to 0x800000
+BOLT-INFO: setting __hot_end to 0x800198

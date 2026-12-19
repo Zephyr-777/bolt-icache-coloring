@@ -1,0 +1,5 @@
+ninja: Entering directory `/home/ps/bolt-work-v4/build'
+[1/3] Performing build step for 'bolt_rt'
+ninja: no work to do.
+[2/3] No install step for 'bolt_rt'
+[3/3] Completed 'bolt_rt'

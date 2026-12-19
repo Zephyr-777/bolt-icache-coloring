@@ -1,0 +1,2 @@
+[ perf record: Woken up 15 times to write data ]
+[ perf record: Captured and wrote 3.717 MB /home/ps/bolt-work-v4/project3/results-v4/data/bench_dram_chase.perf.data (4871 samples) ]

@@ -1,0 +1,151 @@
+================================================================
+ LLVM BOLT CacheSetColoring (--icache-set-coloring) Reproducer
+================================================================
+Output directory: /tmp/bolt-repro-Tm7fCt
+Workloads: all 8 (default) | BLOCKS=3 | FULL=0 | NO_PERF=1
+
+[1/3] Verifying patched llvm-bolt CLI options...
+LLVM (http://llvm.org/):
+  LLVM version 24.0.0git
+  Optimized build with assertions.
+BOLT revision <unknown>
+
+  Registered Targets:
+    x86    - 32-bit X86: Pentium-Pro and above
+    x86-64 - 64-bit X86: EM64T and AMD64
+  --dsb-sets=<uint>                                     - number of DSB (uop-cache) sets; 0 disables DSB modeling (default: 32)
+  --dsb-ways=<uint>                                     - DSB (uop-cache) set associativity (default: 8)
+  --dsb-weight=<number>                                 - relative weight of DSB conflicts versus L1I conflicts (default: 0.5)
+  --icache-coloring-max-bloat-pct=<number>              - maximum estimated hot-text growth (%) for cache-color padding (default: 3.0)
+  --icache-coloring-max-pad-bytes=<uint>                - maximum cache-color padding in bytes per function (default: 512)
+  --icache-coloring-min-gain-pct=<number>               - minimum relative conflict-score reduction (%) required to commit changes (default: 1.0)
+  --icache-coloring-mode=<value>                        - conflict mitigation strategy for --icache-set-coloring
+  --icache-coloring-sibling-weight=<number>             - weight factor for 2-hop co-caller sibling co-execution edges (default: 0.25)
+  --icache-coloring-window=<uint>                       - local intra-page swap window size in functions (default: 8)
+  --icache-line-size=<uint>                             - L1I/DSB cache line size in bytes, power of 2 (default: 64)
+  --icache-set-coloring                                 - reduce L1I and DSB cache-set conflicts among hot functions via locality-preserving swapping and budgeted cache coloring
+  --icache-sets=<uint>                                  - number of L1I cache sets for cache-set coloring (default: 64)
+  --icache-ways=<uint>                                  - L1I cache set associativity for cache-set coloring (default: 8)
+
+[2/3] Running unified matrix.py --docker (BOLT optimization, ELF identity checks, benchmarks)...
+=== all: WL=/opt/bolt-icache-coloring/workloads PROF=/opt/bolt-icache-coloring/profiles RES=/tmp/bolt-repro-Tm7fCt OPT_RES=/tmp/bolt-repro-Tm7fCt ===
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/bench_vm_dispatch', '--data', '/opt/bolt-icache-coloring/profiles/bench_vm_dispatch.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/bench_vm_dispatch.bolt-default', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_bench_vm_dispatch_bolt-default.log
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/bench_vm_dispatch', '--data', '/opt/bolt-icache-coloring/profiles/bench_vm_dispatch.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/bench_vm_dispatch.color-hybrid', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats', '--icache-set-coloring', '--icache-coloring-mode=hybrid'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_bench_vm_dispatch_color-hybrid.log
+bench_vm_dispatch/color-hybrid: committed; emitted hot span 98598 -> 100518 B (+1.947%); ELF check passed=True
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/bench_pipeline_conflict', '--data', '/opt/bolt-icache-coloring/profiles/bench_pipeline_conflict.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/bench_pipeline_conflict.bolt-default', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_bench_pipeline_conflict_bolt-default.log
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/bench_pipeline_conflict', '--data', '/opt/bolt-icache-coloring/profiles/bench_pipeline_conflict.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/bench_pipeline_conflict.color-hybrid', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats', '--icache-set-coloring', '--icache-coloring-mode=hybrid'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_bench_pipeline_conflict_color-hybrid.log
+bench_pipeline_conflict/color-hybrid: committed; emitted hot span 41147 -> 42363 B (+2.955%); ELF check passed=True
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/sqlite3', '--data', '/opt/bolt-icache-coloring/profiles/sqlite3.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/sqlite3.bolt-default', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_sqlite3_bolt-default.log
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/sqlite3', '--data', '/opt/bolt-icache-coloring/profiles/sqlite3.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/sqlite3.color-hybrid', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats', '--icache-set-coloring', '--icache-coloring-mode=hybrid'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_sqlite3_color-hybrid.log
+sqlite3/color-hybrid: skipped; emitted hot span 27463 -> 27463 B (+0.000%); ELF check passed=True
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/lua', '--data', '/opt/bolt-icache-coloring/profiles/lua.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/lua.bolt-default', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_lua_bolt-default.log
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/lua', '--data', '/opt/bolt-icache-coloring/profiles/lua.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/lua.color-hybrid', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats', '--icache-set-coloring', '--icache-coloring-mode=hybrid'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_lua_color-hybrid.log
+lua/color-hybrid: committed; emitted hot span 37191 -> 37703 B (+1.377%); ELF check passed=True
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/clang-relocs', '--data', '/opt/bolt-icache-coloring/profiles/clang.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/clang.bolt-default', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_clang_bolt-default.log
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/clang-relocs', '--data', '/opt/bolt-icache-coloring/profiles/clang.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/clang.color-hybrid', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats', '--icache-set-coloring', '--icache-coloring-mode=hybrid'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_clang_color-hybrid.log
+clang/color-hybrid: committed; emitted hot span 4041919 -> 4042815 B (+0.022%); ELF check passed=True
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/zstd', '--data', '/opt/bolt-icache-coloring/profiles/zstd.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/zstd.bolt-default', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_zstd_bolt-default.log
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/zstd', '--data', '/opt/bolt-icache-coloring/profiles/zstd.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/zstd.color-hybrid', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats', '--icache-set-coloring', '--icache-coloring-mode=hybrid'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_zstd_color-hybrid.log
+zstd/color-hybrid: skipped; emitted hot span 19954 -> 19954 B (+0.000%); ELF check passed=True
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/bench_compute_tight', '--data', '/opt/bolt-icache-coloring/profiles/bench_compute_tight.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/bench_compute_tight.bolt-default', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_bench_compute_tight_bolt-default.log
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/bench_compute_tight', '--data', '/opt/bolt-icache-coloring/profiles/bench_compute_tight.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/bench_compute_tight.color-hybrid', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats', '--icache-set-coloring', '--icache-coloring-mode=hybrid'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_bench_compute_tight_color-hybrid.log
+bench_compute_tight/color-hybrid: skipped; emitted hot span 157 -> 157 B (+0.000%); ELF check passed=True
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/bench_dram_chase', '--data', '/opt/bolt-icache-coloring/profiles/bench_dram_chase.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/bench_dram_chase.bolt-default', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_bench_dram_chase_bolt-default.log
++ ['llvm-bolt', '/opt/bolt-icache-coloring/workloads/bench_dram_chase', '--data', '/opt/bolt-icache-coloring/profiles/bench_dram_chase.fdata', '-o', '/tmp/bolt-repro-Tm7fCt/bin/bench_dram_chase.color-hybrid', '--thread-count=16', '--relocs', '--reorder-blocks=ext-tsp', '--reorder-functions=cdsort', '--split-functions', '--split-all-cold', '--print-cache-metrics', '--dyno-stats', '--icache-set-coloring', '--icache-coloring-mode=hybrid'] -> /tmp/bolt-repro-Tm7fCt/logs/bolt_bench_dram_chase_color-hybrid.log
+bench_dram_chase/color-hybrid: skipped; emitted hot span 408 -> 408 B (+0.000%); ELF check passed=True
++ ['/usr/bin/python3', '-u', '/opt/bolt-icache-coloring/scripts/run_bench.py', '--name', 'bench_vm_dispatch', '--configs', '/tmp/bolt-repro-Tm7fCt/configs/bench_vm_dispatch.json', '--out-dir', '/tmp/bolt-repro-Tm7fCt', '--blocks', '3', '--cpu', '0', '--no-perf'] -> /tmp/bolt-repro-Tm7fCt/logs/bench_vm_dispatch.out
+[bench_vm_dispatch] Warmup (1x) across 3 configs...
+[bench_vm_dispatch] Running 3 randomized blocks on CPU 0...
+
+=== Summary: bench_vm_dispatch (baseline=bolt-default, sha256=f1d7bc5acb29fc9daa7e832e20b33ed6c1c43e38cc4e5dd1b968704b415e0634) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=592.73ms (+6.18% CI95[+6.14,+6.51] NI=met)
+  bolt-default          : wall=631.77ms (+0.00% CI95[+0.00,+0.00] NI=met)
+  color-hybrid          : wall=447.96ms (+29.09% CI95[+18.34,+29.39] NI=met)
+
++ ['/usr/bin/python3', '-u', '/opt/bolt-icache-coloring/scripts/run_bench.py', '--name', 'bench_pipeline_conflict', '--configs', '/tmp/bolt-repro-Tm7fCt/configs/bench_pipeline_conflict.json', '--out-dir', '/tmp/bolt-repro-Tm7fCt', '--blocks', '3', '--cpu', '0', '--no-perf'] -> /tmp/bolt-repro-Tm7fCt/logs/bench_pipeline_conflict.out
+[bench_pipeline_conflict] Warmup (1x) across 3 configs...
+[bench_pipeline_conflict] Running 3 randomized blocks on CPU 0...
+
+=== Summary: bench_pipeline_conflict (baseline=bolt-default, sha256=78d1e98296d968e43d749cf943be777a6e042650f293c792e523e98f91c10db6) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=170.19ms (-8.13% CI95[-8.37,-7.26] NI=not established)
+  bolt-default          : wall=157.40ms (+0.00% CI95[+0.00,+0.00] NI=met)
+  color-hybrid          : wall=153.89ms (+2.23% CI95[+2.13,+2.99] NI=met)
+
++ ['/usr/bin/python3', '-u', '/opt/bolt-icache-coloring/scripts/run_bench.py', '--name', 'sqlite3', '--configs', '/tmp/bolt-repro-Tm7fCt/configs/sqlite3.json', '--out-dir', '/tmp/bolt-repro-Tm7fCt', '--blocks', '3', '--cpu', '0', '--no-perf'] -> /tmp/bolt-repro-Tm7fCt/logs/bench_sqlite3.out
+[sqlite3] Warmup (1x) across 3 configs...
+[sqlite3] Running 3 randomized blocks on CPU 0...
+
+=== Summary: sqlite3 (baseline=bolt-default, sha256=572c764c7986bc712a2052ffd0db807458c02502ba6fcef2abd93cc3ff077deb) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=475.38ms (-4.86% CI95[-5.94,-3.86] NI=not established)
+  bolt-default          : wall=453.35ms (+0.00% CI95[+0.00,+0.00] NI=met)
+  color-hybrid          : wall=450.28ms (+0.68% CI95[-1.71,+1.29] NI=not established)
+
++ ['/usr/bin/python3', '-u', '/opt/bolt-icache-coloring/scripts/run_bench.py', '--name', 'lua', '--configs', '/tmp/bolt-repro-Tm7fCt/configs/lua.json', '--out-dir', '/tmp/bolt-repro-Tm7fCt', '--blocks', '3', '--cpu', '0', '--no-perf'] -> /tmp/bolt-repro-Tm7fCt/logs/bench_lua.out
+[lua] Warmup (1x) across 3 configs...
+[lua] Running 3 randomized blocks on CPU 0...
+
+=== Summary: lua (baseline=bolt-default, sha256=27abd1452749f1e4719e1b2e576eeb57308de12c523c1b9789b5794cb6dc582a) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=292.55ms (-5.98% CI95[-6.78,-1.22] NI=not established)
+  bolt-default          : wall=276.04ms (+0.00% CI95[+0.00,+0.00] NI=met)
+  color-hybrid          : wall=279.32ms (-1.19% CI95[-1.19,+1.50] NI=not established)
+
++ ['/usr/bin/python3', '-u', '/opt/bolt-icache-coloring/scripts/run_bench.py', '--name', 'clang', '--configs', '/tmp/bolt-repro-Tm7fCt/configs/clang.json', '--out-dir', '/tmp/bolt-repro-Tm7fCt', '--blocks', '3', '--cpu', '0', '--no-perf'] -> /tmp/bolt-repro-Tm7fCt/logs/bench_clang.out
+[clang] Warmup (1x) across 3 configs...
+[clang] Running 3 randomized blocks on CPU 0...
+
+=== Summary: clang (baseline=bolt-default, sha256=f2cf7cf68395745fba87ee5c0a5c1ebb7c2ed02b704ac172e7bbc9a3212af511) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=21547.70ms (-18.13% CI95[-18.19,-17.80] NI=not established)
+  bolt-default          : wall=18241.29ms (+0.00% CI95[+0.00,+0.00] NI=met)
+  color-hybrid          : wall=18246.51ms (-0.03% CI95[-0.17,+0.22] NI=met)
+
++ ['/usr/bin/python3', '-u', '/opt/bolt-icache-coloring/scripts/run_bench.py', '--name', 'zstd', '--configs', '/tmp/bolt-repro-Tm7fCt/configs/zstd.json', '--out-dir', '/tmp/bolt-repro-Tm7fCt', '--blocks', '3', '--cpu', '0', '--no-perf', '--check-file', '/tmp/bolt-repro-Tm7fCt/configs/zstd.output.zst'] -> /tmp/bolt-repro-Tm7fCt/logs/bench_zstd.out
+[zstd] Warmup (1x) across 3 configs...
+[zstd] Running 3 randomized blocks on CPU 0...
+
+=== Summary: zstd (baseline=bolt-default, sha256=ee3bdb2cd1f038f292b14b90cc6f5696f647bc460548bba47283a6cbd634a41e) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=453.34ms (+3.02% CI95[-2.11,+6.11] NI=not established)
+  bolt-default          : wall=467.44ms (+0.00% CI95[+0.00,+0.00] NI=met)
+  color-hybrid          : wall=465.15ms (+0.49% CI95[-4.59,+2.96] NI=not established)
+
++ ['/usr/bin/python3', '-u', '/opt/bolt-icache-coloring/scripts/run_bench.py', '--name', 'bench_compute_tight', '--configs', '/tmp/bolt-repro-Tm7fCt/configs/bench_compute_tight.json', '--out-dir', '/tmp/bolt-repro-Tm7fCt', '--blocks', '3', '--cpu', '0', '--no-perf'] -> /tmp/bolt-repro-Tm7fCt/logs/bench_compute_tight.out
+[bench_compute_tight] Warmup (1x) across 3 configs...
+[bench_compute_tight] Running 3 randomized blocks on CPU 0...
+
+=== Summary: bench_compute_tight (baseline=bolt-default, sha256=edebd3479fd0ca088d92f9ae287d700fb4acd0c39bfbacc7c075c5120fdb73d4) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=354.77ms (-0.16% CI95[-0.52,-0.05] NI=met)
+  bolt-default          : wall=354.21ms (+0.00% CI95[+0.00,+0.00] NI=met)
+  color-hybrid          : wall=355.02ms (-0.23% CI95[-0.81,+0.02] NI=met)
+
++ ['/usr/bin/python3', '-u', '/opt/bolt-icache-coloring/scripts/run_bench.py', '--name', 'bench_dram_chase', '--configs', '/tmp/bolt-repro-Tm7fCt/configs/bench_dram_chase.json', '--out-dir', '/tmp/bolt-repro-Tm7fCt', '--blocks', '3', '--cpu', '0', '--no-perf'] -> /tmp/bolt-repro-Tm7fCt/logs/bench_dram_chase.out
+[bench_dram_chase] Warmup (1x) across 3 configs...
+[bench_dram_chase] Running 3 randomized blocks on CPU 0...
+
+=== Summary: bench_dram_chase (baseline=bolt-default, sha256=c62e849e893089650d132a5e8b32b921b7fc6f8f3a07792fdf96412c2f7d6c8e) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=549.18ms (+0.22% CI95[-0.40,+0.38] NI=met)
+  bolt-default          : wall=550.41ms (+0.00% CI95[+0.00,+0.00] NI=met)
+  color-hybrid          : wall=553.61ms (-0.58% CI95[-4.29,-0.45] NI=not established)
+
+=== all complete: /tmp/bolt-repro-Tm7fCt ===
+
+[3/3] Parsing BOLT cache metrics & summarizing ELF identity checks...
+Parsed 16 BOLT logs -> /tmp/bolt-repro-Tm7fCt/bolt_metrics.csv
+--- ELF Machine-Code & Symbol Identity Checks (/tmp/bolt-repro-Tm7fCt/elf_checks.csv) ---
+workload,config,gate,require_identical,exec_equal,functions_equal,order_equal,hot_equal,passed,coloring_summary,base_hot_bytes,hot_bytes,hot_delta_bytes,hot_delta_pct,base_exec_bytes,exec_bytes,exec_delta_bytes,exec_delta_pct,base_binary_bytes,binary_bytes,binary_delta_bytes,binary_delta_pct
+bench_vm_dispatch,color-hybrid,committed,False,False,False,True,False,True,"analyzed 25 hot functions (98524 bytes); swapped 0 pairs, padded 15 functions (+1920 bytes, +1.95%); L1I eff-ways 23.3->23.3 (oversub sets 61->31), DSB eff-ways 46.6->4.0 (oversub sets 29->0), conflict score 899558.9->80859.3 (-91.01%)",98598,100518,1920,1.9473011622953813,197592,199512,1920,0.971699259079315,6299712,6299760,48,0.0007619395934290329
+bench_pipeline_conflict,color-hybrid,committed,False,False,False,True,False,True,"analyzed 20 hot functions (41147 bytes); swapped 0 pairs, padded 10 functions (+1216 bytes, +2.96%); L1I eff-ways 9.1->9.1 (oversub sets 60->23), DSB eff-ways 17.2->17.2 (oversub sets 32->32), conflict score 437276.5->304062.9 (-30.46%)",41147,42363,1216,2.9552579774953216,82878,84094,1216,1.4672168729940394,6298976,6299024,48,0.0007620286217950346
+sqlite3,color-hybrid,skipped,True,True,True,True,True,True,"skipped (83 hot functions, 24485 bytes; L1I eff-ways=2.7/8, DSB eff-ways=4.3/4, severity=0.00006 < 0.001; no significant set conflicts)",27463,27463,0,0.0,1255989,1255989,0,0.0,6590912,6590960,48,0.0007282755406232096
+lua,color-hybrid,committed,False,False,False,False,False,True,"analyzed 123 hot functions (34284 bytes); swapped 1 pairs, padded 5 functions (+512 bytes, +1.49%); L1I eff-ways 3.6->3.4 (oversub sets 0->0), DSB eff-ways 5.0->4.5 (oversub sets 6->3), conflict score 128.8->21.0 (-83.73%)",37191,37703,512,1.3766771530746686,265880,266392,512,0.19256807582367985,6404016,6404064,48,0.0007495296701319922
+clang,color-hybrid,committed,False,False,False,False,False,True,"analyzed 10672 hot functions (3625400 bytes); swapped 22 pairs, padded 8 functions (+768 bytes, +0.02%); L1I eff-ways 136.6->98.7 (oversub sets 63->63), DSB eff-ways 177.5->140.6 (oversub sets 32->32), conflict score 18164697.2->16591551.8 (-8.66%)",4041919,4042815,896,0.022167688169901476,122793364,122794132,768,0.000625440964383059,229023632,229024448,816,0.000356295109318675
+zstd,color-hybrid,skipped,True,True,True,True,True,True,"skipped (44 hot functions, 18599 bytes; L1I eff-ways=3.6/8, DSB eff-ways=6.1/4, severity=0.00003 < 0.001; no significant set conflicts)",19954,19954,0,0.0,874582,874582,0,0.0,6458912,6458960,48,0.0007431592193855559
+bench_compute_tight,color-hybrid,skipped,True,True,True,True,True,True,skipped (<2 hot functions),157,157,0,0.0,1159,1159,0,0.0,6297312,6297376,64,0.0010163066400394327
+bench_dram_chase,color-hybrid,skipped,True,True,True,True,True,True,skipped (<2 hot functions),408,408,0,0.0,1847,1847,0,0.0,6297648,6297712,64,0.0010162524167752786
+
+Reproduction finished! All logs, CSVs, and JSON summaries saved under: /tmp/bolt-repro-Tm7fCt

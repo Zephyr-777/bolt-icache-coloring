@@ -1,0 +1,72 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: <unknown>
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-WARNING: ignoring symbol __bss_start at 0x54a830, which lies outside .bss
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: forcing -jump-tables=move as PIC jump table was detected in function sqlite3VdbeExec/1(*2)
+BOLT-INFO: 99 out of 1750 functions in the binary (5.7%) have non-empty execution profile
+BOLT-INFO: 4 functions with profile could not be optimized
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: profile quality metrics for the hottest 99 functions (reporting top 5% values): function CFG discontinuity 100.00%; call graph flow conservation gap 100.00%; CFG flow conservation gap 65.43% (weighted) 3.98% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: 3294 instructions were shortened
+BOLT-INFO: removed 187 empty blocks
+BOLT-INFO: basic block reordering modified layout of 89 functions (89.90% of profiled, 4.87% of total)
+BOLT-INFO: splitting separates 25327 hot bytes from 124385 cold bytes (16.92% of split functions is hot).
+BOLT-INFO: 3 Functions were reordered by LoopInversionPass
+BOLT-INFO: program-wide dynostats after all optimizations before SCTC and FOP:
+
+               80366 : executed forward branches
+               37659 : taken forward branches
+                6487 : executed backward branches
+                2759 : taken backward branches
+               21912 : executed unconditional branches
+               14904 : all function calls
+                2027 : indirect calls
+                 224 : PLT calls
+              675537 : executed instructions
+              181061 : executed load instructions
+               71830 : executed store instructions
+                3676 : taken jump table branches
+                   0 : taken unknown indirect branches
+              108765 : total branches
+               62330 : taken branches
+               46435 : non-taken conditional branches
+               40418 : taken conditional branches
+               86853 : all conditional branches
+
+               72197 : executed forward branches (-10.2%)
+                5572 : taken forward branches (-85.2%)
+               14656 : executed backward branches (+125.9%)
+                4603 : taken backward branches (+66.8%)
+                9559 : executed unconditional branches (-56.4%)
+               14904 : all function calls (=)
+                2027 : indirect calls (=)
+                 224 : PLT calls (=)
+              654159 : executed instructions (-3.2%)
+              181061 : executed load instructions (=)
+               71830 : executed store instructions (=)
+                3676 : taken jump table branches (=)
+                   0 : taken unknown indirect branches (=)
+               96412 : total branches (-11.4%)
+               19734 : taken branches (-68.3%)
+               76678 : non-taken conditional branches (+65.1%)
+               10175 : taken conditional branches (-74.8%)
+               86853 : all conditional branches (=)
+
+BOLT-INFO: SCTC: patched 7 tail calls (7 forward) tail calls (0 backward) from a total of 7 while removing 1 double jumps and removing 8 basic blocks totalling 40 bytes of code. CTCs total execution count is 713 and the number of times CTCs are taken is 2
+BOLT-INFO: cache-set coloring: skipped (83 hot functions, 24485 bytes; L1I eff-ways=2.7/8, DSB eff-ways=0.0/4, severity=0.00000 < 0.001; no significant set conflicts)
+BOLT-INFO: padding code to 0xa00000 to accommodate hot text
+BOLT-INFO: cache metrics after emitting functions:
+  There are 1907 functions; 103 (5.40%) are in the hot section, 111 (5.82%) have profile
+  There are 7978 basic blocks; 1439 (18.04%) are in the hot section
+  Hot code takes 0.32% of binary (27463 bytes out of 8541316, 0.01 huge pages)
+  Expected i-TLB cache hit ratio: 96.40%
+  TSP score: 81.78% (103901 out of 127043)
+  L1I set conflict (64x8, 64B): max-ways=4, oversub-sets=0/64, heat-CoV=1.459, overflow-score=0.0, eff-ways=4.7
+  Caller-callee set aliasing: L1I=0.19% (24/12603)
+BOLT-INFO: setting _end to 0xa1d6a4
+BOLT-INFO: setting __hot_start to 0x800000
+BOLT-INFO: setting __hot_end to 0x806b47

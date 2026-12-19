@@ -1,0 +1,49 @@
+{
+  "identity": {
+    "workload": "clang",
+    "binary_sha256": "2a830fcd8b77c8802b79509a35bcfafc76cc2f8b3d3be50505f52b167416ab78",
+    "input_sha256": "9ca336fbcbff9f1d78b4f45b6a19583fcc097192310dd2f5f6cd43b9a33d7d69",
+    "argv_template": [
+      "-resource-dir",
+      "{resource}",
+      "-O2",
+      "-S",
+      "-o",
+      "-",
+      "{input}"
+    ],
+    "fdata_sha256": "6101072f0ec8dcf2e0b2e5bfd4a28aa2d4bb0fb31e0e94098bfdcb48deb7a904"
+  },
+  "record": [
+    "perf",
+    "record",
+    "-e",
+    "cycles:u",
+    "-j",
+    "any,u",
+    "-F",
+    "2000",
+    "-o",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/clang.perf.data",
+    "--",
+    "taskset",
+    "-c",
+    "8",
+    "/home/ps/bolt-work-v4/project3/workloads/clang-relocs",
+    "-resource-dir",
+    "/home/ps/bolt-work/build/lib/clang/24",
+    "-O2",
+    "-S",
+    "-o",
+    "-",
+    "/home/ps/bench/sqlite-amalgamation-3450300/sqlite3.c"
+  ],
+  "convert": [
+    "/home/ps/bolt-work-v4/build/bin/perf2bolt",
+    "-p",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/clang.perf.data",
+    "-o",
+    "/home/ps/bolt-work-v4/project3/results-v4/data/clang.fdata",
+    "/home/ps/bolt-work-v4/project3/workloads/clang-relocs"
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "baseline": "bolt-default",
+  "blocks": 9,
+  "pmu_min_active_pct": 100.0,
+  "perf_events": [
+    "cycles:u",
+    "instructions:u",
+    "L1-icache-load-misses:u",
+    "iTLB-load-misses:u",
+    "idq.dsb_uops:u",
+    "idq.mite_uops:u"
+  ],
+  "bootstrap": {
+    "method": "paired block percentile",
+    "statistic": "100 * (median(base) - median(config)) / median(base)",
+    "resamples": 10000,
+    "confidence": 0.95,
+    "seed": 20261215
+  },
+  "noninferiority_margin_pct": 1.0,
+  "configs": {
+    "no-bolt": {
+      "wall_ms_median": 531.5739749930799,
+      "cycles:u_median": 1587699982.0,
+      "instructions:u_median": 4105650998.0,
+      "L1-icache-load-misses:u_median": 607559.0,
+      "iTLB-load-misses:u_median": 4884.0,
+      "idq.dsb_uops:u_median": 5100619104.0,
+      "idq.mite_uops:u_median": 270498731.0,
+      "wall_ms_mean": 532.473368887117,
+      "wall_ms_stdev": 3.1444682184711654,
+      "ipc": 2.5859110943795427,
+      "l1i_mpki": 0.1479811606724396,
+      "dsb_share_pct": 94.96382802780197,
+      "wall_reduction_vs_base_pct": -3.3963573395233837,
+      "wall_ci95_pct": [
+        -5.414456704103624,
+        -0.5706114955720738
+      ],
+      "wall_noninferior": false,
+      "wall_reduction_vs_nobolt_pct": 0.0,
+      "cycles_reduction_vs_base_pct": -5.075277939880881,
+      "cycles_ci95_pct": [
+        -5.25192165998921,
+        -4.207837482536977
+      ],
+      "cycles_noninferior": false,
+      "cycles_reduction_vs_nobolt_pct": 0.0,
+      "L1-icache-load-misses:u_change_pct": 121.36441971719114,
+      "iTLB-load-misses:u_change_pct": -38.15372926427757,
+      "idq.dsb_uops:u_change_pct": -3.4700609084866634,
+      "idq.mite_uops:u_change_pct": 38.48534210250866
+    },
+    "bolt-default": {
+      "wall_ms_median": 514.1128649702296,
+      "cycles:u_median": 1511011927.0,
+      "instructions:u_median": 4008538863.0,
+      "L1-icache-load-misses:u_median": 274461.0,
+      "iTLB-load-misses:u_median": 7897.0,
+      "idq.dsb_uops:u_median": 5283976300.0,
+      "idq.mite_uops:u_median": 195326615.0,
+      "wall_ms_mean": 515.9181883209385,
+      "wall_ms_stdev": 7.7093280672950195,
+      "ipc": 2.6528836678070773,
+      "l1i_mpki": 0.06846908795954462,
+      "dsb_share_pct": 96.43519224926808,
+      "wall_reduction_vs_base_pct": 0.0,
+      "wall_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "wall_noninferior": true,
+      "wall_reduction_vs_nobolt_pct": 3.2847939975010334,
+      "cycles_reduction_vs_base_pct": 0.0,
+      "cycles_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cycles_noninferior": true,
+      "cycles_reduction_vs_nobolt_pct": 4.830135155849614,
+      "L1-icache-load-misses:u_change_pct": -0.0,
+      "iTLB-load-misses:u_change_pct": -0.0,
+      "idq.dsb_uops:u_change_pct": -0.0,
+      "idq.mite_uops:u_change_pct": -0.0
+    },
+    "color-swap": {
+      "wall_ms_median": 514.7119560278952,
+      "cycles:u_median": 1516278937.0,
+      "instructions:u_median": 4008538862.0,
+      "L1-icache-load-misses:u_median": 277341.0,
+      "iTLB-load-misses:u_median": 7357.0,
+      "idq.dsb_uops:u_median": 5283431078.0,
+      "idq.mite_uops:u_median": 192198543.0,
+      "wall_ms_mean": 514.6582893341676,
+      "wall_ms_stdev": 7.449465858024323,
+      "ipc": 2.6436684993666177,
+      "l1i_mpki": 0.06918755425552364,
+      "dsb_share_pct": 96.48992798448447,
+      "wall_reduction_vs_base_pct": -0.11652909282873855,
+      "wall_ci95_pct": [
+        -1.9158308126023382,
+        2.5705674025428165
+      ],
+      "wall_noninferior": false,
+      "wall_reduction_vs_nobolt_pct": 3.1720926453188762,
+      "cycles_reduction_vs_base_pct": -0.34857501161206916,
+      "cycles_ci95_pct": [
+        -1.0543504903349374,
+        0.5403056052049116
+      ],
+      "cycles_noninferior": false,
+      "cycles_reduction_vs_nobolt_pct": 4.498396788417926,
+      "L1-icache-load-misses:u_change_pct": 1.0493294129220545,
+      "iTLB-load-misses:u_change_pct": -6.838039761934913,
+      "idq.dsb_uops:u_change_pct": -0.010318403585572478,
+      "idq.mite_uops:u_change_pct": -1.6014571286150636
+    },
+    "color-pad": {
+      "wall_ms_median": 515.0102709885687,
+      "cycles:u_median": 1526125063.0,
+      "instructions:u_median": 4008538870.0,
+      "L1-icache-load-misses:u_median": 274438.0,
+      "iTLB-load-misses:u_median": 7559.0,
+      "idq.dsb_uops:u_median": 5261812643.0,
+      "idq.mite_uops:u_median": 201210377.0,
+      "wall_ms_mean": 515.5139688868076,
+      "wall_ms_stdev": 2.979937639123411,
+      "ipc": 2.6266123053638624,
+      "l1i_mpki": 0.06846335008845754,
+      "dsb_share_pct": 96.31686748777419,
+      "wall_reduction_vs_base_pct": -0.17455428165390552,
+      "wall_ci95_pct": [
+        -1.329035118593059,
+        2.292405621397234
+      ],
+      "wall_noninferior": false,
+      "wall_reduction_vs_nobolt_pct": 3.1159734644132766,
+      "cycles_reduction_vs_base_pct": -1.0001996496484307,
+      "cycles_ci95_pct": [
+        -1.4319888269673358,
+        0.1310854734635774
+      ],
+      "cycles_noninferior": false,
+      "cycles_reduction_vs_nobolt_pct": 3.878246501107537,
+      "L1-icache-load-misses:u_change_pct": -0.00838006128375252,
+      "iTLB-load-misses:u_change_pct": -4.280106369507408,
+      "idq.dsb_uops:u_change_pct": -0.4194503484052341,
+      "idq.mite_uops:u_change_pct": 3.0122684509737705
+    },
+    "color-nodsb": {
+      "wall_ms_median": 512.4490460148081,
+      "cycles:u_median": 1522364986.0,
+      "instructions:u_median": 4008538868.0,
+      "L1-icache-load-misses:u_median": 277637.0,
+      "iTLB-load-misses:u_median": 7534.0,
+      "idq.dsb_uops:u_median": 5249218045.0,
+      "idq.mite_uops:u_median": 205426430.0,
+      "wall_ms_mean": 512.5525425602165,
+      "wall_ms_stdev": 4.483394319667719,
+      "ipc": 2.6330997525976994,
+      "l1i_mpki": 0.06926139651940628,
+      "dsb_share_pct": 96.23391715185984,
+      "wall_reduction_vs_base_pct": 0.3236291228615323,
+      "wall_ci95_pct": [
+        -1.873651257439014,
+        2.721832626899104
+      ],
+      "wall_noninferior": false,
+      "wall_reduction_vs_nobolt_pct": 3.597792570360645,
+      "cycles_reduction_vs_base_pct": -0.7513546913253452,
+      "cycles_ci95_pct": [
+        -1.7567465147983967,
+        0.1811958256978834
+      ],
+      "cycles_noninferior": false,
+      "cycles_reduction_vs_nobolt_pct": 4.1150719116151,
+      "L1-icache-load-misses:u_change_pct": 1.1571771581390433,
+      "iTLB-load-misses:u_change_pct": -4.596682284411802,
+      "idq.dsb_uops:u_change_pct": -0.6578048996926803,
+      "idq.mite_uops:u_change_pct": 5.170731597432331
+    },
+    "color-nosib": {
+      "wall_ms_median": 516.589806007687,
+      "cycles:u_median": 1512079560.0,
+      "instructions:u_median": 4008538863.0,
+      "L1-icache-load-misses:u_median": 277655.0,
+      "iTLB-load-misses:u_median": 7490.0,
+      "idq.dsb_uops:u_median": 5282795456.0,
+      "idq.mite_uops:u_median": 197467922.0,
+      "wall_ms_mean": 516.0427826663686,
+      "wall_ms_stdev": 7.549244279345555,
+      "ipc": 2.651010548016402,
+      "l1i_mpki": 0.06926588702004059,
+      "dsb_share_pct": 96.39674394495863,
+      "wall_reduction_vs_base_pct": -0.4817893513714867,
+      "wall_ci95_pct": [
+        -2.410574649556781,
+        2.7322612733861553
+      ],
+      "wall_noninferior": false,
+      "wall_reduction_vs_nobolt_pct": 2.818830433823997,
+      "cycles_reduction_vs_base_pct": -0.07065682149311056,
+      "cycles_ci95_pct": [
+        -0.4141236282990371,
+        0.6413360408567792
+      ],
+      "cycles_noninferior": true,
+      "cycles_reduction_vs_nobolt_pct": 4.762891154331449,
+      "L1-icache-load-misses:u_change_pct": 1.1637354669698063,
+      "iTLB-load-misses:u_change_pct": -5.153855894643535,
+      "idq.dsb_uops:u_change_pct": -0.022347639977113448,
+      "idq.mite_uops:u_change_pct": 1.0962699578856676
+    },
+    "color-hybrid": {
+      "wall_ms_median": 513.2558979676105,
+      "cycles:u_median": 1515859636.0,
+      "instructions:u_median": 4008538867.0,
+      "L1-icache-load-misses:u_median": 275851.0,
+      "iTLB-load-misses:u_median": 7456.0,
+      "idq.dsb_uops:u_median": 5253721301.0,
+      "idq.mite_uops:u_median": 201928585.0,
+      "wall_ms_mean": 514.7956702211458,
+      "wall_ms_stdev": 6.0552721215764,
+      "ipc": 2.644399766179934,
+      "l1i_mpki": 0.06881584765734043,
+      "dsb_share_pct": 96.29872537242211,
+      "wall_reduction_vs_base_pct": 0.16668849605011962,
+      "wall_ci95_pct": [
+        -1.1221617466848905,
+        2.1973606309409788
+      ],
+      "wall_noninferior": false,
+      "wall_reduction_vs_nobolt_pct": 3.446007119838374,
+      "cycles_reduction_vs_base_pct": -0.32082532992474516,
+      "cycles_ci95_pct": [
+        -0.868279633171848,
+        0.3713328655158885
+      ],
+      "cycles_noninferior": true,
+      "cycles_reduction_vs_nobolt_pct": 4.524806122974435,
+      "L1-icache-load-misses:u_change_pct": 0.5064471819311305,
+      "iTLB-load-misses:u_change_pct": -5.584399138913511,
+      "idq.dsb_uops:u_change_pct": -0.5725801419661932,
+      "idq.mite_uops:u_change_pct": 3.3799643740306458
+    }
+  },
+  "workload": "sqlite3",
+  "ref_sha256": "572c764c7986bc712a2052ffd0db807458c02502ba6fcef2abd93cc3ff077deb",
+  "cpu": 8,
+  "warmup": 1,
+  "seed": 20261215
+}

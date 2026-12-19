@@ -1,0 +1,12 @@
+[bench_vm_dispatch] Warmup (1x) across 7 configs...
+[bench_vm_dispatch] Running 11 randomized blocks on CPU 8...
+
+=== Summary: bench_vm_dispatch (baseline=bolt-default, sha256=f1d7bc5acb29fc9daa7e832e20b33ed6c1c43e38cc4e5dd1b968704b415e0634) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=656.95ms (+5.54% CI95[+4.57,+6.69] NI=met) | cyc=1993.8M (+6.63% CI95[+6.52,+6.76] NI=met) | L1I misses=83.21M | MITE uops=2405.4M | DSB share (DSB/(DSB+MITE))=40.31% | iTLB misses=1.0K
+  bolt-default          : wall=695.46ms (+0.00% CI95[+0.00,+0.00] NI=met) | cyc=2135.4M (+0.00% CI95[+0.00,+0.00] NI=met) | L1I misses=103.01M | MITE uops=2699.4M | DSB share (DSB/(DSB+MITE))=31.33% | iTLB misses=0.8K
+  color-swap            : wall=691.26ms (+0.60% CI95[-0.52,+1.11] NI=met) | cyc=2134.5M (+0.04% CI95[-0.08,+0.20] NI=met) | L1I misses=103.01M | MITE uops=2697.8M | DSB share (DSB/(DSB+MITE))=31.37% | iTLB misses=0.4K
+  color-pad             : wall=509.82ms (+26.69% CI95[+25.87,+27.62] NI=met) | cyc=1509.7M (+29.30% CI95[+29.21,+29.42] NI=met) | L1I misses=16.78M | MITE uops=366.8M | DSB share (DSB/(DSB+MITE))=92.70% | iTLB misses=0.8K
+  color-nodsb           : wall=569.68ms (+18.09% CI95[+17.44,+18.82] NI=met) | cyc=1714.2M (+19.72% CI95[+19.59,+19.90] NI=met) | L1I misses=18.10M | MITE uops=1570.5M | DSB share (DSB/(DSB+MITE))=64.15% | iTLB misses=0.4K
+  color-nosib           : wall=507.12ms (+27.08% CI95[+25.75,+27.56] NI=met) | cyc=1508.3M (+29.37% CI95[+29.27,+29.46] NI=met) | L1I misses=16.77M | MITE uops=366.8M | DSB share (DSB/(DSB+MITE))=92.70% | iTLB misses=0.4K
+  color-hybrid          : wall=506.93ms (+27.11% CI95[+26.13,+27.69] NI=met) | cyc=1508.5M (+29.36% CI95[+29.28,+29.44] NI=met) | L1I misses=16.78M | MITE uops=366.8M | DSB share (DSB/(DSB+MITE))=92.69% | iTLB misses=0.4K

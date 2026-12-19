@@ -1,0 +1,8 @@
+[zstd] Warmup (1x) across 3 configs...
+[zstd] Running 9 randomized blocks on CPU 8...
+
+=== Summary: zstd (baseline=bolt-default, sha256=ee3bdb2cd1f038f292b14b90cc6f5696f647bc460548bba47283a6cbd634a41e) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=510.74ms (+0.51% CI95[-2.08,+5.10] NI=not established) | cyc=1002.9M (+1.26% CI95[-0.63,+5.16] NI=met) | L1I misses=0.69M | MITE uops=26.0M | DSB share (DSB/(DSB+MITE))=99.14% | iTLB misses=25.2K
+  bolt-default          : wall=513.34ms (+0.00% CI95[+0.00,+0.00] NI=met) | cyc=1015.7M (+0.00% CI95[+0.00,+0.00] NI=met) | L1I misses=0.62M | MITE uops=25.0M | DSB share (DSB/(DSB+MITE))=99.18% | iTLB misses=27.2K
+  color-hybrid          : wall=511.63ms (+0.33% CI95[-1.43,+2.54] NI=not established) | cyc=1003.5M (+1.20% CI95[-2.13,+3.37] NI=not established) | L1I misses=0.63M | MITE uops=25.3M | DSB share (DSB/(DSB+MITE))=99.17% | iTLB misses=28.7K

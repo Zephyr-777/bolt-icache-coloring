@@ -1,0 +1,8 @@
+[bench_dram_chase] Warmup (1x) across 3 configs...
+[bench_dram_chase] Running 9 randomized blocks on CPU 8...
+
+=== Summary: bench_dram_chase (baseline=bolt-default, sha256=c62e849e893089650d132a5e8b32b921b7fc6f8f3a07792fdf96412c2f7d6c8e) ===
+Paired block bootstrap; non-inferiority (NI): lower 95% CI > -1%
+  no-bolt               : wall=602.13ms (+0.23% CI95[+0.01,+1.65] NI=met) | cyc=1672.2M (+0.41% CI95[-0.60,+0.77] NI=met) | L1I misses=0.01M | MITE uops=2.7M | DSB share (DSB/(DSB+MITE))=99.19% | iTLB misses=0.5K
+  bolt-default          : wall=603.49ms (+0.00% CI95[+0.00,+0.00] NI=met) | cyc=1679.1M (+0.00% CI95[+0.00,+0.00] NI=met) | L1I misses=0.01M | MITE uops=4.5M | DSB share (DSB/(DSB+MITE))=98.62% | iTLB misses=0.5K
+  color-hybrid          : wall=603.63ms (-0.02% CI95[-1.19,+0.82] NI=not established) | cyc=1681.9M (-0.16% CI95[-0.82,+0.59] NI=met) | L1I misses=0.01M | MITE uops=4.6M | DSB share (DSB/(DSB+MITE))=98.61% | iTLB misses=0.6K
