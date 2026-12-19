@@ -3,7 +3,7 @@
 > **项目名称**：LLVM BOLT L1I/DSB Cache-Set Conflict-Aware Function Placement & Coloring (`--icache-set-coloring`)  
 > **代码基线**：LLVM Project Mainline `d7d073ce6c465a4260261006fe09275853c19b62`（2026-12-19，LLVM 24.0.0git）  
 > **实验平台**：2× Intel Xeon Platinum 8380（Ice Lake-SP / Sunny Cove，2.30 GHz，80 核 160 线程，251 GiB RAM，Ubuntu 22.04.5，Linux 6.8，物理机 LBR + 100.0% 零复用 6 事件硬件 PMU）  
-> **交付物清单**：纯净补丁 [bolt-icache-set-coloring.patch](./patch/bolt-icache-set-coloring.patch)（严格收敛于 `bolt/` 内 13 个文件，+1695/-1 行）、全 8 负载一键复现 Docker 镜像（`bolt-icache-coloring:latest`，Image ID `68244ce11fb6`，339 MiB，SHA-256 `296eef1326102478f24c3575bc2ffcc039e3630b3a18f757566bfece930d97d8`）、完整原始实验数据、ELF 机器码一致性核验报告与 SVG 图表。
+> **交付物清单**：纯净补丁 [bolt-icache-set-coloring.patch](./patch/bolt-icache-set-coloring.patch)（严格收敛于 `bolt/` 内 13 个文件，+1695/-1 行）、全 8 负载一键复现 Docker 镜像（`bolt-icache-coloring:latest`，Image ID `68244ce11fb6`，339 MiB，已发布于 [GitHub Release v1.0](https://github.com/Zephyr-777/bolt-icache-coloring/releases/tag/v1.0)，SHA-256 `296eef1326102478f24c3575bc2ffcc039e3630b3a18f757566bfece930d97d8`）、完整原始实验数据、ELF 机器码一致性核验报告与 SVG 图表。
 
 ---
 
@@ -257,7 +257,7 @@ $$J_{\text{DSB}} = \sum_{d=0}^{S_{\text{DSB}}-1} \mathbb{I}\!\left[W_{\text{eff}
 
 ### 4.6 Docker 交付镜像与全 8 负载容器验收
 
-Docker 镜像 `bolt-icache-coloring:latest`（Image ID：`68244ce11fb6`，压缩导出包 `bolt-icache-coloring-docker.tar.gz` 大小 **339 MiB**，SHA-256 `296eef1326102478f24c3575bc2ffcc039e3630b3a18f757566bfece930d97d8`）基于 [Dockerfile](./docker/Dockerfile) 构建，并与宿主机共用同一套统一入口脚本 [matrix.py](./scripts/matrix.py)（`--docker` 模式）和 [compare_elf.py](./scripts/compare_elf.py)，内置：
+Docker 镜像 `bolt-icache-coloring:latest`（Image ID：`68244ce11fb6`，压缩导出包 [bolt-icache-coloring-docker.tar.gz](https://github.com/Zephyr-777/bolt-icache-coloring/releases/download/v1.0/bolt-icache-coloring-docker.tar.gz) 大小 **339 MiB**，SHA-256 `296eef1326102478f24c3575bc2ffcc039e3630b3a18f757566bfece930d97d8`）基于 [Dockerfile](./docker/Dockerfile) 构建，并与宿主机共用同一套统一入口脚本 [matrix.py](./scripts/matrix.py)（`--docker` 模式）和 [compare_elf.py](./scripts/compare_elf.py)，内置：
 
 - 主线 `d7d073ce6c46` 编译的 `llvm-bolt` / `perf2bolt` / `merge-fdata` 及 `libbolt_rt*.a`；
 - **全部 8 个 `-Wl,-q` 预编译负载**（含 276 MiB `clang-relocs` + Clang 资源头文件 + `libc6-dev` + `sqlite3.c` + 真实 212 MiB `corpus.bin`）；

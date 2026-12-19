@@ -102,9 +102,11 @@ ninja -C build check-bolt
 ### 2. 使用 Docker 镜像一键复现（全 8 负载，含 Clang-24 与 ELF 一致性校验）
 
 ```bash
-# 准备已验收的 339 MiB 镜像包（Image ID: 68244ce11fb6，可通过 GitHub Releases 下载或自行运行 docker/build_docker_on_server.sh 构建）并校验 SHA-256：
-# sha256sum bolt-icache-coloring-docker.tar.gz
-# 预期: 296eef1326102478f24c3575bc2ffcc039e3630b3a18f757566bfece930d97d8
+# 从 GitHub Release v1.0 一键下载预构建镜像包（339 MiB，Image ID: 68244ce11fb6）与校验文件：
+curl -LO https://github.com/Zephyr-777/bolt-icache-coloring/releases/download/v1.0/bolt-icache-coloring-docker.tar.gz
+curl -LO https://github.com/Zephyr-777/bolt-icache-coloring/releases/download/v1.0/SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt --ignore-missing
+# 预期 SHA-256: 296eef1326102478f24c3575bc2ffcc039e3630b3a18f757566bfece930d97d8
 
 # 导入镜像（339 MiB）
 docker load < bolt-icache-coloring-docker.tar.gz
